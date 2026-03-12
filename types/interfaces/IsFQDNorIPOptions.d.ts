@@ -1,7 +1,7 @@
 /**
  * FQDN or IP validate option.
  */
-export default interface IsFQDNorIPOptions {
+export default interface IsFQDNOrIPOptions {
     /**
      * If true, the TLD is required. Default is true.
      */
@@ -11,7 +11,7 @@ export default interface IsFQDNorIPOptions {
      */
     allowFQDNWildcard?: boolean;
     /**
-     * 4 or 6. The default is undefind (allows both versions 4 and 6).
+     * 4 or 6. The default is undefined (allows both versions 4 and 6).
      */
     ipVersion?: '4' | '6' | 4 | 6;
     /**

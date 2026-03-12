@@ -1,0 +1,207 @@
+{{> head title="trim - metronic-extension" }}
+{{> body-open }}
+{{> sidebar }}
+{{> header-top }}
+<ul class="breadcrumb breadcrumb-separatorless fw-semibold fs-6 my-1">
+								<li class="breadcrumb-item text-gray-600">
+									<a href="index.html" class="text-gray-600 text-hover-primary">Home</a>
+								</li>
+								<li class="breadcrumb-item">
+									<span class="bullet w-5px h-2px"></span>
+								</li>
+								<li class="breadcrumb-item text-gray-600">Utilities</li>
+								<li class="breadcrumb-item">
+									<span class="bullet w-5px h-2px"></span>
+								</li>
+								<li class="breadcrumb-item text-gray-900">trim</li>
+							</ul>
+{{> header-bottom }}
+					<div class="docs-content d-flex flex-column flex-column-fluid" id="kt_docs_content">
+						<div class="container d-flex flex-column flex-lg-row" id="kt_docs_content_container">
+							<div class="card card-docs flex-row-fluid mb-2" id="kt_docs_content_card">
+								<div class="card-body fs-6 pt-15 pb-5 px-10 pt-lg-15 pb-lg-5 px-lg-15 text-gray-700">
+									<div class="pb-10">
+										<h1 class="anchor fw-bold mb-5" id="overview" data-kt-scroll-offset="50">
+										<a href="#overview"></a>Overview</h1>
+										<div class="py-5">Trim whitespace (including full-width spaces) from both ends of a string. Optionally converts to lowercase.</div>
+									</div>
+									<div class="py-10">
+										<h1 class="anchor fw-bold mb-5" id="import" data-kt-scroll-offset="50">
+										<a href="#import"></a>Import</h1>
+										<div class="py-5">
+											<div class="highlight">
+												<button class="highlight-copy btn" data-bs-toggle="tooltip" title="Copy code">copy</button>
+												<div class="highlight-code">
+													<pre class="language-javascript">
+<code class="language-javascript">import {utils} from 'metronic-extension';
+const {trim} = utils;</code>
+</pre>
+												</div>
+											</div>
+										</div>
+									</div>
+									<div class="py-10">
+										<h1 class="anchor fw-bold mb-5" id="signature" data-kt-scroll-offset="50">
+										<a href="#signature"></a>Signature</h1>
+										<div class="py-5">
+											<div class="highlight">
+												<button class="highlight-copy btn" data-bs-toggle="tooltip" title="Copy code">copy</button>
+												<div class="highlight-code">
+													<pre class="language-typescript">
+<code class="language-typescript">trim(str: string | null | undefined, toLower?: boolean): string | null | undefined</code>
+</pre>
+												</div>
+											</div>
+										</div>
+										<div class="table-responsive">
+											<table class="table table-row-bordered">
+												<thead>
+													<tr class="fw-bold fs-6 text-gray-800">
+														<th>Parameter</th>
+														<th>Type</th>
+														<th>Default</th>
+														<th>Description</th>
+													</tr>
+												</thead>
+												<tbody>
+													<tr>
+														<td><code>str</code></td>
+														<td><code>string | null | undefined</code></td>
+														<td>-</td>
+														<td>String to trim.</td>
+													</tr>
+													<tr>
+														<td><code>toLower</code></td>
+														<td><code>boolean</code></td>
+														<td><code>false</code></td>
+														<td>If true, converts the trimmed string to lowercase.</td>
+													</tr>
+												</tbody>
+											</table>
+										</div>
+										<div class="py-5"><strong>Returns:</strong> <code>string | null | undefined</code> — Trimmed string, or <code>null</code>/<code>undefined</code> if input is <code>null</code>/<code>undefined</code>.</div>
+									</div>
+									<div class="py-10">
+										<h1 class="anchor fw-bold mb-5" id="example" data-kt-scroll-offset="50">
+										<a href="#example"></a>Example</h1>
+										<div class="py-5">
+											<div class="rounded border p-10">
+												<div class="mb-3">
+													<label class="form-label">Input value</label>
+													<input id="trimInput" class="form-control form-control-solid" value="  foo bar  ">
+												</div>
+												<div>
+													<span class="fw-bold">Result: </span>
+													<code id="trimResult">foo bar</code>
+												</div>
+											</div>
+										</div>
+										<div class="py-5">
+											<div class="highlight">
+												<button class="highlight-copy btn" data-bs-toggle="tooltip" title="Copy code">copy</button>
+												<ul class="nav nav-pills" role="tablist">
+													<li class="nav-item"><a class="nav-link active" data-bs-toggle="tab" href="#example-html-tab" role="tab">HTML</a></li>
+													<li class="nav-item"><a class="nav-link" data-bs-toggle="tab" href="#example-js-tab" role="tab">JAVASCRIPT</a></li>
+												</ul>
+												<div class="tab-content">
+													<div class="tab-pane fade show active" id="example-html-tab" role="tabpanel">
+														<div class="highlight-code">
+															<pre class="language-html">
+<code class="language-html">&lt;div class="mb-3"&gt;
+  &lt;label class="form-label"&gt;Input value&lt;/label&gt;
+  &lt;input id="trimInput" class="form-control form-control-solid" value="  foo bar  "&gt;
+&lt;/div&gt;
+&lt;div&gt;
+  &lt;span class="fw-bold"&gt;Result: &lt;/span&gt;
+  &lt;code id="trimResult"&gt;foo bar&lt;/code&gt;
+&lt;/div&gt;</code>
+</pre>
+														</div>
+													</div>
+													<div class="tab-pane fade" id="example-js-tab" role="tabpanel">
+														<div class="highlight-code">
+															<pre class="language-javascript">
+<code class="language-javascript">var trim = metronicExtension.utils.trim;
+var input = document.getElementById('trimInput');
+var result = document.getElementById('trimResult');
+
+function update() {
+  result.textContent = trim(input.value) || '(empty)';
+}
+
+input.addEventListener('input', update);
+update();</code>
+</pre>
+														</div>
+													</div>
+												</div>
+											</div>
+										</div>
+									</div>
+								</div>
+								<div class="d-flex justify-content-between gap-3 pt-0 pb-10 px-10 px-lg-15">
+									<a href="extension/utilities/resolve-refs.html" class="btn btn-light-primary d-flex align-items-center justify-content-start w-50 py-4">
+										<i class="ki-duotone ki-arrow-left fs-2x"><span class="path1"></span><span class="path2"></span></i>
+										<span class="text-start ms-3">
+											<span class="fw-semibold d-block fs-7">Previous</span>
+											<span class="fw-bold fs-3">resolveRefs</span>
+										</span>
+									</a>
+									<a href="extension/utilities/type-of.html" class="btn btn-light-primary d-flex align-items-center justify-content-end w-50 py-4">
+										<span class="text-end me-3">
+											<span class="fw-semibold d-block fs-7">Next</span>
+											<span class="fw-bold fs-3">typeOf</span>
+										</span>
+										<i class="ki-duotone ki-arrow-right fs-2x"><span class="path1"></span><span class="path2"></span></i>
+									</a>
+								</div>
+							</div>
+							<div class="ms-7 flex-row-auto w-lg-250px">
+							<div class="card card-flush d-none d-lg-flex" data-kt-sticky="true" data-kt-sticky-name="sidebar-navs" data-kt-sticky-offset="{default: false, lg: 250}" data-kt-sticky-width="250px" data-kt-sticky-animation="false" data-kt-sticky-left="auto" data-kt-sticky-top="25px" data-kt-sticky-zindex="5">
+								<div class="card-body px-0 px-6 py-6">
+									<ul id="kt_sidebar_nav" class="nav nav-flush menu menu-column menu-title-gray-700 menu-bullet-gray-300 menu-state-primary fw-semibold fs-6 mb-8">
+											<li class="menu-item py-2 px-3">
+												<a href="#overview" data-kt-scroll-toggle="true" class="menu-link p-0 nav-link">
+													<span class="menu-bullet"><span class="bullet bullet-dot"></span></span>
+													<span class="menu-title">Overview</span>
+												</a>
+											</li>
+											<li class="menu-item py-2 px-3">
+												<a href="#import" data-kt-scroll-toggle="true" class="menu-link p-0 nav-link">
+													<span class="menu-bullet"><span class="bullet bullet-dot"></span></span>
+													<span class="menu-title">Import</span>
+												</a>
+											</li>
+											<li class="menu-item py-2 px-3">
+												<a href="#signature" data-kt-scroll-toggle="true" class="menu-link p-0 nav-link">
+													<span class="menu-bullet"><span class="bullet bullet-dot"></span></span>
+													<span class="menu-title">Signature</span>
+												</a>
+											</li>
+											<li class="menu-item py-2 px-3">
+												<a href="#example" data-kt-scroll-toggle="true" class="menu-link p-0 nav-link">
+													<span class="menu-bullet"><span class="bullet bullet-dot"></span></span>
+													<span class="menu-title">Example</span>
+												</a>
+											</li>
+									</ul>
+								</div>
+							</div>
+						</div>
+						</div>
+					</div>
+{{> scripts }}
+<script>
+(function() {
+	var trimFn = metronicExtension.utils.trim;
+	var input = document.getElementById('trimInput');
+	var result = document.getElementById('trimResult');
+	function update() {
+		result.textContent = trimFn(input.value) || '(empty)';
+	}
+	input.addEventListener('input', update);
+	update();
+})();
+</script>
+	</body>
+</html>

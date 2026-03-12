@@ -2,7 +2,7 @@ import {merge} from 'deep-fusion';
 import axios from 'axios';
 import isString from '~/utils/isString';
 import isPlainObject from '~/utils/isPlainObject';
-import isFunction from '~/utils/isFunction';
+import isFn from '~/utils/isFn';
 import trim from '~/utils/trim';
 import Toast from '~/components/Toast';
 import Dialog from '~/components/Dialog';
@@ -72,7 +72,7 @@ export default class Tree {
    * Callback function to be called when tree initialization is complete.
    * @type {(event: any) => void}
    */
-  #readyhHandler: (event: any) => void = (event: any) => {};
+  #readyHandler: (event: any) => void = (event: any) => {};
 
   /**
    * Function to hook new node creation operations.
@@ -88,24 +88,21 @@ export default class Tree {
 
   /**
    * Create a new instance of the Tree class.
-   * @param {string|HTMLDivElement|JQuery} element HTMLDivElement selector, element, or JQuery object.
+   * @param {string|HTMLDivElement} element HTMLDivElement selector or element.
    * @param {TreeOptions} options Tree options.
    */
-  public constructor(element: string|HTMLDivElement|JQuery, options: TreeOptions) {
-    // Check parameters.
+  public constructor(element: string|HTMLDivElement, options: TreeOptions) {
+    let htmlElement: HTMLDivElement;
     if (isString(element))
-      element = $(element as string);
+      htmlElement = document.querySelector(element as string) as HTMLDivElement;
     else if (element instanceof HTMLDivElement)
-      element = $(element);
-    else if (element instanceof $)
-      element = element as JQuery;
+      htmlElement = element;
     else
-      throw new TypeError('element parameter should be HTMLDivElement selectors, elements, and JQuery object');
+      throw new TypeError('element parameter should be a CSS selector string or HTMLDivElement');
+    const $element = $(htmlElement);
 
-    // Initialize options.
     this.#options = this.#initOptions(options);
 
-    // Plug-ins to be applied to the tree.
     const plugins =[
       'state',
       'types',
@@ -113,13 +110,10 @@ export default class Tree {
       // 'dnd',
     ];
     if (!this.#options.readonly)
-      // If it is not read-only, a context menu for node operations is displayed.
       plugins.push('contextmenu');
 
-    // Initialize the tree.
-    this.#instance = element
+    this.#instance = $element
       .on('focus', '.jstree-rename-input', event => {
-        // Set the maximum input length once the folder or file name input field is focused.
         const input = event.currentTarget;
         const li = input.closest('li[data-node-type]');
         switch (li.dataset.nodeType) {
@@ -134,51 +128,25 @@ export default class Tree {
         }
       })
       .on('state_ready.jstree refresh.jstree', (event: any) => {
-        // If there is no first selected node, the root node is made selected.
         if (!this.getSelectedNodes(true, 0))
           this.#selectNode(this.#getRootNode());
-
-        // Triggers a ready event.
-        this.#readyhHandler(event);
+        this.#readyHandler(event);
       })
-      // .on('after_close.jstree', (event, data) => {
-      //   if (!this.#options.cacheLoadedChildren) {
-      //     // Flag it to be reloaded on reopen.
-      //     // FIXME: If the parent folder of a selected folder is closed and opened, the selection is removed.
-      //     data.node.state.loaded = false;
-      //   }
-      // })
       .on('select_node.jstree', (event: any, data: any) => {
         this.#selectedHandler(event, data.node);
       })
       .jstree({
         core: {
-          themes: {
-            // A boolean specifying if a reponsive version of the theme should kick in on smaller screens (if the theme supports it).
-            // Defaults to false.
-            responsive: false
-          },
-
-          // Determines what happens when a user tries to modify the structure of the tree
-          // If left as false all operations like create, rename, delete, move or copy are prevented.
-          // You can set this to true to allow all interactions or use a function to have better control.
+          themes: {responsive: false},
           check_callback: true,
-
-          // A boolean indicating if multiple nodes can be selected.
           multiple,
-
-          // Data configuration.
           data: {
             type: 'GET',
             url: (currentNode: any) => {
-              // Get request URL.
               const url = this.#getURLFromAjaxOption(this.#options.ajax.children, currentNode);
-
-              // Replaces the parent node ID in the URL.
               return url.replace(parentNodeIdSymbol, encodeURIComponent(currentNode.id));
             },
             data: (currentNode: any) => {
-              // Execute if there is a callback set up that returns data to be sent to the server.
               const data = {};
               if (isPlainObject(this.#options.ajax.children) && (this.#options.ajax.children as TreeAjaxOptions).data)
                 (this.#options.ajax.children as TreeAjaxOptions).data!(data, currentNode);
@@ -186,52 +154,42 @@ export default class Tree {
             },
             success: (data: any) => {
               for (let nodeData of data) {
-                // Call node fetch event.
                 this.#fetchHandler(nodeData);
-
-                // Per node type.
                 switch (nodeData.type) {
                 case this.#options.nodeTypes.folder.type:
-                  // The children property, which determines whether there are children, must be of type bool, so a string or numeric 1 or 0 is converted to a bool type.
+                  // Coerce children to boolean for jsTree's has-children check.
                   if (typeof nodeData?.children !== 'boolean')
                     nodeData.children = nodeData.children == 1 || nodeData?.children.toString().toLowerCase() === 'true';
                   break;
                 case this.#options.nodeTypes.file.type:
-                  // The "children" property is not needed for file nodes, so it is removed.
                   delete nodeData.children;
-
-                  // Set file node ID prefix.
                   this.#setFileNodeIDPrefix(nodeData);
                   break;
                 default:
-                  const error = `The type of node data returned by Ajax should be "${this.#options.nodeTypes.folder.type}" or "${this.#options.nodeTypes.file.type}"`;
-                  alert(error);
-                  throw new Error(error);
+                  const errorMsg = `The type of node data returned by Ajax should be "${this.#options.nodeTypes.folder.type}" or "${this.#options.nodeTypes.file.type}"`;
+                  throw new Error(errorMsg);
                 }
               }
             },
             error: () => {
-              alert('An Ajax error has occurred, please wait a while and try again');
+              console.error('An Ajax error has occurred, please wait a while and try again');
             },
           }
         },
         plugins,
-        // Settings for each node type.
         types: {
           [this.#options.nodeTypes.folder.type]: {
-            icon: this.#options.nodeTypes.folder.icon,// Folder node icons.
-            li_attr: {'data-node-type': this.#options.nodeTypes.folder.type},// Attribute set to the li element of the folder node.
+            icon: this.#options.nodeTypes.folder.icon,
+            li_attr: {'data-node-type': this.#options.nodeTypes.folder.type},
           },
           [this.#options.nodeTypes.file.type]: {
-            icon: this.#options.nodeTypes.file.icon,// File node icons.
-            li_attr: {'data-node-type': this.#options.nodeTypes.file.type},// Attributes to be set on the li element of a file node.
+            icon: this.#options.nodeTypes.file.icon,
+            li_attr: {'data-node-type': this.#options.nodeTypes.file.type},
           }
         },
-        // Customize the state to be saved in the browser.
         state: {
           key: `Tree_${location.pathname.replace(/^\//, '').replace(/\//g, '_')}`,
         },
-        // Customize the context menu. Learn more https://old.jstree.com/documentation/contextmenu.
         contextmenu: this.#options.readonly ? undefined : {
           items: (node: any) => {
             const depth = node.parents.length - 1;
@@ -241,24 +199,16 @@ export default class Tree {
                 menu.createFolder = {
                   label: this.#options.language.createFolderMenu,
                   action: (data: any) => {
-                    // Get parent folder node.
                     const parent = this.#getNode(data.reference);
                     this.#instance.create_node(parent, {text: this.#options.language.newFolderName, type: this.#options.nodeTypes.folder.type} , 'last', (newNode: any) => {
-                      // try{
                         this.#instance.edit(newNode, newNode.text, async () => {
                           try {
-                            // Get request URL.
                             let url = this.#getURLFromAjaxOption(this.#options.ajax.createFolder, newNode);
-
-                            // Replaces the parent node ID in the URL.
                             url = url.replace(parentNodeIdSymbol, encodeURIComponent(newNode.parent));
-
-                            // Folder creation request.
                             let {data: nodeData} = await axios<CreateFolderNodeResponse>({
                               method: 'POST',
                               url,
                               data: (() => {
-                                // Execute if there is a callback set up that returns data to be sent to the server.
                                 const data = {text: newNode.text};
                                 if (isPlainObject(this.#options.ajax.createFolder) && (this.#options.ajax.createFolder as TreeAjaxOptions).data)
                                   (this.#options.ajax.createFolder as TreeAjaxOptions).data!(data, newNode);
@@ -266,11 +216,8 @@ export default class Tree {
                               })()
                             });
 
-                            // If the response does not contain the ID of the created node, an error is returned.
                             if (!nodeData.id)
                               throw new Error('Folder node creation API should return the created node ID');
-
-                            // Update the ID of the new folder.
                             this
                               .#setNodeID(newNode, nodeData.id)
                               .#selectNode(newNode);
@@ -281,36 +228,23 @@ export default class Tree {
                             throw error;
                           }
                         });
-                      // } catch (error) {
-                      //   setTimeout(() => this.#instance.edit(newNode), 0);
-                      // }
                     });
                   },
                 };
               menu.createFile = {
                 label: this.#options.language.createFileMenu,
                 action: async (data: any) => {
-                  // Get parent folder node.
                   const parent = this.#getNode(data.reference);
                   if (!this.#createFileHook) {
-                    // Add a new node to the tree.
                     this.#instance.create_node(parent, {text: this.#options.language.newFileName, type: this.#options.nodeTypes.file.type} , 'last', (newNode: any) => {
-                      // try{
-                        // After entering the name of the new node, send a request to the server.
                         this.#instance.edit(newNode, newNode.text, async () => {
                           try {
-                            // Get request URL.
                             let url = this.#getURLFromAjaxOption(this.#options.ajax.createFile, newNode);
-
-                            // Replaces the parent node ID in the URL.
                             url = url.replace(parentNodeIdSymbol, encodeURIComponent(newNode.parent));
-
-                            // File creation request.
                             let {data: nodeData} = await axios<CreateFileNodeResponse>({
                               method: 'POST',
                               url,
                               data: (() => {
-                                // Execute if there is a callback set up that returns data to be sent to the server.
                                 const data = {text: newNode.text};
                                 if (isPlainObject(this.#options.ajax.createFile) && (this.#options.ajax.createFile as TreeAjaxOptions).data)
                                   (this.#options.ajax.createFile as TreeAjaxOptions).data!(data, newNode);
@@ -318,18 +252,11 @@ export default class Tree {
                               })()
                             });
 
-                            // If the response does not contain the ID of the created node, an error is returned.
                             if (!nodeData.id)
                               throw new Error('File node creation API should return the created node ID');
-
-                            // Set file node ID prefix.
                             this.#setFileNodeIDPrefix(nodeData);
-
-                            // Update the original data of the node.
                             newNode.original.id = nodeData.id;
                             newNode.original.raw_id = nodeData.raw_id;
-
-                            // Update the ID of the new folder.
                             this
                               .#setNodeID(newNode, nodeData.id)
                               .#selectNode(newNode);
@@ -340,28 +267,16 @@ export default class Tree {
                             throw error;
                           }
                         });
-                      // } catch (error) {
-                      //   setTimeout(() => this.#instance.edit(newNode), 0);
-                      // }
                     });
                   } else {
-                    // Call node creation hook.
                     const nodeData = await this.#createFileHook(parent);
-
-                    // If the hook process cancels the creation of a node, nothing is done.
                     if (!nodeData)
                       return;
-
-                    // Check that the new node returned by the hook has all the necessary items.
                     if (!nodeData.id || !nodeData.text)
                       throw new Error('Node data returned by the node creation hook set by the "onCreateFileHook" method should have "id" and "text"');
 
-                    // Set file node ID prefix.
                     this.#setFileNodeIDPrefix(nodeData);
-
-                    // Add a new node to the tree.
                     this.#instance.create_node(parent, {...nodeData, type: this.#options.nodeTypes.file.type}, 'last', (newNode: any) => {
-                      // Update the ID of the new folder.
                       this
                         .#setNodeID(newNode, newNode.id)
                         .#selectNode(newNode);
@@ -375,37 +290,24 @@ export default class Tree {
                   label: this.#options.language.deleteFolderMenu,
                   action: async (data: any) => {
                     try {
-                      // Get the node to be deleted.
                       const currentNode = this.#getNode(data.reference);
-
-                      // Confirmation before deletion.
                       if (!await Dialog.confirm(this.#options.language.deleteFolderConfirmation!.replace('_FOLDER_', currentNode.text), {confirmButtonText: this.#options.language.deleteFolderButton, cancelButtonText: this.#options.language.deleteFolderCancelButton}))
                         return;
-
-                      // Get request URL.
                       let url = this.#getURLFromAjaxOption(this.#options.ajax.deleteFolder, currentNode);
-
-                      // Replaces the current node ID in the URL.
                       url = url.replace(currentNodeIdSymbol, encodeURIComponent(currentNode.id));
-
-                      // Folder node deletion request.
                       await axios({
                         method: 'DELETE',
                         url,
                         data: (() => {
-                          // Execute if there is a callback set up that returns data to be sent to the server.
                           const data = {};
                           if (isPlainObject(this.#options.ajax.deleteFolder) && (this.#options.ajax.deleteFolder as TreeAjaxOptions).data)
                             (this.#options.ajax.deleteFolder as TreeAjaxOptions).data!(data, currentNode);
                           return data;
                         })()
                       });
-                    
-                      // Deletes the selected node and makes the parent node of the deleted node selected.
                       this
                         .#deleteNode(currentNode)
                         .#selectNode(this.getParentNode(currentNode));
-                        // .#selectNode(this.#getRootNode());
                       Toast.success(this.#options.language.deleteFolderSuccessful!.replace('_FOLDER_', trim(currentNode.text) as string));
                     } catch (error) {
                       await Dialog.unknownError(this.#options.language.unknownErrorMessage, {title: this.#options.language.unknownErrorTitle});
@@ -415,28 +317,20 @@ export default class Tree {
                   },
                 };
                 menu.renameFolder = {
-                  label: this.#options.language.renameFolderManu,
+                  label: this.#options.language.renameFolderMenu,
                   action: async (data: any) => {
                     const currentNode = this.#getNode(data.reference);
                     const beforeText = trim(currentNode.text);
                     this.#instance.edit(currentNode, currentNode.text, async () => {
                       try {
-                        // If there is no change in the name, nothing is done.
                         if (beforeText === trim(currentNode.text))
                           return void console.info('The name does not change, so no request is made');
-
-                        // Get request URL.
                         let url = this.#getURLFromAjaxOption(this.#options.ajax.renameFolder, currentNode);
-
-                        // Replaces the current node ID in the URL.
                         url = url.replace(currentNodeIdSymbol, encodeURIComponent(currentNode.id));
-
-                        // Folder node rename request.
                         await axios({
                           method: 'PUT',
                           url,
                           data: (() => {
-                            // Execute if there is a callback set up that returns data to be sent to the server.
                             const data = {text: currentNode.text};
                             if (isPlainObject(this.#options.ajax.renameFolder) && (this.#options.ajax.renameFolder as TreeAjaxOptions).data)
                               (this.#options.ajax.renameFolder as TreeAjaxOptions).data!(data, currentNode);
@@ -457,25 +351,15 @@ export default class Tree {
                 label: this.#options.language.deleteFileMenu,
                 action: async (data: any) => {
                   try {
-                    // Get the node to be deleted.
                     const currentNode = this.#getNode(data.reference);
-
-                    // Confirmation before deletion.
                     if (!await Dialog.confirm(this.#options.language.deleteFileConfirmation!.replace('_FILE_', currentNode.text), {confirmButtonText: this.#options.language.deleteFileButton, cancelButtonText: this.#options.language.deleteFileCancelButton}))
                       return;
-
-                    // Get request URL.
                     let url = this.#getURLFromAjaxOption(this.#options.ajax.deleteFile, currentNode);
-
-                    // Replaces the current node ID in the URL.
                     url = url.replace(currentNodeIdSymbol, encodeURIComponent(currentNode.id.replace(fileNodeIdPrefix, '')));
-
-                    // File node deletion request.
                     await axios({
                       method: 'DELETE',
                       url,
                       data: (() => {
-                        // Execute if there is a callback set up that returns data to be sent to the server.
                         const data = {};
                         if (isPlainObject(this.#options.ajax.deleteFile) && (this.#options.ajax.deleteFile as TreeAjaxOptions).data)
                           (this.#options.ajax.deleteFile as TreeAjaxOptions).data!(data, currentNode);
@@ -483,7 +367,6 @@ export default class Tree {
                       })()
                     });
 
-                    // Deletes the selected node and makes the parent node of the deleted node selected.
                     this
                       .#deleteNode(currentNode)
                       .#selectNode(this.getParentNode(currentNode));
@@ -496,28 +379,20 @@ export default class Tree {
                 },
               };
               menu.renameFile = {
-                label: this.#options.language.renameFileManu,
+                label: this.#options.language.renameFileMenu,
                 action: async (data: any) => {
                   const currentNode = this.#getNode(data.reference);
                   const beforeText = trim(currentNode.text);
                   this.#instance.edit(currentNode, currentNode.text, async () => {
                     try {
-                      // If there is no change in the name, nothing is done.
                       if (beforeText === trim(currentNode.text))
                         return void console.info('The name does not change, so no request is made');
-
-                      // Get request URL.
                       let url = this.#getURLFromAjaxOption(this.#options.ajax.renameFile, currentNode);
-
-                      // Replaces the current node ID in the URL.
                       url = url.replace(currentNodeIdSymbol, encodeURIComponent(currentNode.id.replace(fileNodeIdPrefix, '')));
-
-                      // File node rename request.
                       await axios({
                         method: 'PUT',
                         url,
                         data: (() => {
-                          // Execute if there is a callback set up that returns data to be sent to the server.
                           const data = {text: currentNode.text};
                           if (isPlainObject(this.#options.ajax.renameFile) && (this.#options.ajax.renameFile as TreeAjaxOptions).data)
                             (this.#options.ajax.renameFile as TreeAjaxOptions).data!(data, currentNode);
@@ -598,7 +473,7 @@ export default class Tree {
    * @return {Tree}
    */
   public onReady(handler: (event: any) => void): Tree {
-    this.#readyhHandler = handler;
+    this.#readyHandler = handler;
     return this;
   }
 
@@ -712,10 +587,10 @@ export default class Tree {
   }
 
   /**
-   * Get the JSON representation of a node (or the actual jQuery extended DOM node) by using any input (child DOM element, ID string, selector, etc).
+   * Get the JSON representation of a node (or the actual DOM node) by using any input (child DOM element, ID string, selector, etc).
    * @param {any} nodeObject An array can be used to deselect multiple nodes.
-   * @param {boolean} asDom
-   * @return {Object|jQuery}
+   * @param {boolean} asDom If true, returns the DOM node instead of the JSON representation.
+   * @return {Object|HTMLElement}
    */
   #getNode(nodeObject: any, asDom: boolean = false) {
     return this.#instance.get_node(nodeObject, asDom);
@@ -757,10 +632,7 @@ export default class Tree {
    * @param {{[key: string]: any}} nodeObject Node object.
    */
   #setFileNodeIDPrefix(nodeData: {[key: string]: any}): void {
-    // Save raw ID of file node.
     nodeData.raw_id = nodeData.id;
-
-    // Prefix file IDs to avoid duplication with folder IDs.
     nodeData.id = `${fileNodeIdPrefix}${nodeData.id}`;
   }
 
@@ -773,7 +645,7 @@ export default class Tree {
   #getURLFromAjaxOption(options: string|((node: any) => string)|TreeAjaxOptions, node: any): string {
     if (isString(options))
       return options as string;
-    else if (isFunction(options))
+    else if (isFn(options))
       return (options as (node: any) => string)(node);
     else if (isPlainObject(options)) {
       if (isString((options as TreeAjaxOptions).url))
@@ -813,7 +685,7 @@ export default class Tree {
         deleteFolderButton: 'Delete the folder',
         deleteFolderCancelButton: 'Cancel',
         deleteFolderSuccessful: '_FOLDER_ has been deleted.',// The "_FOLDER_" in the text is set to the name of the folder to be deleted.
-        renameFolderManu: 'Rename folder',
+        renameFolderMenu: 'Rename folder',
         newFolderName: 'New Folder',
         createFileMenu: 'Create file',
         createFileSuccessful: '_FILE_ has been created.',// The "_FILE_" in the text is set to the name of the created file.
@@ -822,7 +694,7 @@ export default class Tree {
         deleteFileButton: 'Delete file',
         deleteFileCancelButton: 'Cancel',
         deleteFileSuccessful: '_FILE_ has been deleted.',// The "_FILE_" in the text is set to the name of the file to be deleted.
-        renameFileManu: 'Rename file',
+        renameFileMenu: 'Rename file',
         newFileName: 'New File',
         unknownErrorTitle: 'An unexpected error has occurred.',
         unknownErrorMessage: 'The process was interrupted due to an error. Please try again.',

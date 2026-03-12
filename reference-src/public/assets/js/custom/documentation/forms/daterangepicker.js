@@ -1,0 +1,33 @@
+/*
+ * ATTENTION: The "eval" devtool has been used (maybe by default in mode: "development").
+ * This devtool is neither made for production nor for readable output files.
+ * It uses "eval()" calls to create a separate source file in the browser devtools.
+ * If you are trying to read the output file, select a different devtool (https://webpack.js.org/configuration/devtool/)
+ * or disable the default devtool with "devtool: false".
+ * If you are looking for production-ready output files, see mode: "production" (https://webpack.js.org/configuration/mode/).
+ */
+/******/ (() => { // webpackBootstrap
+/******/ 	"use strict";
+/******/ 	var __webpack_modules__ = ({
+
+/***/ "../../../themes/docs/html/src/js/custom/documentation/forms/daterangepicker.js":
+/*!**************************************************************************************!*\
+  !*** ../../../themes/docs/html/src/js/custom/documentation/forms/daterangepicker.js ***!
+  \**************************************************************************************/
+/***/ (() => {
+
+eval("\n\n// Class definition\nvar KTFormsDaterangepickerDemos = function() {\n    // Private functions\n    var example1 = function(element) {\n        $(\"#kt_daterangepicker_1\").daterangepicker();\n    }\n\n    var example2 = function(element) {\n        $(\"#kt_daterangepicker_2\").daterangepicker({\n            timePicker: true,\n            startDate: moment().startOf(\"hour\"),\n            endDate: moment().startOf(\"hour\").add(32, \"hour\"),\n            locale: {\n                format: \"M/DD hh:mm A\"\n            }\n        });\n    }\n\n    var example3 = function(element) {\n        $(\"#kt_daterangepicker_3\").daterangepicker({\n                singleDatePicker: true,\n                showDropdowns: true,\n                minYear: 1901,\n                maxYear: parseInt(moment().format(\"YYYY\"),12)\n            }, function(start, end, label) {\n                var years = moment().diff(start, \"years\");\n                alert(\"You are \" + years + \" years old!\");\n            }\n        );\n    }\n\n    var example4 = function(element) {\n        var start = moment().subtract(29, \"days\");\n        var end = moment();\n\n        function cb(start, end) {\n            $(\"#kt_daterangepicker_4\").html(start.format(\"MMMM D, YYYY\") + \" - \" + end.format(\"MMMM D, YYYY\"));\n        }\n\n        $(\"#kt_daterangepicker_4\").daterangepicker({\n            startDate: start,\n            endDate: end,\n            ranges: {\n            \"Today\": [moment(), moment()],\n            \"Yesterday\": [moment().subtract(1, \"days\"), moment().subtract(1, \"days\")],\n            \"Last 7 Days\": [moment().subtract(6, \"days\"), moment()],\n            \"Last 30 Days\": [moment().subtract(29, \"days\"), moment()],\n            \"This Month\": [moment().startOf(\"month\"), moment().endOf(\"month\")],\n            \"Last Month\": [moment().subtract(1, \"month\").startOf(\"month\"), moment().subtract(1, \"month\").endOf(\"month\")]\n            }\n        }, cb);\n\n        cb(start, end);\n    }\n\n    var example5 = function(element) {\n        $(\"#kt_daterangepicker_5\").daterangepicker();\n    }    \n\n    return {\n        // Public Functions\n        init: function(element) {\n            example1();\n            example2();\n            example3();\n            example4();\n            example5();\n        }\n    };\n}();\n\n// On document ready\nKTUtil.onDOMContentLoaded(function() {\n    KTFormsDaterangepickerDemos.init();\n});\n\n\n//# sourceURL=webpack://keenthemes/../../../themes/docs/html/src/js/custom/documentation/forms/daterangepicker.js?");
+
+/***/ })
+
+/******/ 	});
+/************************************************************************/
+/******/ 	
+/******/ 	// startup
+/******/ 	// Load entry module and return exports
+/******/ 	// This entry module can't be inlined because the eval devtool is used.
+/******/ 	var __webpack_exports__ = {};
+/******/ 	__webpack_modules__["../../../themes/docs/html/src/js/custom/documentation/forms/daterangepicker.js"]();
+/******/ 	
+/******/ })()
+;

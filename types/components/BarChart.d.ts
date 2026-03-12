@@ -2,7 +2,7 @@ import BarChartOptions from '~/interfaces/BarChartOptions';
 /**
  * Bar chart based on <a href="https://apexcharts.com/" target="_blank">ApexCharts</a>.
  */
-export default class {
+export default class BarChart {
     #private;
     /**
      * Read-only ApexCharts instance.
@@ -11,10 +11,10 @@ export default class {
     get instance(): ApexCharts | undefined;
     /**
      * Create a new instance of the BarChart class.
-     * @param {string|HTMLElement|JQuery} element HTMLElement selector, element, or JQuery object.
+     * @param {string|HTMLElement} element CSS selector string or HTMLElement.
      * @param {BarChartOptions} options Chart options.
      */
-    constructor(element: string | HTMLElement | JQuery, options: BarChartOptions);
+    constructor(element: string | HTMLElement, options: BarChartOptions);
     /**
      * Redraw the chart.
      */

@@ -32,7 +32,6 @@ import IsURLOptions from '~/interfaces/IsURLOptions'
  * ```
  */
 export default (value: string, options?: IsURLOptions): boolean => {
-  // Initialize options.
   options = merge({
     requireFQDNTld: true,
     allowFQDNWildcard: false,
@@ -40,7 +39,6 @@ export default (value: string, options?: IsURLOptions): boolean => {
     allowQueryComponents: false,
   }, options);
 
-  // Returns validation results.
   return validator.isURL(value, {
     protocols: ['https', 'http'],// Valid protocols can be modified with this option.
     require_protocol: true,// If true, returns false if no protocols correspond to the protocols option.

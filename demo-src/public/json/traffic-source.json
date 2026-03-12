@@ -1,0 +1,7 @@
+[
+  {"name": "Direct", "data": 35, "color": "#009EF7"},
+  {"name": "Organic Search", "data": 28, "color": "#50CD89"},
+  {"name": "Referral", "data": 18, "color": "#7239EA"},
+  {"name": "Social Media", "data": 12, "color": "#F1416C"},
+  {"name": "Email", "data": 7, "color": "#FFC700"}
+]

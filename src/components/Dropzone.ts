@@ -43,7 +43,7 @@ export default class DropzoneComponent {
 
   /**
    * Create a new instance of the DropzoneComponent class.
-   * @param {string|HTMLElement|JQuery} element HTMLElement selector, element, or JQuery object.
+   * @param {string|HTMLElement} element CSS selector string or HTMLElement.
    * @param {HTMLInputElement} options.hiddenInputContent? hidden element to store the uploaded content. For media data such as images and PDFs, DataURL is set; for text data such as CSV, text data is set.
    * @param {string} options.acceptedFiles? A comma-separated list of MIME types or file extensions (e.g., "image/*,application/pdf,.psd") for files that are allowed to be uploaded. Default is none (undefined).
    * @param {number} options.maxFilesize? The maximum filesize (in bytes) that is allowed to be uploaded. Default is none (undefined).
@@ -53,16 +53,12 @@ export default class DropzoneComponent {
    *                                          Default is "File is too big ({{filesize}}MiB). Max filesize: {{maxFilesize}}MiB.".
    *                                          "{{filesize}}" is set to the selected file size, and "{{maxFilesize}}" is set to the file size that can be uploaded.
    */
-  public constructor(element: string|HTMLElement|JQuery, options: DropzoneOptions) {
-    // Check parameters.
+  public constructor(element: string|HTMLElement, options: DropzoneOptions) {
     if (isString(element))
-      element = $(element as string).get(0) as HTMLElement;
-    else if (element instanceof $)
-      element = (element as JQuery).get(0) as HTMLElement;
+      element = document.querySelector(element as string) as HTMLElement;
     else if (!(element instanceof HTMLElement))
-      throw new TypeError('element parameter should be HTMLElement selectors, elements, and JQuery object');
+      throw new TypeError('element parameter should be a CSS selector string or HTMLElement');
 
-    // Initialize options.
     options = merge({
       hiddenInputContent: undefined,
       acceptedFiles: undefined,
@@ -72,7 +68,6 @@ export default class DropzoneComponent {
       dictDescriptionMessage: undefined,
     }, options);
 
-    // Container HTML.
     element.classList.add('dropzone');
     element.innerHTML = hbs.compile(
       `<!--begin::Message-->
@@ -91,12 +86,10 @@ export default class DropzoneComponent {
       </div>
       <!--end::Message-->`)({options});
 
-    // An instance of this class.
+    // Capture `this` for use inside Dropzone callbacks where `this` refers to the Dropzone instance.
     const self = this;
 
-    // Initialize dropzone.
     new window.Dropzone(element, {
-    // this.#dropzone = new window.Dropzone(element, {
       url: 'dummy',
       acceptedFiles: options.acceptedFiles,
       maxFiles: 1,
@@ -115,10 +108,6 @@ export default class DropzoneComponent {
           }
           self.#addFileHandler(file);
         });
-        // this.on('maxfilesexceeded', function(this: Dropzone, file: Dropzone.DropzoneFile) {
-        //   this.removeAllFiles();
-        //   this.addFile(file);
-        // });
         this.on('removedfile', function(this: Dropzone, file: Dropzone.DropzoneFile) {
           if (options.hiddenInputContent)
             (options.hiddenInputContent as HTMLInputElement).value = '';

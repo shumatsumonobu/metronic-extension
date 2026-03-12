@@ -1,0 +1,115 @@
+{{> head title="CKEditor & Bootstrap Integration by KeenThemes" }}
+{{> body-open }}
+{{> sidebar }}
+{{> header-top }}
+<ul class="breadcrumb breadcrumb-separatorless fw-semibold fs-6 my-1">
+												<!--begin::Item-->
+												<li class="breadcrumb-item text-gray-600">
+													<a href="index.html" class="text-gray-600 text-hover-primary">Home</a>
+												</li>
+												<!--end::Item-->
+												<!--begin::Item-->
+												<li class="breadcrumb-item">
+													<span class="bullet w-5px h-2px"></span>
+												</li>
+												<!--end::Item-->
+												<!--begin::Item-->
+												<li class="breadcrumb-item text-gray-600">CKEditor</li>
+												<!--end::Item-->
+												<!--begin::Item-->
+												<li class="breadcrumb-item">
+													<span class="bullet w-5px h-2px"></span>
+												</li>
+												<!--end::Item-->
+												<!--begin::Item-->
+												<li class="breadcrumb-item text-gray-900">Overview</li>
+												<!--end::Item-->
+											</ul>
+											<!--end::Breadcrumb-->
+{{> header-bottom }}
+					<!--begin::Content-->
+					<div class="docs-content d-flex flex-column flex-column-fluid" id="kt_docs_content">
+						<!--begin::Container-->
+						<div class="container d-flex flex-column flex-lg-row" id="kt_docs_content_container">
+							<!--begin::Card-->
+							<div class="card card-docs flex-row-fluid mb-2" id="kt_docs_content_card">
+								<!--begin::Card Body-->
+								<div class="card-body fs-6 py-15 px-10 py-lg-15 px-lg-15 text-gray-700">
+									<!--begin::Section-->
+									<div class="pb-10">
+										<!--begin::Heading-->
+										<h1 class="anchor fw-bold mb-5" data-kt-scroll-offset="85" id="overview">
+										<a href="#overview" data-kt-scroll-toggle=""></a>Overview</h1>
+										<!--end::Heading-->
+										<!--begin::Block-->
+										<div class="py-5">CKEditor is Modern JavaScript rich text editor with a modular architecture. Its clean UI and features provide the perfect WYSIWYG UX for creating semantic content.. For more info see 
+										<a href="https://ckeditor.com/docs/ckeditor5/latest/" class="fw-bold me-1">the official site</a>and 
+										<a class="fw-bold" href="https://github.com/ckeditor/ckeditor5">the Github repository</a>.</div>
+										<!--end::Block-->
+									</div>
+									<!--end::Section-->
+									<!--begin::Section-->
+									<div class="py-10">
+										<!--begin::Heading-->
+										<h1 class="anchor fw-bold mb-5" data-kt-scroll-offset="85" id="usage">
+										<a href="#usage" data-kt-scroll-toggle=""></a>Usage</h1>
+										<!--end::Heading-->
+										<!--begin::Block-->
+										<div class="py-5">CKEditor's script bundles are separate from our global bundle and required to be included and initialized manually on related pages. Each CKEditor Build has it's own Javascript file to include. Therefore, include the specifc JS files accordingly.</div>
+										<!--end::Block-->
+										<!--begin::Code-->
+										<div class="py-5">
+											<!--begin::Highlight-->
+											<div class="highlight">
+												<button class="highlight-copy btn" data-bs-toggle="tooltip" title="Copy code">copy</button>
+												<div class="highlight-code">
+													<pre class="language-html">
+<code class="language-html">&lt;!--CKEditor Build Bundles:: Only include the relevant bundles accordingly--&gt;
+&lt;script src=&quot;assets/plugins/custom/ckeditor/ckeditor-classic.bundle.js&quot;&gt;&lt;/script&gt;
+&lt;script src=&quot;assets/plugins/custom/ckeditor/ckeditor-inline.bundle.js&quot;&gt;&lt;/script&gt;
+&lt;script src=&quot;assets/plugins/custom/ckeditor/ckeditor-balloon.bundle.js&quot;&gt;&lt;/script&gt;
+&lt;script src=&quot;assets/plugins/custom/ckeditor/ckeditor-balloon-block.bundle.js&quot;&gt;&lt;/script&gt;
+&lt;script src=&quot;assets/plugins/custom/ckeditor/ckeditor-document.bundle.js&quot;&gt;&lt;/script&gt;</code>
+</pre>
+												</div>
+											</div>
+											<!--end::Highlight-->
+										</div>
+										<!--end::Code-->
+									</div>
+									<!--end::Section-->
+									<!--begin::Section-->
+									<div class="pt-10">
+										<!--begin::Heading-->
+										<h1 class="anchor fw-bold mb-5" data-kt-scroll-offset="85" id="initialization">
+										<a href="#initialization" data-kt-scroll-toggle=""></a>Initialization</h1>
+										<!--end::Heading-->
+										<!--begin::Block-->
+										<div class="pt-5">
+											<ul class="py-0">
+												<li class="py-2">CKEditor's Javascript is required to be added into the page via the 
+												<a href="#usage" class="me-1" data-kt-scroll-toggle="">usage code</a>snippet above, along with our other global bundles.</li>
+												<li class="py-2">For the Classic CKEditor build, add a blank (or populated) 
+												<code>textarea</code>element with a unique 
+												<code>id</code>to initialize with JS.</li>
+												<li class="py-2">For the all other CKEditor builds, add a blank (or populated) 
+												<code>div</code>element with a unique 
+												<code>id</code>to initialize with JS.</li>
+											</ul>
+										</div>
+										<!--end::Block-->
+									</div>
+									<!--end::Section-->
+								</div>
+								<!--end::Card Body-->
+							</div>
+							<!--end::Card-->
+						</div>
+						<!--end::Container-->
+					</div>
+					<!--end::Content-->
+{{> scripts }}
+		<!--end::Javascript-->
+	</body>
+	<!--end::Body-->
+</html>

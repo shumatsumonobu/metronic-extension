@@ -2,7 +2,7 @@ import { SweetAlertOptions } from 'sweetalert2';
 /**
  * Dialogue based on sweetalert2.
  */
-export default class {
+export default class Dialog {
     #private;
     /**
      * Show the confirm dialog.

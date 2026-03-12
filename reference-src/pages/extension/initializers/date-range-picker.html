@@ -1,0 +1,286 @@
+{{> head title="initDateRangePicker - metronic-extension" }}
+{{> body-open }}
+{{> sidebar }}
+{{> header-top }}
+<ul class="breadcrumb breadcrumb-separatorless fw-semibold fs-6 my-1">
+												<li class="breadcrumb-item text-gray-600">
+													<a href="index.html" class="text-gray-600 text-hover-primary">Home</a>
+												</li>
+												<li class="breadcrumb-item">
+													<span class="bullet w-5px h-2px"></span>
+												</li>
+												<li class="breadcrumb-item text-gray-600">Initializers</li>
+												<li class="breadcrumb-item">
+													<span class="bullet w-5px h-2px"></span>
+												</li>
+												<li class="breadcrumb-item text-gray-900">initDateRangePicker</li>
+											</ul>
+{{> header-bottom }}
+					<div class="docs-content d-flex flex-column flex-column-fluid" id="kt_docs_content">
+						<div class="container d-flex flex-column flex-lg-row" id="kt_docs_content_container">
+							<div class="card card-docs flex-row-fluid mb-2" id="kt_docs_content_card">
+								<div class="card-body fs-6 pt-15 pb-5 px-10 pt-lg-15 pb-lg-5 px-lg-15 text-gray-700">
+									<div class="pb-10">
+										<h1 class="anchor fw-bold mb-5" id="overview" data-kt-scroll-offset="50">
+										<a href="#overview"></a>Overview</h1>
+										<div class="py-5">Initializes a date range picker input using <a href="https://www.daterangepicker.com/" target="_blank">daterangepicker</a>. Supports min/max dates, max days, locale, and custom date formats.</div>
+									</div>
+									<div class="py-10">
+										<h1 class="anchor fw-bold mb-5" id="import" data-kt-scroll-offset="50">
+										<a href="#import"></a>Import</h1>
+										<div class="py-5">
+											<div class="highlight">
+												<button class="highlight-copy btn" data-bs-toggle="tooltip" title="Copy code">copy</button>
+												<div class="highlight-code">
+													<pre class="language-javascript">
+<code class="language-javascript">import {initializers} from 'metronic-extension';
+const {initDateRangePicker} = initializers;</code>
+</pre>
+												</div>
+											</div>
+										</div>
+									</div>
+									<div class="py-10">
+										<h1 class="anchor fw-bold mb-5" id="signature" data-kt-scroll-offset="50">
+										<a href="#signature"></a>Signature</h1>
+										<div class="py-5">
+											<div class="highlight">
+												<button class="highlight-copy btn" data-bs-toggle="tooltip" title="Copy code">copy</button>
+												<div class="highlight-code">
+													<pre class="language-typescript">
+<code class="language-typescript">initDateRangePicker(element: string | HTMLInputElement, options?: DateRangePickerOptions): daterangepicker</code>
+</pre>
+												</div>
+											</div>
+										</div>
+										<div class="table-responsive">
+											<table class="table table-row-bordered">
+												<thead>
+													<tr class="fw-bold fs-6 text-gray-800">
+														<th>Parameter</th>
+														<th>Type</th>
+														<th>Default</th>
+														<th>Description</th>
+													</tr>
+												</thead>
+												<tbody>
+													<tr>
+														<td><code>element</code></td>
+														<td><code>string | HTMLInputElement</code></td>
+														<td>-</td>
+														<td>CSS selector string or HTMLInputElement.</td>
+													</tr>
+													<tr>
+														<td><code>options.minDate</code></td>
+														<td><code>string</code></td>
+														<td>-</td>
+														<td>Earliest selectable date.</td>
+													</tr>
+													<tr>
+														<td><code>options.maxDate</code></td>
+														<td><code>string</code></td>
+														<td>-</td>
+														<td>Latest selectable date.</td>
+													</tr>
+													<tr>
+														<td><code>options.maxDays</code></td>
+														<td><code>number</code></td>
+														<td>-</td>
+														<td>Maximum number of days that can be selected.</td>
+													</tr>
+													<tr>
+														<td><code>options.locale</code></td>
+														<td><code>string</code></td>
+														<td>-</td>
+														<td>Language code (e.g. "ja", "en").</td>
+													</tr>
+													<tr>
+														<td><code>options.format</code></td>
+														<td><code>string</code></td>
+														<td><code>'YYYY/M/D'</code></td>
+														<td>Date format string.</td>
+													</tr>
+													<tr>
+														<td><code>options.autoUpdateInput</code></td>
+														<td><code>boolean</code></td>
+														<td><code>true</code></td>
+														<td>Auto-update input value on selection.</td>
+													</tr>
+													<tr>
+														<td><code>options.language.applyLabel</code></td>
+														<td><code>string</code></td>
+														<td><code>'Apply'</code></td>
+														<td>Apply button text.</td>
+													</tr>
+													<tr>
+														<td><code>options.language.cancelLabel</code></td>
+														<td><code>string</code></td>
+														<td><code>'Cancel'</code></td>
+														<td>Cancel button text.</td>
+													</tr>
+												</tbody>
+											</table>
+										</div>
+									</div>
+									<div class="py-10">
+										<h1 class="anchor fw-bold mb-5" id="basic-example" data-kt-scroll-offset="50">
+										<a href="#basic-example"></a>Basic Example</h1>
+										<div class="py-5">Click the input field below to open the date range picker.</div>
+										<div class="py-5">
+											<div class="rounded border p-10">
+												<label class="form-label">Select date range</label>
+												<input id="dateRangePickerDemo" class="form-control form-control-solid" placeholder="Pick date range">
+											</div>
+										</div>
+										<div class="py-5">
+											<div class="highlight">
+												<button class="highlight-copy btn" data-bs-toggle="tooltip" title="Copy code">copy</button>
+												<ul class="nav nav-pills" role="tablist">
+													<li class="nav-item"><a class="nav-link active" data-bs-toggle="tab" href="#basic-html-tab" role="tab">HTML</a></li>
+													<li class="nav-item"><a class="nav-link" data-bs-toggle="tab" href="#basic-js-tab" role="tab">JAVASCRIPT</a></li>
+												</ul>
+												<div class="tab-content">
+													<div class="tab-pane fade show active" id="basic-html-tab" role="tabpanel">
+														<div class="highlight-code">
+															<pre class="language-html">
+<code class="language-html">&lt;label class="form-label"&gt;Select date range&lt;/label&gt;
+&lt;input id="dateRangePicker" class="form-control form-control-solid" placeholder="Pick date range"&gt;</code>
+</pre>
+														</div>
+													</div>
+													<div class="tab-pane fade" id="basic-js-tab" role="tabpanel">
+														<div class="highlight-code">
+															<pre class="language-javascript">
+<code class="language-javascript">import {initializers} from 'metronic-extension';
+const {initDateRangePicker} = initializers;
+
+const picker = initDateRangePicker('#dateRangePicker', {
+  format: 'YYYY/MM/DD',
+});</code>
+</pre>
+														</div>
+													</div>
+												</div>
+											</div>
+										</div>
+									</div>
+									<div class="py-10">
+										<h1 class="anchor fw-bold mb-5" id="constrained-example" data-kt-scroll-offset="50">
+										<a href="#constrained-example"></a>Constrained Example</h1>
+										<div class="py-5">A date range picker with <code>maxDays</code> constraint (max 7 days). Dates beyond 7 days from the start date cannot be selected.</div>
+										<div class="py-5">
+											<div class="rounded border p-10">
+												<label class="form-label">Select date range (max 7 days)</label>
+												<input id="dateRangePickerDemo2" class="form-control form-control-solid" placeholder="Pick date range">
+											</div>
+										</div>
+										<div class="py-5">
+											<div class="highlight">
+												<button class="highlight-copy btn" data-bs-toggle="tooltip" title="Copy code">copy</button>
+												<ul class="nav nav-pills" role="tablist">
+													<li class="nav-item"><a class="nav-link active" data-bs-toggle="tab" href="#constrained-html-tab" role="tab">HTML</a></li>
+													<li class="nav-item"><a class="nav-link" data-bs-toggle="tab" href="#constrained-js-tab" role="tab">JAVASCRIPT</a></li>
+												</ul>
+												<div class="tab-content">
+													<div class="tab-pane fade show active" id="constrained-html-tab" role="tabpanel">
+														<div class="highlight-code">
+															<pre class="language-html">
+<code class="language-html">&lt;label class="form-label"&gt;Select date range (max 7 days)&lt;/label&gt;
+&lt;input id="dateRangePicker" class="form-control form-control-solid" placeholder="Pick date range"&gt;</code>
+</pre>
+														</div>
+													</div>
+													<div class="tab-pane fade" id="constrained-js-tab" role="tabpanel">
+														<div class="highlight-code">
+															<pre class="language-javascript">
+<code class="language-javascript">import {initializers} from 'metronic-extension';
+const {initDateRangePicker} = initializers;
+
+const picker = initDateRangePicker('#dateRangePicker', {
+  format: 'YYYY/MM/DD',
+  maxDays: 7,
+});</code>
+</pre>
+														</div>
+													</div>
+												</div>
+											</div>
+										</div>
+									</div>
+								</div>
+								<div class="d-flex justify-content-between gap-3 pt-0 pb-10 px-10 px-lg-15">
+									<a href="extension/initializers/date-range-menu.html" class="btn btn-light-primary d-flex align-items-center justify-content-start w-50 py-4">
+										<i class="ki-duotone ki-arrow-left fs-2x"><span class="path1"></span><span class="path2"></span></i>
+										<span class="text-start ms-3">
+											<span class="fw-semibold d-block fs-7">Previous</span>
+											<span class="fw-bold fs-3">initDateRangeMenu</span>
+										</span>
+									</a>
+									<a href="extension/initializers/pwd-toggle.html" class="btn btn-light-primary d-flex align-items-center justify-content-end w-50 py-4">
+										<span class="text-end me-3">
+											<span class="fw-semibold d-block fs-7">Next</span>
+											<span class="fw-bold fs-3">initPwdToggle</span>
+										</span>
+										<i class="ki-duotone ki-arrow-right fs-2x"><span class="path1"></span><span class="path2"></span></i>
+									</a>
+								</div>
+							</div>
+							<div class="ms-7 flex-row-auto w-lg-250px">
+							<div class="card card-flush d-none d-lg-flex" data-kt-sticky="true" data-kt-sticky-name="sidebar-navs" data-kt-sticky-offset="{default: false, lg: 250}" data-kt-sticky-width="250px" data-kt-sticky-animation="false" data-kt-sticky-left="auto" data-kt-sticky-top="25px" data-kt-sticky-zindex="5">
+								<div class="card-body px-0 px-6 py-6">
+									<ul id="kt_sidebar_nav" class="nav nav-flush menu menu-column menu-title-gray-700 menu-bullet-gray-300 menu-state-primary fw-semibold fs-6 mb-8">
+											<li class="menu-item py-2 px-3">
+												<a href="#overview" data-kt-scroll-toggle="true" class="menu-link p-0 nav-link">
+													<span class="menu-bullet"><span class="bullet bullet-dot"></span></span>
+													<span class="menu-title">Overview</span>
+												</a>
+											</li>
+											<li class="menu-item py-2 px-3">
+												<a href="#import" data-kt-scroll-toggle="true" class="menu-link p-0 nav-link">
+													<span class="menu-bullet"><span class="bullet bullet-dot"></span></span>
+													<span class="menu-title">Import</span>
+												</a>
+											</li>
+											<li class="menu-item py-2 px-3">
+												<a href="#signature" data-kt-scroll-toggle="true" class="menu-link p-0 nav-link">
+													<span class="menu-bullet"><span class="bullet bullet-dot"></span></span>
+													<span class="menu-title">Signature</span>
+												</a>
+											</li>
+											<li class="menu-item py-2 px-3">
+												<a href="#basic-example" data-kt-scroll-toggle="true" class="menu-link p-0 nav-link">
+													<span class="menu-bullet"><span class="bullet bullet-dot"></span></span>
+													<span class="menu-title">Basic Example</span>
+												</a>
+											</li>
+											<li class="menu-item py-2 px-3">
+												<a href="#constrained-example" data-kt-scroll-toggle="true" class="menu-link p-0 nav-link">
+													<span class="menu-bullet"><span class="bullet bullet-dot"></span></span>
+													<span class="menu-title">Constrained Example</span>
+												</a>
+											</li>
+									</ul>
+								</div>
+							</div>
+						</div>
+						</div>
+					</div>
+{{> scripts }}
+	<script>
+	(function() {
+		var initDateRangePicker = metronicExtension.initializers.initDateRangePicker;
+
+		// Basic example
+		initDateRangePicker('#dateRangePickerDemo', {
+			format: 'YYYY/MM/DD',
+		});
+
+		// Constrained example - max 7 days
+		initDateRangePicker('#dateRangePickerDemo2', {
+			format: 'YYYY/MM/DD',
+			maxDays: 7,
+		});
+	})();
+	</script>
+</body>
+</html>

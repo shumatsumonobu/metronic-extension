@@ -6,8 +6,8 @@
  * ```js
  * import {utils} from 'metronic-extension';
  * 
- * utils.escapeHtml('I <b>think</b> this is good.');// -> I &lt;b&gt;think&lt;/b&gt; this is good.
- * utils.escapeHtml('John "Johnny" Smith');// -> John &quot;Johnny&quot; Smith
+ * utils.escapeHTML('I <b>think</b> this is good.');// -> I &lt;b&gt;think&lt;/b&gt; this is good.
+ * utils.escapeHTML('John "Johnny" Smith');// -> John &quot;Johnny&quot; Smith
  * ```
  */
 export default (str: string): string => {

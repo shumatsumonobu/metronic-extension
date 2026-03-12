@@ -1,0 +1,202 @@
+{{> head title="initTooltip - metronic-extension" }}
+{{> body-open }}
+{{> sidebar }}
+{{> header-top }}
+<ul class="breadcrumb breadcrumb-separatorless fw-semibold fs-6 my-1">
+												<li class="breadcrumb-item text-gray-600">
+													<a href="index.html" class="text-gray-600 text-hover-primary">Home</a>
+												</li>
+												<li class="breadcrumb-item">
+													<span class="bullet w-5px h-2px"></span>
+												</li>
+												<li class="breadcrumb-item text-gray-600">Initializers</li>
+												<li class="breadcrumb-item">
+													<span class="bullet w-5px h-2px"></span>
+												</li>
+												<li class="breadcrumb-item text-gray-900">initTooltip</li>
+											</ul>
+{{> header-bottom }}
+					<div class="docs-content d-flex flex-column flex-column-fluid" id="kt_docs_content">
+						<div class="container d-flex flex-column flex-lg-row" id="kt_docs_content_container">
+							<div class="card card-docs flex-row-fluid mb-2" id="kt_docs_content_card">
+								<div class="card-body fs-6 pt-15 pb-5 px-10 pt-lg-15 pb-lg-5 px-lg-15 text-gray-700">
+									<div class="pb-10">
+										<h1 class="anchor fw-bold mb-5" id="overview" data-kt-scroll-offset="50">
+										<a href="#overview"></a>Overview</h1>
+										<div class="py-5">Initializes Bootstrap tooltips on all matching elements within a container. Useful for dynamically added elements where Bootstrap's automatic tooltip initialization hasn't run. Automatically finds elements with <code>data-bs-toggle="tooltip"</code> and creates tooltip instances.</div>
+									</div>
+									<div class="py-10">
+										<h1 class="anchor fw-bold mb-5" id="import" data-kt-scroll-offset="50">
+										<a href="#import"></a>Import</h1>
+										<div class="py-5">
+											<div class="highlight">
+												<button class="highlight-copy btn" data-bs-toggle="tooltip" title="Copy code">copy</button>
+												<div class="highlight-code">
+													<pre class="language-javascript">
+<code class="language-javascript">import {initializers} from 'metronic-extension';
+const {initTooltip} = initializers;</code>
+</pre>
+												</div>
+											</div>
+										</div>
+									</div>
+									<div class="py-10">
+										<h1 class="anchor fw-bold mb-5" id="signature" data-kt-scroll-offset="50">
+										<a href="#signature"></a>Signature</h1>
+										<div class="py-5">
+											<div class="highlight">
+												<button class="highlight-copy btn" data-bs-toggle="tooltip" title="Copy code">copy</button>
+												<div class="highlight-code">
+													<pre class="language-typescript">
+<code class="language-typescript">initTooltip(element: string | HTMLElement, tooltipSelector?: string): bootstrap.Tooltip[]</code>
+</pre>
+												</div>
+											</div>
+										</div>
+										<div class="table-responsive">
+											<table class="table table-row-bordered">
+												<thead>
+													<tr class="fw-bold fs-6 text-gray-800">
+														<th>Parameter</th>
+														<th>Type</th>
+														<th>Default</th>
+														<th>Description</th>
+													</tr>
+												</thead>
+												<tbody>
+													<tr>
+														<td><code>element</code></td>
+														<td><code>string | HTMLElement</code></td>
+														<td>-</td>
+														<td>CSS selector string or HTMLElement.</td>
+													</tr>
+													<tr>
+														<td><code>tooltipSelector</code></td>
+														<td><code>string</code></td>
+														<td><code>'[data-bs-toggle="tooltip"]'</code></td>
+														<td>Selector for elements to initialize tooltips on.</td>
+													</tr>
+												</tbody>
+											</table>
+										</div>
+										<div class="py-5"><strong>Returns:</strong> <code>bootstrap.Tooltip[]</code> — Array of Bootstrap Tooltip instances.</div>
+									</div>
+									<div class="py-10">
+										<h1 class="anchor fw-bold mb-5" id="example" data-kt-scroll-offset="50">
+										<a href="#example"></a>Example</h1>
+										<div class="py-5">Hover over the buttons below to see the tooltips.</div>
+										<div class="py-5">
+											<div class="rounded border p-10">
+												<div id="tooltipDemo" class="d-flex gap-3">
+													<button type="button" class="btn btn-primary" data-bs-toggle="tooltip" data-bs-placement="top" title="Tooltip on top">Top</button>
+													<button type="button" class="btn btn-success" data-bs-toggle="tooltip" data-bs-placement="right" title="Tooltip on right">Right</button>
+													<button type="button" class="btn btn-warning" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Tooltip on bottom">Bottom</button>
+													<button type="button" class="btn btn-danger" data-bs-toggle="tooltip" data-bs-placement="left" title="Tooltip on left">Left</button>
+												</div>
+											</div>
+										</div>
+										<div class="py-5">
+											<div class="highlight">
+												<button class="highlight-copy btn" data-bs-toggle="tooltip" title="Copy code">copy</button>
+												<ul class="nav nav-pills" role="tablist">
+													<li class="nav-item"><a class="nav-link active" data-bs-toggle="tab" href="#example-html-tab" role="tab">HTML</a></li>
+													<li class="nav-item"><a class="nav-link" data-bs-toggle="tab" href="#example-js-tab" role="tab">JAVASCRIPT</a></li>
+												</ul>
+												<div class="tab-content">
+													<div class="tab-pane fade show active" id="example-html-tab" role="tabpanel">
+														<div class="highlight-code">
+															<pre class="language-html">
+<code class="language-html">&lt;div id="tooltipContainer" class="d-flex gap-3"&gt;
+  &lt;button type="button" class="btn btn-primary"
+          data-bs-toggle="tooltip" data-bs-placement="top"
+          title="Tooltip on top"&gt;Top&lt;/button&gt;
+  &lt;button type="button" class="btn btn-success"
+          data-bs-toggle="tooltip" data-bs-placement="right"
+          title="Tooltip on right"&gt;Right&lt;/button&gt;
+  &lt;button type="button" class="btn btn-warning"
+          data-bs-toggle="tooltip" data-bs-placement="bottom"
+          title="Tooltip on bottom"&gt;Bottom&lt;/button&gt;
+  &lt;button type="button" class="btn btn-danger"
+          data-bs-toggle="tooltip" data-bs-placement="left"
+          title="Tooltip on left"&gt;Left&lt;/button&gt;
+&lt;/div&gt;</code>
+</pre>
+														</div>
+													</div>
+													<div class="tab-pane fade" id="example-js-tab" role="tabpanel">
+														<div class="highlight-code">
+															<pre class="language-javascript">
+<code class="language-javascript">import {initializers} from 'metronic-extension';
+const {initTooltip} = initializers;
+
+// Initialize all tooltips in the container
+const tooltips = initTooltip('#tooltipContainer');</code>
+</pre>
+														</div>
+													</div>
+												</div>
+											</div>
+										</div>
+									</div>
+								</div>
+								<div class="d-flex justify-content-between gap-3 pt-0 pb-10 px-10 px-lg-15">
+									<a href="extension/initializers/pwd-toggle.html" class="btn btn-light-primary d-flex align-items-center justify-content-start w-50 py-4">
+										<i class="ki-duotone ki-arrow-left fs-2x"><span class="path1"></span><span class="path2"></span></i>
+										<span class="text-start ms-3">
+											<span class="fw-semibold d-block fs-7">Previous</span>
+											<span class="fw-bold fs-3">initPwdToggle</span>
+										</span>
+									</a>
+									<a href="extension/validators/is-data-uri.html" class="btn btn-light-primary d-flex align-items-center justify-content-end w-50 py-4">
+										<span class="text-end me-3">
+											<span class="fw-semibold d-block fs-7">Next</span>
+											<span class="fw-bold fs-3">isDataURI</span>
+										</span>
+										<i class="ki-duotone ki-arrow-right fs-2x"><span class="path1"></span><span class="path2"></span></i>
+									</a>
+								</div>
+							</div>
+							<div class="ms-7 flex-row-auto w-lg-250px">
+							<div class="card card-flush d-none d-lg-flex" data-kt-sticky="true" data-kt-sticky-name="sidebar-navs" data-kt-sticky-offset="{default: false, lg: 250}" data-kt-sticky-width="250px" data-kt-sticky-animation="false" data-kt-sticky-left="auto" data-kt-sticky-top="25px" data-kt-sticky-zindex="5">
+								<div class="card-body px-0 px-6 py-6">
+									<ul id="kt_sidebar_nav" class="nav nav-flush menu menu-column menu-title-gray-700 menu-bullet-gray-300 menu-state-primary fw-semibold fs-6 mb-8">
+											<li class="menu-item py-2 px-3">
+												<a href="#overview" data-kt-scroll-toggle="true" class="menu-link p-0 nav-link">
+													<span class="menu-bullet"><span class="bullet bullet-dot"></span></span>
+													<span class="menu-title">Overview</span>
+												</a>
+											</li>
+											<li class="menu-item py-2 px-3">
+												<a href="#import" data-kt-scroll-toggle="true" class="menu-link p-0 nav-link">
+													<span class="menu-bullet"><span class="bullet bullet-dot"></span></span>
+													<span class="menu-title">Import</span>
+												</a>
+											</li>
+											<li class="menu-item py-2 px-3">
+												<a href="#signature" data-kt-scroll-toggle="true" class="menu-link p-0 nav-link">
+													<span class="menu-bullet"><span class="bullet bullet-dot"></span></span>
+													<span class="menu-title">Signature</span>
+												</a>
+											</li>
+											<li class="menu-item py-2 px-3">
+												<a href="#example" data-kt-scroll-toggle="true" class="menu-link p-0 nav-link">
+													<span class="menu-bullet"><span class="bullet bullet-dot"></span></span>
+													<span class="menu-title">Example</span>
+												</a>
+											</li>
+									</ul>
+								</div>
+							</div>
+						</div>
+						</div>
+					</div>
+{{> scripts }}
+	<script>
+	(function() {
+		var initTooltip = metronicExtension.initializers.initTooltip;
+
+		initTooltip('#tooltipDemo');
+	})();
+	</script>
+</body>
+</html>

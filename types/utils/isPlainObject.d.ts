@@ -1,7 +1,7 @@
 /**
  * Check if it is a plain object created by "{}" or "new Object()".
  * @param {any} payload The value to test.
- * @return {boolean} True for function, false otherwise.
+ * @return {boolean} True for plain object, false otherwise.
  * @example
  * ```js
  * import {utils} from 'metronic-extension';

@@ -1,0 +1,752 @@
+{{> head title="DataTable - metronic-extension" }}
+{{> body-open }}
+{{> sidebar }}
+{{> header-top }}
+<ul class="breadcrumb breadcrumb-separatorless fw-semibold fs-6 my-1">
+												<li class="breadcrumb-item text-gray-600">
+													<a href="index.html" class="text-gray-600 text-hover-primary">Home</a>
+												</li>
+												<li class="breadcrumb-item">
+													<span class="bullet w-5px h-2px"></span>
+												</li>
+												<li class="breadcrumb-item text-gray-600">Components</li>
+												<li class="breadcrumb-item">
+													<span class="bullet w-5px h-2px"></span>
+												</li>
+												<li class="breadcrumb-item text-gray-900">DataTable</li>
+											</ul>
+{{> header-bottom }}
+					<div class="docs-content d-flex flex-column flex-column-fluid" id="kt_docs_content">
+						<div class="container d-flex flex-column flex-lg-row" id="kt_docs_content_container">
+							<div class="card card-docs flex-row-fluid mb-2" id="kt_docs_content_card">
+								<div class="card-body fs-6 pt-15 pb-5 px-10 pt-lg-15 pb-lg-5 px-lg-15 text-gray-700">
+									<div class="pb-10">
+										<h1 class="anchor fw-bold mb-5" id="overview" data-kt-scroll-offset="50">
+										<a href="#overview"></a>Overview</h1>
+										<div class="py-5">
+											<code>DataTable</code> is a wrapper around <a href="https://datatables.net/" target="_blank">jQuery DataTables</a> that provides
+											a simplified API for common operations: AJAX data loading, row CRUD, filtering, column visibility, and more.
+										</div>
+									</div>
+									<div class="py-10">
+										<h1 class="anchor fw-bold mb-5" id="import" data-kt-scroll-offset="50">
+										<a href="#import"></a>Import</h1>
+										<div class="py-5">
+											<div class="highlight">
+												<button class="highlight-copy btn" data-bs-toggle="tooltip" title="Copy code">copy</button>
+												<div class="highlight-code">
+													<pre class="language-javascript">
+<code class="language-javascript">import {components} from 'metronic-extension';
+const {DataTable} = components;</code>
+</pre>
+												</div>
+											</div>
+										</div>
+									</div>
+									<div class="py-10">
+										<h1 class="anchor fw-bold mb-5" id="constructor" data-kt-scroll-offset="50">
+										<a href="#constructor"></a>Constructor</h1>
+										<div class="py-5">
+											<div class="highlight">
+												<button class="highlight-copy btn" data-bs-toggle="tooltip" title="Copy code">copy</button>
+												<div class="highlight-code">
+													<pre class="language-javascript">
+<code class="language-javascript">new DataTable(element, options)</code>
+</pre>
+												</div>
+											</div>
+										</div>
+										<div class="table-responsive">
+											<table class="table table-row-bordered">
+												<thead>
+													<tr class="fw-bold fs-6 text-gray-800">
+														<th>Parameter</th>
+														<th>Type</th>
+														<th>Description</th>
+													</tr>
+												</thead>
+												<tbody>
+													<tr>
+														<td><code>element</code></td>
+														<td><code>string | HTMLTableElement</code></td>
+														<td>CSS selector string or HTMLTableElement.</td>
+													</tr>
+													<tr>
+														<td><code>options</code></td>
+														<td><code>DataTableOptions</code></td>
+														<td>Custom options inherited from <a href="https://datatables.net/reference/option/" target="_blank">DataTables.Settings</a>.</td>
+													</tr>
+												</tbody>
+											</table>
+										</div>
+									</div>
+									<div class="py-10">
+										<h1 class="anchor fw-bold mb-5" id="properties" data-kt-scroll-offset="50">
+										<a href="#properties"></a>Properties</h1>
+										<div class="table-responsive">
+											<table class="table table-row-bordered">
+												<thead>
+													<tr class="fw-bold fs-6 text-gray-800">
+														<th>Property</th>
+														<th>Type</th>
+														<th>Description</th>
+													</tr>
+												</thead>
+												<tbody>
+													<tr>
+														<td><code>api</code></td>
+														<td><code>DataTables.Api</code></td>
+														<td>The underlying DataTables API instance for advanced operations.</td>
+													</tr>
+												</tbody>
+											</table>
+										</div>
+									</div>
+									<div class="py-10">
+										<h1 class="anchor fw-bold mb-5" id="methods" data-kt-scroll-offset="50">
+										<a href="#methods"></a>Methods</h1>
+										<div class="table-responsive">
+											<table class="table table-row-bordered">
+												<thead>
+													<tr class="fw-bold fs-6 text-gray-800">
+														<th>Method</th>
+														<th>Return</th>
+														<th>Description</th>
+													</tr>
+												</thead>
+												<tbody>
+													<tr>
+														<td><code>reload(resetPaging?)</code></td>
+														<td><code>Promise&lt;any&gt;</code></td>
+														<td>Reloads data via AJAX. Pass <code>true</code> to reset paging (default: <code>false</code>).</td>
+													</tr>
+													<tr>
+														<td><code>adjustColumns()</code></td>
+														<td><code>void</code></td>
+														<td>Recalculates column widths.</td>
+													</tr>
+													<tr>
+														<td><code>filter(columnSelector, input, regex?)</code></td>
+														<td><code>void</code></td>
+														<td>Filters a column by the given search string.</td>
+													</tr>
+													<tr>
+														<td><code>getContainer()</code></td>
+														<td><code>HTMLElement</code></td>
+														<td>Returns the table wrapper element.</td>
+													</tr>
+													<tr>
+														<td><code>getFilterContainer()</code></td>
+														<td><code>HTMLElement | null</code></td>
+														<td>Returns the filter container element.</td>
+													</tr>
+													<tr>
+														<td><code>createRow(data, paging?)</code></td>
+														<td><code>DataTable</code></td>
+														<td>Adds a new row. Pass <code>false</code> to keep current page.</td>
+													</tr>
+													<tr>
+														<td><code>deleteRow(rowSelector)</code></td>
+														<td><code>DataTable</code></td>
+														<td>Deletes a row by selector.</td>
+													</tr>
+													<tr>
+														<td><code>updateRow(rowSelector, data, redraw?)</code></td>
+														<td><code>DataTable</code></td>
+														<td>Updates a row's data.</td>
+													</tr>
+													<tr>
+														<td><code>getRowData(rowSelector?)</code></td>
+														<td><code>any[] | object</code></td>
+														<td>Returns row data objects.</td>
+													</tr>
+													<tr>
+														<td><code>getRowCount(rowSelector?)</code></td>
+														<td><code>number</code></td>
+														<td>Returns the number of rows.</td>
+													</tr>
+													<tr>
+														<td><code>getRowNodes()</code></td>
+														<td><code>HTMLTableRowElement[]</code></td>
+														<td>Returns the DOM nodes of all rows.</td>
+													</tr>
+													<tr>
+														<td><code>getRowObject(rowSelector)</code></td>
+														<td><code>DataTables.RowsMethods</code></td>
+														<td>Returns a DataTables API instance for the selected rows.</td>
+													</tr>
+													<tr>
+														<td><code>column(columnSelector, modifier?)</code></td>
+														<td><code>DataTables.ColumnMethods</code></td>
+														<td>Returns a DataTables API instance for a column.</td>
+													</tr>
+													<tr>
+														<td><code>clear()</code></td>
+														<td><code>DataTable</code></td>
+														<td>Removes all rows from the table.</td>
+													</tr>
+												</tbody>
+											</table>
+										</div>
+									</div>
+									<div class="py-10">
+										<h1 class="anchor fw-bold mb-5" id="basic-example" data-kt-scroll-offset="50">
+										<a href="#basic-example"></a>Basic Example</h1>
+										<div class="py-5">A table with inline HTML data, sortable columns, and built-in search.</div>
+										<div class="py-5">
+											<div class="rounded border p-10">
+												<table id="basicTableDemo" class="table table-row-bordered gy-5">
+													<thead>
+														<tr class="text-start text-gray-700 fw-bold fs-7 gs-0">
+															<th>Name</th>
+															<th>Position</th>
+															<th>Office</th>
+															<th>Age</th>
+														</tr>
+													</thead>
+													<tbody>
+														<tr>
+															<td>Airi Satou</td>
+															<td>Accountant</td>
+															<td>Tokyo</td>
+															<td>33</td>
+														</tr>
+														<tr>
+															<td>Angelica Ramos</td>
+															<td>Chief Executive Officer</td>
+															<td>London</td>
+															<td>47</td>
+														</tr>
+														<tr>
+															<td>Ashton Cox</td>
+															<td>Junior Technical Author</td>
+															<td>San Francisco</td>
+															<td>66</td>
+														</tr>
+														<tr>
+															<td>Bradley Greer</td>
+															<td>Software Engineer</td>
+															<td>London</td>
+															<td>41</td>
+														</tr>
+														<tr>
+															<td>Brenden Wagner</td>
+															<td>Software Engineer</td>
+															<td>San Francisco</td>
+															<td>28</td>
+														</tr>
+														<tr>
+															<td>Brielle Williamson</td>
+															<td>Integration Specialist</td>
+															<td>New York</td>
+															<td>61</td>
+														</tr>
+														<tr>
+															<td>Caesar Vance</td>
+															<td>Pre-Sales Support</td>
+															<td>New York</td>
+															<td>21</td>
+														</tr>
+														<tr>
+															<td>Cedric Kelly</td>
+															<td>Senior Javascript Developer</td>
+															<td>Edinburgh</td>
+															<td>22</td>
+														</tr>
+														<tr>
+															<td>Donna Snider</td>
+															<td>Customer Support</td>
+															<td>New York</td>
+															<td>27</td>
+														</tr>
+														<tr>
+															<td>Garrett Winters</td>
+															<td>Accountant</td>
+															<td>Tokyo</td>
+															<td>63</td>
+														</tr>
+														<tr>
+															<td>Gloria Little</td>
+															<td>Systems Administrator</td>
+															<td>New York</td>
+															<td>59</td>
+														</tr>
+														<tr>
+															<td>Herrod Chandler</td>
+															<td>Sales Assistant</td>
+															<td>San Francisco</td>
+															<td>59</td>
+														</tr>
+													</tbody>
+												</table>
+											</div>
+										</div>
+										<div class="py-5">
+											<div class="highlight">
+												<button class="highlight-copy btn" data-bs-toggle="tooltip" title="Copy code">copy</button>
+												<ul class="nav nav-pills" role="tablist">
+													<li class="nav-item"><a class="nav-link active" data-bs-toggle="tab" href="#basic-html-tab" role="tab">HTML</a></li>
+													<li class="nav-item"><a class="nav-link" data-bs-toggle="tab" href="#basic-js-tab" role="tab">JAVASCRIPT</a></li>
+												</ul>
+												<div class="tab-content">
+													<div class="tab-pane fade show active" id="basic-html-tab" role="tabpanel">
+														<div class="highlight-code">
+															<pre class="language-html">
+<code class="language-html">&lt;table id=&quot;myTable&quot; class=&quot;table table-row-bordered gy-5&quot;&gt;
+  &lt;thead&gt;
+    &lt;tr class=&quot;text-start text-gray-700 fw-bold fs-7 gs-0&quot;&gt;
+      &lt;th&gt;Name&lt;/th&gt;
+      &lt;th&gt;Position&lt;/th&gt;
+      &lt;th&gt;Office&lt;/th&gt;
+      &lt;th&gt;Age&lt;/th&gt;
+    &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;
+      &lt;td&gt;Airi Satou&lt;/td&gt;
+      &lt;td&gt;Accountant&lt;/td&gt;
+      &lt;td&gt;Tokyo&lt;/td&gt;
+      &lt;td&gt;33&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;!-- more rows... --&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;</code>
+</pre>
+														</div>
+													</div>
+													<div class="tab-pane fade" id="basic-js-tab" role="tabpanel">
+														<div class="highlight-code">
+															<pre class="language-javascript">
+<code class="language-javascript">import {components} from 'metronic-extension';
+const {DataTable} = components;
+
+const table = new DataTable('#myTable', {
+  pageLength: 5,
+  columnDefs: [
+    {targets: 0, data: 'name'},
+    {targets: 1, data: 'position'},
+    {targets: 2, data: 'office'},
+    {targets: 3, data: 'age'},
+  ],
+});</code>
+</pre>
+														</div>
+													</div>
+												</div>
+											</div>
+										</div>
+									</div>
+									<div class="py-10">
+										<h1 class="anchor fw-bold mb-5" id="ajax-example" data-kt-scroll-offset="50">
+										<a href="#ajax-example"></a>AJAX Example</h1>
+										<div class="py-5">Load table data from a remote JSON endpoint. Click "Reload" to re-fetch the data.</div>
+										<div class="py-5">
+											<div class="rounded border p-10">
+												<table id="ajaxTableDemo" class="table table-row-bordered gy-5">
+													<thead>
+														<tr class="text-start text-gray-700 fw-bold fs-7 gs-0">
+															<th>Name</th>
+															<th>Position</th>
+															<th>Office</th>
+															<th>Age</th>
+														</tr>
+													</thead>
+													<tbody></tbody>
+												</table>
+												<div class="text-center mt-5">
+													<button id="ajaxTableReload" type="button" class="btn btn-sm btn-primary">Reload</button>
+												</div>
+											</div>
+										</div>
+										<div class="py-5">
+											<div class="highlight">
+												<button class="highlight-copy btn" data-bs-toggle="tooltip" title="Copy code">copy</button>
+												<ul class="nav nav-pills" role="tablist">
+													<li class="nav-item"><a class="nav-link active" data-bs-toggle="tab" href="#ajax-html-tab" role="tab">HTML</a></li>
+													<li class="nav-item"><a class="nav-link" data-bs-toggle="tab" href="#ajax-js-tab" role="tab">JAVASCRIPT</a></li>
+													<li class="nav-item"><a class="nav-link" data-bs-toggle="tab" href="#ajax-json-tab" role="tab">JSON</a></li>
+												</ul>
+												<div class="tab-content">
+													<div class="tab-pane fade show active" id="ajax-html-tab" role="tabpanel">
+														<div class="highlight-code">
+															<pre class="language-html">
+<code class="language-html">&lt;table id=&quot;myTable&quot; class=&quot;table table-row-bordered gy-5&quot;&gt;
+  &lt;thead&gt;
+    &lt;tr class=&quot;text-start text-gray-700 fw-bold fs-7 gs-0&quot;&gt;
+      &lt;th&gt;Name&lt;/th&gt;
+      &lt;th&gt;Position&lt;/th&gt;
+      &lt;th&gt;Office&lt;/th&gt;
+      &lt;th&gt;Age&lt;/th&gt;
+    &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;&lt;/tbody&gt;
+&lt;/table&gt;
+&lt;button id=&quot;reloadBtn&quot; type=&quot;button&quot; class=&quot;btn btn-sm btn-primary&quot;&gt;Reload&lt;/button&gt;</code>
+</pre>
+														</div>
+													</div>
+													<div class="tab-pane fade" id="ajax-js-tab" role="tabpanel">
+														<div class="highlight-code">
+															<pre class="language-javascript">
+<code class="language-javascript">import {components} from 'metronic-extension';
+const {DataTable} = components;
+
+const table = new DataTable('#myTable', {
+  pageLength: 5,
+  ajax: '/api/employees',
+  columnDefs: [
+    {targets: 0, data: 'name'},
+    {targets: 1, data: 'position'},
+    {targets: 2, data: 'office'},
+    {targets: 3, data: 'age'},
+  ],
+});
+
+document.querySelector('#reloadBtn').addEventListener('click', async () =&gt; {
+  await table.reload();
+});</code>
+</pre>
+														</div>
+													</div>
+													<div class="tab-pane fade" id="ajax-json-tab" role="tabpanel">
+														<div class="highlight-code">
+															<pre class="language-json">
+<code class="language-json">// Sample JSON — /api/employees
+{
+  "data": [
+    {"id": 1, "name": "Airi Satou", "position": "Accountant", "office": "Tokyo", "age": 33},
+    {"id": 2, "name": "Angelica Ramos", "position": "Chief Executive Officer", "office": "London", "age": 47},
+    {"id": 3, "name": "Ashton Cox", "position": "Junior Technical Author", "office": "San Francisco", "age": 66}
+  ],
+  "recordsTotal": 15,
+  "recordsFiltered": 15
+}</code>
+</pre>
+														</div>
+													</div>
+												</div>
+											</div>
+										</div>
+									</div>
+									<div class="py-10">
+										<h1 class="anchor fw-bold mb-5" id="crud-example" data-kt-scroll-offset="50">
+										<a href="#crud-example"></a>CRUD Example</h1>
+										<div class="py-5">Add, update, and delete rows dynamically.</div>
+										<div class="py-5">
+											<div class="rounded border p-10">
+												<div class="mb-5">
+													<button id="crudAddRow" type="button" class="btn btn-sm btn-primary">Add Row</button>
+													<button id="crudClear" type="button" class="btn btn-sm btn-danger">Clear All</button>
+												</div>
+												<table id="crudTableDemo" class="table table-row-bordered gy-5">
+													<thead>
+														<tr class="text-start text-gray-700 fw-bold fs-7 gs-0">
+															<th>Name</th>
+															<th>Position</th>
+															<th>Office</th>
+															<th class="text-end">Actions</th>
+														</tr>
+													</thead>
+													<tbody>
+														<tr>
+															<td>Airi Satou</td>
+															<td>Accountant</td>
+															<td>Tokyo</td>
+															<td class="text-end">
+																<button data-on-delete type="button" class="btn btn-sm btn-light-danger">Delete</button>
+															</td>
+														</tr>
+														<tr>
+															<td>Angelica Ramos</td>
+															<td>Chief Executive Officer</td>
+															<td>London</td>
+															<td class="text-end">
+																<button data-on-delete type="button" class="btn btn-sm btn-light-danger">Delete</button>
+															</td>
+														</tr>
+														<tr>
+															<td>Ashton Cox</td>
+															<td>Junior Technical Author</td>
+															<td>San Francisco</td>
+															<td class="text-end">
+																<button data-on-delete type="button" class="btn btn-sm btn-light-danger">Delete</button>
+															</td>
+														</tr>
+														<tr>
+															<td>Bradley Greer</td>
+															<td>Software Engineer</td>
+															<td>London</td>
+															<td class="text-end">
+																<button data-on-delete type="button" class="btn btn-sm btn-light-danger">Delete</button>
+															</td>
+														</tr>
+														<tr>
+															<td>Brenden Wagner</td>
+															<td>Software Engineer</td>
+															<td>San Francisco</td>
+															<td class="text-end">
+																<button data-on-delete type="button" class="btn btn-sm btn-light-danger">Delete</button>
+															</td>
+														</tr>
+														<tr>
+															<td>Brielle Williamson</td>
+															<td>Integration Specialist</td>
+															<td>New York</td>
+															<td class="text-end">
+																<button data-on-delete type="button" class="btn btn-sm btn-light-danger">Delete</button>
+															</td>
+														</tr>
+														<tr>
+															<td>Caesar Vance</td>
+															<td>Pre-Sales Support</td>
+															<td>New York</td>
+															<td class="text-end">
+																<button data-on-delete type="button" class="btn btn-sm btn-light-danger">Delete</button>
+															</td>
+														</tr>
+														<tr>
+															<td>Cedric Kelly</td>
+															<td>Senior Javascript Developer</td>
+															<td>Edinburgh</td>
+															<td class="text-end">
+																<button data-on-delete type="button" class="btn btn-sm btn-light-danger">Delete</button>
+															</td>
+														</tr>
+													</tbody>
+												</table>
+											</div>
+										</div>
+										<div class="py-5">
+											<div class="highlight">
+												<button class="highlight-copy btn" data-bs-toggle="tooltip" title="Copy code">copy</button>
+												<ul class="nav nav-pills" role="tablist">
+													<li class="nav-item"><a class="nav-link active" data-bs-toggle="tab" href="#crud-html-tab" role="tab">HTML</a></li>
+													<li class="nav-item"><a class="nav-link" data-bs-toggle="tab" href="#crud-js-tab" role="tab">JAVASCRIPT</a></li>
+												</ul>
+												<div class="tab-content">
+													<div class="tab-pane fade show active" id="crud-html-tab" role="tabpanel">
+														<div class="highlight-code">
+															<pre class="language-html">
+<code class="language-html">&lt;button id=&quot;addRowBtn&quot; type=&quot;button&quot; class=&quot;btn btn-sm btn-primary&quot;&gt;Add Row&lt;/button&gt;
+&lt;button id=&quot;clearBtn&quot; type=&quot;button&quot; class=&quot;btn btn-sm btn-danger&quot;&gt;Clear All&lt;/button&gt;
+
+&lt;table id=&quot;myTable&quot; class=&quot;table table-row-bordered gy-5&quot;&gt;
+  &lt;thead&gt;
+    &lt;tr class=&quot;text-start text-gray-700 fw-bold fs-7 gs-0&quot;&gt;
+      &lt;th&gt;Name&lt;/th&gt;
+      &lt;th&gt;Position&lt;/th&gt;
+      &lt;th&gt;Office&lt;/th&gt;
+      &lt;th class=&quot;text-end&quot;&gt;Actions&lt;/th&gt;
+    &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;
+      &lt;td&gt;Airi Satou&lt;/td&gt;
+      &lt;td&gt;Accountant&lt;/td&gt;
+      &lt;td&gt;Tokyo&lt;/td&gt;
+      &lt;td class=&quot;text-end&quot;&gt;
+        &lt;button data-on-delete type=&quot;button&quot; class=&quot;btn btn-sm btn-light-danger&quot;&gt;Delete&lt;/button&gt;
+      &lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;!-- more rows... --&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;</code>
+</pre>
+														</div>
+													</div>
+													<div class="tab-pane fade" id="crud-js-tab" role="tabpanel">
+														<div class="highlight-code">
+															<pre class="language-javascript">
+<code class="language-javascript">import {components} from 'metronic-extension';
+const {DataTable} = components;
+
+const table = new DataTable('#myTable', {
+  pageLength: 5,
+  columnDefs: [
+    {targets: 0, data: 'name'},
+    {targets: 1, data: 'position'},
+    {targets: 2, data: 'office'},
+    {targets: 3, data: 'actions', orderable: false},
+  ],
+});
+
+// Add a row
+table.createRow({
+  name: 'John Doe',
+  position: 'Developer',
+  office: 'Tokyo',
+  actions: '&lt;button data-on-delete class="btn btn-sm btn-light-danger"&gt;Delete&lt;/button&gt;',
+});
+
+// Delete a row by clicking a button inside it
+document.querySelector('#myTable tbody').addEventListener('click', event =&gt; {
+  const button = event.target.closest('[data-on-delete]');
+  if (!button) return;
+  table.deleteRow(button.closest('tr'));
+});
+
+// Clear all rows
+table.clear();</code>
+</pre>
+														</div>
+													</div>
+												</div>
+											</div>
+										</div>
+									</div>
+								</div>
+								<div class="d-flex justify-content-between gap-3 pt-0 pb-10 px-10 px-lg-15">
+									<a href="extension/components/block-ui.html" class="btn btn-light-primary d-flex align-items-center justify-content-start w-50 py-4">
+										<i class="ki-duotone ki-arrow-left fs-2x"><span class="path1"></span><span class="path2"></span></i>
+										<span class="text-start ms-3">
+											<span class="fw-semibold d-block fs-7">Previous</span>
+											<span class="fw-bold fs-3">BlockUI</span>
+										</span>
+									</a>
+									<a href="extension/components/dialog.html" class="btn btn-light-primary d-flex align-items-center justify-content-end w-50 py-4">
+										<span class="text-end me-3">
+											<span class="fw-semibold d-block fs-7">Next</span>
+											<span class="fw-bold fs-3">Dialog</span>
+										</span>
+										<i class="ki-duotone ki-arrow-right fs-2x"><span class="path1"></span><span class="path2"></span></i>
+									</a>
+								</div>
+							</div>
+							<div class="ms-7 flex-row-auto w-lg-250px">
+								<div class="card card-flush d-none d-lg-flex" data-kt-sticky="true" data-kt-sticky-name="sidebar-navs" data-kt-sticky-offset="{default: false, lg: 250}" data-kt-sticky-width="250px" data-kt-sticky-animation="false" data-kt-sticky-left="auto" data-kt-sticky-top="25px" data-kt-sticky-zindex="5">
+									<div class="card-body px-0 px-6 py-6">
+										<ul id="kt_sidebar_nav" class="nav nav-flush menu menu-column menu-title-gray-700 menu-bullet-gray-300 menu-state-primary fw-semibold fs-6 mb-8">
+											<li class="menu-item py-2 px-3">
+												<a href="#overview" data-kt-scroll-toggle="true" class="menu-link p-0 nav-link">
+													<span class="menu-bullet"><span class="bullet bullet-dot"></span></span>
+													<span class="menu-title">Overview</span>
+												</a>
+											</li>
+											<li class="menu-item py-2 px-3">
+												<a href="#import" data-kt-scroll-toggle="true" class="menu-link p-0 nav-link">
+													<span class="menu-bullet"><span class="bullet bullet-dot"></span></span>
+													<span class="menu-title">Import</span>
+												</a>
+											</li>
+											<li class="menu-item py-2 px-3">
+												<a href="#constructor" data-kt-scroll-toggle="true" class="menu-link p-0 nav-link">
+													<span class="menu-bullet"><span class="bullet bullet-dot"></span></span>
+													<span class="menu-title">Constructor</span>
+												</a>
+											</li>
+											<li class="menu-item py-2 px-3">
+												<a href="#properties" data-kt-scroll-toggle="true" class="menu-link p-0 nav-link">
+													<span class="menu-bullet"><span class="bullet bullet-dot"></span></span>
+													<span class="menu-title">Properties</span>
+												</a>
+											</li>
+											<li class="menu-item py-2 px-3">
+												<a href="#methods" data-kt-scroll-toggle="true" class="menu-link p-0 nav-link">
+													<span class="menu-bullet"><span class="bullet bullet-dot"></span></span>
+													<span class="menu-title">Methods</span>
+												</a>
+											</li>
+											<li class="menu-item py-2 px-3">
+												<a href="#basic-example" data-kt-scroll-toggle="true" class="menu-link p-0 nav-link">
+													<span class="menu-bullet"><span class="bullet bullet-dot"></span></span>
+													<span class="menu-title">Basic Example</span>
+												</a>
+											</li>
+											<li class="menu-item py-2 px-3">
+												<a href="#ajax-example" data-kt-scroll-toggle="true" class="menu-link p-0 nav-link">
+													<span class="menu-bullet"><span class="bullet bullet-dot"></span></span>
+													<span class="menu-title">AJAX Example</span>
+												</a>
+											</li>
+											<li class="menu-item py-2 px-3">
+												<a href="#crud-example" data-kt-scroll-toggle="true" class="menu-link p-0 nav-link">
+													<span class="menu-bullet"><span class="bullet bullet-dot"></span></span>
+													<span class="menu-title">CRUD Example</span>
+												</a>
+											</li>
+										</ul>
+									</div>
+								</div>
+							</div>
+						</div>
+						<!--end::Container-->
+					</div>
+					<!--end::Content-->
+{{> scripts }}
+		<script src="assets/plugins/custom/datatables/datatables.bundle.js"></script>
+		<script>
+		(function() {
+			var DataTable = metronicExtension.components.DataTable;
+
+			// Basic Example - static HTML data
+			new DataTable('#basicTableDemo', {
+				pageLength: 5,
+				columnDefs: [
+					{targets: 0, data: 'name'},
+					{targets: 1, data: 'position'},
+					{targets: 2, data: 'office'},
+					{targets: 3, data: 'age'},
+				],
+			});
+
+			// AJAX Example - load data from JSON
+			var ajaxTable = new DataTable('#ajaxTableDemo', {
+				pageLength: 5,
+				ajax: {
+					url: 'json/data-table.json',
+					dataSrc: function(res) {
+						return res;
+					},
+				},
+				serverSide: false,
+				columnDefs: [
+					{targets: 0, data: 'name'},
+					{targets: 1, data: 'position'},
+					{targets: 2, data: 'office'},
+					{targets: 3, data: 'age'},
+				],
+			});
+			document.querySelector('#ajaxTableReload').addEventListener('click', function() {
+				ajaxTable.reload();
+			});
+
+			// CRUD Example - add, delete, clear
+			var crudTable = new DataTable('#crudTableDemo', {
+				pageLength: 5,
+				columnDefs: [
+					{targets: 0, data: 'name'},
+					{targets: 1, data: 'position'},
+					{targets: 2, data: 'office'},
+					{targets: 3, data: 'actions', orderable: false, className: 'text-end'},
+				],
+			});
+
+			var nameIndex = 0;
+			var sampleNames = ['John Doe', 'Jane Smith', 'Bob Johnson', 'Alice Williams', 'Charlie Brown'];
+			var samplePositions = ['Developer', 'Designer', 'Manager', 'Analyst', 'Engineer'];
+			var sampleOffices = ['Tokyo', 'London', 'New York', 'San Francisco', 'Edinburgh'];
+
+			document.querySelector('#crudAddRow').addEventListener('click', function() {
+				var i = nameIndex % sampleNames.length;
+				crudTable.createRow({
+					name: sampleNames[i],
+					position: samplePositions[i],
+					office: sampleOffices[i],
+					actions: '<button data-on-delete type="button" class="btn btn-sm btn-light-danger">Delete</button>',
+				}, false);
+				nameIndex++;
+			});
+
+			document.querySelector('#crudTableDemo tbody').addEventListener('click', function(event) {
+				var button = event.target.closest('[data-on-delete]');
+				if (!button) return;
+				crudTable.deleteRow(button.closest('tr'));
+			});
+
+			document.querySelector('#crudClear').addEventListener('click', function() {
+				crudTable.clear();
+			});
+		})();
+		</script>
+	</body>
+</html>

@@ -1,4 +1,4 @@
-import * as customValidators from '~/components/custom-validators';
+import * as customValidators from '~/form-validators';
 import isString from '~/utils/isString';
 import ValidationOptions from '~/interfaces/ValidationOptions';
 
@@ -103,14 +103,13 @@ export default class Validation {
 
   /**
    * Create a new instance of the Validation class.
-   * @param {string|HTMLFormElement|JQuery} form HTMLFormElement selector, element, or JQuery object.
+   * @param {string|HTMLFormElement} form CSS selector string or HTMLFormElement.
    * @param {FormValidation.core.FieldsOptions} fields Validate Options.
    * @param {boolean} enableSubmitTrigger If true, validation is performed when the submit button is pressed. Default is true.
    * @param {boolean} enableSequence If true, if the validation fails, the remaining validators will not be run. Default is true.
    * @param {boolean} shouldFocus If true, focus on the first element of the form. Default is true.
    */
-  public constructor(form: string|HTMLFormElement|JQuery, fields: FormValidation.core.FieldsOptions, enableSubmitTrigger: boolean = true, enableSequence: boolean = true, shouldFocus: boolean = true) {
-    // Check parameters.
+  public constructor(form: string|HTMLFormElement, fields: FormValidation.core.FieldsOptions, enableSubmitTrigger: boolean = true, enableSequence: boolean = true, shouldFocus: boolean = true) {
     if (isString(form)) {
       const formElement = document.querySelector<HTMLFormElement>(form as string);
       if (!formElement)
@@ -118,55 +117,37 @@ export default class Validation {
       this.form = formElement as HTMLFormElement;
     } else if (form instanceof HTMLFormElement)
       this.form = form;
-    else if (form instanceof $)
-      this.form = (form as JQuery).get(0) as HTMLFormElement;
     else
-      throw new TypeError('form parameter should be HTMLFormElement selectors, elements, and JQuery object');
+      throw new TypeError('form parameter should be a CSS selector string or HTMLFormElement');
 
-    // Save autoscroll option to invalid elements.
     this.#shouldFocus = shouldFocus;
-
-    // Set custom validation.
     this.#registerCustomValidators();
-
-    // Get submit button element.
     if (enableSubmitTrigger) {
       this.submit = this.form.querySelector<HTMLButtonElement>('[type="submit"]');
       if (!this.submit && this.form.id)
-        // If the submit button is outside the form.
         this.submit = document.querySelector<HTMLButtonElement>(`[form="${this.form.id}"]`);
     }
-
-    // Initialize form validation.
     this.fv = FormValidation.formValidation(this.form, this.#initOptions(fields, enableSubmitTrigger, enableSequence));
-
-    // Set event handler.
     this.fv
       .on('core.form.valid', (event: any) => {
-        // Triggered when the form is completely validated, and all fields are valid.
         this.#formValidHandler(event);
       })
       .on('core.form.invalid', (event: any) => {
-        // Triggered when the form is completely validated, and all fields are invalid.
         if (this.#shouldFocus) {
-          // Scroll to invalid element on submit.
           const plugin: any = this.fv.getPlugin('bootstrap');
           if (plugin.opts.rowInvalidClass) {
-            const invalidField: JQuery = $(this.form).find(`.${plugin.opts.rowInvalidClass}:first`);
-            if (invalidField.length > 0)
-              (invalidField.get(0) as HTMLElement).scrollIntoView();
+            const invalidField = this.form.querySelector<HTMLElement>(`.${plugin.opts.rowInvalidClass}`);
+            if (invalidField)
+              invalidField.scrollIntoView();
           }
         }
 
-        // Invoke callback function.
         this.#formInvalidHandler(event);
       })
       .on('core.field.valid', (...arg: unknown[]) => {
-        // Triggered after validating a field, and it is a valid field.
         this.#fieldValidHandler(arg[0] as string);
       })
       .on('core.field.invalid', (...arg: unknown[]) => {
-        // Triggered after validating a field, and it is an invalid field.
         this.#fieldInvalidHandler(arg[0] as string);
       });
   }
@@ -216,7 +197,6 @@ export default class Validation {
    * @param {(name: string) => void} handler Callback function.
    * @return {Validation}
    * @example
-   * ```js
    * ```js
    * validation.onFieldValid(name => {});
    * ```

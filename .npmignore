@@ -1,3 +1,18 @@
+# Dependencies
 node_modules/
-demo/
+
+# Source code (published via dist/)
+src/
+
+# Demo and docs source
+demo-src/
+reference-src/
+
+# Built documentation site
 docs/
+
+# Tests
+__tests__/
+
+# Claude Code config
+.claude/

@@ -1,9 +1,8 @@
-/// <reference types="yaireo__tagify" />
 import TagifyOptions from '~/interfaces/TagifyOptions';
 /**
  * Tag input component based on <a href="https://yaireo.github.io/tagify/" target="_blank">tagify</a>.
  */
-export default class<T extends Tagify.BaseTagData = Tagify.TagData> {
+export default class TagifyComponent<T extends Tagify.BaseTagData = Tagify.TagData> {
     #private;
     /**
      * Tagify instance. This is read-only.
@@ -13,11 +12,11 @@ export default class<T extends Tagify.BaseTagData = Tagify.TagData> {
     /**
      * Create a new instance of the Tagify class.
      * See <a href="https://yaireo.github.io/tagify/" target="_blank">tagify documentation</a> for options not listed here.
-     * @param {string|HTMLInputElement|HTMLTextAreaElement|JQuery} element HTMLInputElement or HTMLTextAreaElement selector, element, or JQuery object.
+     * @param {string|HTMLInputElement|HTMLTextAreaElement} element CSS selector string, HTMLInputElement, or HTMLTextAreaElement.
      * @param {number} options.maxChars? Maximum length of tag input. This is a proprietary option and not a tagify option. The default is no limit (undefined).
      * @param {number} options.readonly? Read-only. This is a proprietary option, not a tagify option. Default is false.
      */
-    constructor(element: string | HTMLInputElement | HTMLTextAreaElement | JQuery, options: TagifyOptions);
+    constructor(element: string | HTMLInputElement | HTMLTextAreaElement, options: TagifyOptions);
     /**
      * Add one or more tags.
      * @param {string|string[]|T[]} tags Tags to add. When a string, it can be either a single word or multiple words separated with a delimiter.

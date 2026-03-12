@@ -18,25 +18,18 @@ import isString from '~/utils/isString';
  * ```js
  * import {components} from 'metronic-extension';
  * 
- * // Get references to elements with data-ref attributes.
- * const ref = components.selectRef();
- *
  * // Initialize the component and set up event listeners.
- * const blockUI = new components.BlockUI(ref.target, 'Loading...', false);
- * 
- * $('body').on('click', '[data-on-block]', () => {
+ * const target = document.querySelector('[data-ref="target"]');
+ * const blockButton = document.querySelector('[data-ref="blockButton"]');
+ * const blockUI = new components.BlockUI(target, 'Loading...', false);
+ *
+ * blockButton.addEventListener('click', () => {
  *   if (blockUI.isBlocked()) {
- *     // If currently blocking, unblock.
  *     blockUI.release();
- * 
- *     // Changed block button text.
- *     ref.blockButton.text('Block');
+ *     blockButton.textContent = 'Block';
  *   } else {
- *     // If not currently blocking, block.
  *     blockUI.block();
- * 
- *     // Changed block button text.
- *     ref.blockButton.text('Release');
+ *     blockButton.textContent = 'Release';
  *   }
  * });
  * ```
@@ -50,23 +43,19 @@ export default class BlockUI {
 
   /**
    * Create a new instance of the BlockUI class.
-   * @param {HTMLElement|JQuery} element HTMLElement selector, element, or JQuery object.
+   * @param {string|HTMLElement} element CSS selector string or HTMLElement.
    * @param {string} message Message displayed during blocking.
    * @param {boolean} firstBlock If true, it is blocked immediately after instance creation. Default is true.
    */
-  public constructor(element: string|HTMLElement|JQuery, message: string, firstBlock = true) {
-    // Check parameters.
+  public constructor(element: string|HTMLElement, message: string, firstBlock = true) {
     if (isString(element))
-      element = $(element as string).get(0) as HTMLElement;
-    else if (element instanceof $)
-      element = (element as JQuery).get(0) as HTMLElement;
+      element = document.querySelector(element as string) as HTMLElement;
     else if (!(element instanceof HTMLElement))
-      throw new TypeError('element parameter should be HTMLElement selectors, elements, and JQuery object');
+      throw new TypeError('element parameter should be a CSS selector string or HTMLElement');
 
-    // Obtain a previously created KTBlockUI instance.
+    // Reuse existing KTBlockUI instance if one was already created for this element.
     this.#blockUI = window.KTBlockUI.getInstance(element);
     if (!this.#blockUI)
-      // If there is no KTBlockUI instance, create one.
       this.#blockUI = new window.KTBlockUI(element, {
         message: hbs.compile(
           `<div class="blockui-message fw-bolder">
@@ -75,7 +64,6 @@ export default class BlockUI {
           </div>`)({message})
       });
 
-    // If the firstBlock parameter is true, block immediately.
     if (firstBlock)
       this.block();
   }

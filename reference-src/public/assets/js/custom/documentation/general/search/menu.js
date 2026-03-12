@@ -1,0 +1,33 @@
+/*
+ * ATTENTION: The "eval" devtool has been used (maybe by default in mode: "development").
+ * This devtool is neither made for production nor for readable output files.
+ * It uses "eval()" calls to create a separate source file in the browser devtools.
+ * If you are trying to read the output file, select a different devtool (https://webpack.js.org/configuration/devtool/)
+ * or disable the default devtool with "devtool: false".
+ * If you are looking for production-ready output files, see mode: "production" (https://webpack.js.org/configuration/mode/).
+ */
+/******/ (() => { // webpackBootstrap
+/******/ 	"use strict";
+/******/ 	var __webpack_modules__ = ({
+
+/***/ "../../../themes/docs/html/src/js/custom/documentation/general/search/menu.js":
+/*!************************************************************************************!*\
+  !*** ../../../themes/docs/html/src/js/custom/documentation/general/search/menu.js ***!
+  \************************************************************************************/
+/***/ (() => {
+
+eval("\n\n// Class definition\nvar KTGeneralSearchMenuDemos = function() {\n    // Private variables\n    var element;\n    var formElement;\n    var mainElement;\n    var resultsElement;\n    var wrapperElement;\n    var emptyElement;\n\n    var preferencesElement;\n    var preferencesShowElement;\n    var preferencesDismissElement;\n    \n    var advancedOptionsFormElement;\n    var advancedOptionsFormShowElement;\n    var advancedOptionsFormCancelElement;\n    var advancedOptionsFormSearchElement;\n    \n    var searchObject;\n\n    // Private functions\n    var processs = function(search) {\n        var timeout = setTimeout(function() {\n            var number = KTUtil.getRandomInt(1, 3);\n\n            // Hide recently viewed\n            mainElement.classList.add('d-none');\n\n            if (number === 3) {\n                // Hide results\n                resultsElement.classList.add('d-none');\n                // Show empty message \n                emptyElement.classList.remove('d-none');\n            } else {\n                // Show results\n                resultsElement.classList.remove('d-none');\n                // Hide empty message \n                emptyElement.classList.add('d-none');\n            }                  \n\n            // Complete search\n            search.complete();\n        }, 1500);\n    }\n\n    var clear = function(search) {\n        // Show recently viewed\n        mainElement.classList.remove('d-none');\n        // Hide results\n        resultsElement.classList.add('d-none');\n        // Hide empty message \n        emptyElement.classList.add('d-none');\n    }    \n\n    var handlePreferences = function() {\n        // Preference show handler\n        preferencesShowElement.addEventListener('click', function() {\n            wrapperElement.classList.add('d-none');\n            preferencesElement.classList.remove('d-none');\n        });\n\n        // Preference dismiss handler\n        preferencesDismissElement.addEventListener('click', function() {\n            wrapperElement.classList.remove('d-none');\n            preferencesElement.classList.add('d-none');\n        });\n    }\n\n    var handleAdvancedOptionsForm = function() {\n        // Show\n        advancedOptionsFormShowElement.addEventListener('click', function() {\n            wrapperElement.classList.add('d-none');\n            advancedOptionsFormElement.classList.remove('d-none');\n        });\n\n        // Cancel\n        advancedOptionsFormCancelElement.addEventListener('click', function() {\n            wrapperElement.classList.remove('d-none');\n            advancedOptionsFormElement.classList.add('d-none');\n        });\n\n        // Search\n        advancedOptionsFormSearchElement.addEventListener('click', function() {\n            \n        });\n    }\n\n    // Public methods\n\treturn {\n\t\tinit: function() {\n            // Elements\n            element = document.querySelector('#kt_docs_search_handler_menu');\n\n            if (!element) {\n                return;\n            }\n\n            wrapperElement = element.querySelector('[data-kt-search-element=\"wrapper\"]');\n            formElement = element.querySelector('[data-kt-search-element=\"form\"]');\n            mainElement = element.querySelector('[data-kt-search-element=\"main\"]');\n            resultsElement = element.querySelector('[data-kt-search-element=\"results\"]');\n            emptyElement = element.querySelector('[data-kt-search-element=\"empty\"]');\n\n            preferencesElement = element.querySelector('[data-kt-search-element=\"preferences\"]');\n            preferencesShowElement = element.querySelector('[data-kt-search-element=\"preferences-show\"]');\n            preferencesDismissElement = element.querySelector('[data-kt-search-element=\"preferences-dismiss\"]');\n\n            advancedOptionsFormElement = element.querySelector('[data-kt-search-element=\"advanced-options-form\"]');\n            advancedOptionsFormShowElement = element.querySelector('[data-kt-search-element=\"advanced-options-form-show\"]');\n            advancedOptionsFormCancelElement = element.querySelector('[data-kt-search-element=\"advanced-options-form-cancel\"]');\n            advancedOptionsFormSearchElement = element.querySelector('[data-kt-search-element=\"advanced-options-form-search\"]');\n            \n            // Initialize search handler\n            searchObject = new KTSearch(element);\n\n            // Search handler\n            searchObject.on('kt.search.process', processs);\n\n            // Clear handler\n            searchObject.on('kt.search.clear', clear);\n\n            // Custom handlers\n            handlePreferences();\n            handleAdvancedOptionsForm();            \n\t\t}\n\t};\n}();\n\n// On document ready\nKTUtil.onDOMContentLoaded(function() {\n    KTGeneralSearchMenuDemos.init();\n});\n\n//# sourceURL=webpack://keenthemes/../../../themes/docs/html/src/js/custom/documentation/general/search/menu.js?");
+
+/***/ })
+
+/******/ 	});
+/************************************************************************/
+/******/ 	
+/******/ 	// startup
+/******/ 	// Load entry module and return exports
+/******/ 	// This entry module can't be inlined because the eval devtool is used.
+/******/ 	var __webpack_exports__ = {};
+/******/ 	__webpack_modules__["../../../themes/docs/html/src/js/custom/documentation/general/search/menu.js"]();
+/******/ 	
+/******/ })()
+;

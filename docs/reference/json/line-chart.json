@@ -1,0 +1,18 @@
+[
+  {"category": "Jan", "name": "Visits", "data": 3200, "color": "#009EF7"},
+  {"category": "Jan", "name": "Unique Visitors", "data": 1800, "color": "#50CD89"},
+  {"category": "Feb", "name": "Visits", "data": 4100, "color": "#009EF7"},
+  {"category": "Feb", "name": "Unique Visitors", "data": 2400, "color": "#50CD89"},
+  {"category": "Mar", "name": "Visits", "data": 3800, "color": "#009EF7"},
+  {"category": "Mar", "name": "Unique Visitors", "data": 2100, "color": "#50CD89"},
+  {"category": "Apr", "name": "Visits", "data": 5200, "color": "#009EF7"},
+  {"category": "Apr", "name": "Unique Visitors", "data": 3100, "color": "#50CD89"},
+  {"category": "May", "name": "Visits", "data": 6800, "color": "#009EF7"},
+  {"category": "May", "name": "Unique Visitors", "data": 4200, "color": "#50CD89"},
+  {"category": "Jun", "name": "Visits", "data": 7500, "color": "#009EF7"},
+  {"category": "Jun", "name": "Unique Visitors", "data": 4800, "color": "#50CD89"},
+  {"category": "Jul", "name": "Visits", "data": 6900, "color": "#009EF7"},
+  {"category": "Jul", "name": "Unique Visitors", "data": 4500, "color": "#50CD89"},
+  {"category": "Aug", "name": "Visits", "data": 7200, "color": "#009EF7"},
+  {"category": "Aug", "name": "Unique Visitors", "data": 4600, "color": "#50CD89"}
+]

@@ -2,10 +2,10 @@ import hbs from 'handlebars-extd';
 import {merge} from 'deep-fusion';
 import compare from 'compare-img';
 import isString from '~/utils/isString';
-import fetchDataUrl from '~/utils/fetchDataUrl';
-import getExtensionFromDataUrl from '~/utils/getExtensionFromDataUrl';
+import fetchDataURL from '~/utils/fetchDataURL';
+import dataURL2Ext from '~/utils/dataURL2Ext';
 import isDataURI from '~/validators/isDataURI';
-import initTooltip from '~/components/initTooltip';
+import initTooltip from '~/initializers/initTooltip';
 import ImageInputOptions from '~/interfaces/ImageInputOptions';
 
 /**
@@ -70,7 +70,7 @@ export default class ImageInput {
 
   /**
    * Create a new instance of the ImageInput class.
-   * @param {string|HTMLDivElement|JQuery} element HTMLDivElement selector, element, or JQuery object.
+   * @param {string|HTMLDivElement} element CSS selector string or HTMLDivElement.
    * @param {string} options.default? The path or Data URL of the image to display by default if no image is selected; default is none (undefined).
    * @param {string} options.current? Path or Data URL of the current image, default is none (undefined).
    * @param {HTMLInputElement} options.hiddenEl? A hidden element that sets the Data URL for the currently selected image. Default is none (undefined).
@@ -83,16 +83,12 @@ export default class ImageInput {
    * @param {string} options.language.remove? Delete button tooltip. Default is "Delete".
    * @param {string} options.language.cancel? Tooltip for the Cancel Change button. Default is "Cancel and undo changes".
    */
-  public constructor(element: string|HTMLDivElement|JQuery, options: ImageInputOptions) {
-    // Check parameters.
+  public constructor(element: string|HTMLDivElement, options: ImageInputOptions) {
     if (isString(element))
-      element = $(element as string).get(0) as HTMLDivElement;
-    else if (element instanceof $)
-      element = (element as JQuery).get(0) as HTMLDivElement;
+      element = document.querySelector(element as string) as HTMLDivElement;
     else if (!(element instanceof HTMLDivElement))
-      throw new TypeError('element parameter should be HTMLDivElement selectors, elements, and JQuery object');
+      throw new TypeError('element parameter should be a CSS selector string or HTMLDivElement');
 
-    // Initialize options.
     options = merge({
       default: element.dataset.imageInputDefault,
       current: element.dataset.imageInputCurrent,
@@ -110,43 +106,31 @@ export default class ImageInput {
       }
     }, options);
 
-    // Save hidden elements as members.
     if (options.hiddenEl)
       this.#hidden = options.hiddenEl;
 
-    // Render the current and default images.
     (async () => {
-      // If the default image is not a DataURL but a URL, it is loaded remotely.
+      // Convert URL images to DataURLs by fetching remotely.
       let defaultImage;
       if (options.default)
-        defaultImage = isDataURI(options.default, 'image/*') ? options.default : await fetchDataUrl(options.default);
-
-      // If the current image is not a DataURL but a URL, it is loaded remotely.
+        defaultImage = isDataURI(options.default, 'image/*') ? options.default : await fetchDataURL(options.default);
       if (options.current)
-        this.#dataURL = isDataURI(options.current, 'image/*') ? options.current : await fetchDataUrl(options.current);
+        this.#dataURL = isDataURI(options.current, 'image/*') ? options.current : await fetchDataURL(options.current);
 
-      // If the current and the default image are the same, the image change cancel button is not displayed in the initial display.
+      // Hide cancel button initially when current and default images are identical.
       if (options.current && options.default && await compare(options.current, options.default))
         options.current = undefined;
 
-      // If the current image and default image are specified, priority is given to saving and displaying the current image.
+      // Prioritize current image; fall back to default.
       if (defaultImage || this.#dataURL) {
-        // Set images for hidden elements.
         if (this.#hidden)
           this.#hidden.value = this.#dataURL || defaultImage as string;
-
-        // If no image is currently available, the default image is saved.
         if (!this.#dataURL)
           this.#dataURL = defaultImage as string;
       }
 
-      // Rendering ImageInput UI.
       this.#imageInput = this.#render(element as HTMLDivElement, options);
-
-      // Initialize image input events.
       this.#initEventListeners(options, defaultImage);
-
-      // Initialize Observer.
       this.#initObserver();
     })();
   }
@@ -175,7 +159,7 @@ export default class ImageInput {
     if (!this.#dataURL)
       return;
     let link = document.createElement('a') as HTMLAnchorElement;
-    const extension = getExtensionFromDataUrl(this.#dataURL);
+    const extension = dataURL2Ext(this.#dataURL);
     link.download = `image.${extension}`;
     link.href = this.#dataURL as string;
     document.body.appendChild(link);
@@ -214,7 +198,6 @@ export default class ImageInput {
    * @param {ImageInputOptions} options Image input options.
    */
   #render(element: HTMLDivElement, options: ImageInputOptions) {
-    // Context styling.
     element.classList.add(
       'image-input',
       'image-input-outline',
@@ -224,12 +207,10 @@ export default class ImageInput {
     );
     element.style.width = 'fit-content';
 
-    // If there is a default image, set it as the element background.
     if (options.default)
       element.style.backgroundImage = `url(${options.default})`;
     element.setAttribute('data-kt-image-input', 'false');
 
-    // Render ImageInput HTML to element.
     element.insertAdjacentHTML('afterbegin', hbs.compile(
       `<!--begin::Preview-->
       <div
@@ -277,22 +258,17 @@ export default class ImageInput {
       </span>
       <!--end::Remove-->`)({options}));
 
-    // Initialize tooltip.
     initTooltip(element);
-
-    // Initialize the ImageInput component.
     const imageInput = new window.KTImageInput(element);
 
-    // If there is currently an image and the Cancel button is disabled, the Delete Image button is shown.
+    // Show delete button when cancel is disabled but an image exists.
     if (options.current && !options.cancelable)
       imageInput.removeElement.style.display = 'flex';
 
-    // Removes the name attribute that was automatically added to the file element and the name attribute of the hidden element that was automatically added.
-    // This prevents unintended data from being sent when the form is sent.
+    // Remove auto-added name attributes to prevent unintended form submission data.
     imageInput.inputElement.removeAttribute('name');
     imageInput.hiddenElement.removeAttribute('name');
 
-    // If the name option is present, set it to the name attribute of the file's input.
     if (options.name)
       imageInput.inputElement.setAttribute('name', options.name);
     return imageInput;
@@ -304,49 +280,32 @@ export default class ImageInput {
    * @param {string|undefined} defaultImage Data URL of the default image to be displayed when no image is selected.
    */
   #initEventListeners(options: ImageInputOptions, defaultImage: string|undefined): void {
-    // This event fires on when the ImageInput has been changed.
     this.#imageInput.on('kt.imageinput.changed', async (input: typeof window.KTImageInput) => {
-      // If cancellation is disabled, the delete button is forcibly displayed when editing the image.
       if (!options.cancelable)
         input.removeElement.style.display = 'flex';
     });
 
-    // This event fires on when the ImageInput has been removed.
     this.#imageInput.on('kt.imageinput.removed', async (input: typeof window.KTImageInput) => {
       if (defaultImage) {
-        // If there is a default image.
-        // Set default image for hidden elements.
         if (this.#hidden)
           this.#hidden.value = defaultImage as string;
-
-        // Set the data URL of the current image.
         this.#dataURL = defaultImage as string;
       } else {
-        // If there is no default image.
-        // Clear hidden elements.
         if (this.#hidden)
           this.#hidden.value = '';
-
-        // Currently clearing the image.
         this.#dataURL = null;
       }
 
-      // If cancellation is disabled, the delete button is forcibly hidden when deleting an image.
       if (!options.cancelable)
         input.removeElement.style.display = 'none';
 
-      // Invoke change event.
       this.#changeHandler(this.#dataURL);
     });
 
-    // Unless it is read-only.
+    // Allow clicking the preview area to open the file selection dialog.
     if (!options.readonly)
-      // Open file selection dialog when clicking preview.
       this.#imageInput.wrapperElement.addEventListener('click', () => {
-        // Get edit button element.
         const editButton = this.#imageInput.getElement().querySelector('[data-kt-image-input-action="change"]');
-
-        // Triggers the click event of the Edit button to open the file selection dialog.
         editButton.click();
       }, {passive: true});
   }
@@ -355,25 +314,19 @@ export default class ImageInput {
    * Initialize Observer.
    */
   #initObserver() {
+    // Watch for style changes on the wrapper to detect image updates via KTImageInput.
     const observer = new MutationObserver(async mutationsList => {
       for (let mutation of mutationsList) {
-        // If it is not a style or attribute that has been changed, do nothing.
         if (mutation.type !== 'attributes' || mutation.attributeName !== 'style')
           continue;
 
-        // Get the source of the image.
         const matches = this.#imageInput.wrapperElement.style.backgroundImage.match(/(?:\(['"]?)(.*?)(?:['"]?\))/);
         if (!matches)
           continue;
 
-        // Get current image.
-        this.#dataURL = isDataURI(matches[1], 'image/*') ? matches[1] : await fetchDataUrl(matches[1]);
-
-        // Update on hidden elements.
+        this.#dataURL = isDataURI(matches[1], 'image/*') ? matches[1] : await fetchDataURL(matches[1]);
         if (this.#hidden)
           this.#hidden.value = this.#dataURL as string;
-
-        // Invoke change event.
         this.#changeHandler(this.#dataURL);
       }
     });

@@ -1,0 +1,33 @@
+/*
+ * ATTENTION: The "eval" devtool has been used (maybe by default in mode: "development").
+ * This devtool is neither made for production nor for readable output files.
+ * It uses "eval()" calls to create a separate source file in the browser devtools.
+ * If you are trying to read the output file, select a different devtool (https://webpack.js.org/configuration/devtool/)
+ * or disable the default devtool with "devtool: false".
+ * If you are looking for production-ready output files, see mode: "production" (https://webpack.js.org/configuration/mode/).
+ */
+/******/ (() => { // webpackBootstrap
+/******/ 	"use strict";
+/******/ 	var __webpack_modules__ = ({
+
+/***/ "../../../themes/docs/html/src/js/custom/documentation/charts/google-charts/column.js":
+/*!********************************************************************************************!*\
+  !*** ../../../themes/docs/html/src/js/custom/documentation/charts/google-charts/column.js ***!
+  \********************************************************************************************/
+/***/ (() => {
+
+eval("\n\n// Class definition\nvar KTGoogleChartColumnDemo = function () {\n    // Private functions\n    var exampleColumn = function () {\n        // GOOGLE CHARTS INIT\n        google.load('visualization', '1', {\n            packages: ['corechart', 'bar', 'line']\n        });\n\n        google.setOnLoadCallback(function () {\n            // COLUMN CHART\n            var data = new google.visualization.DataTable();\n            data.addColumn('timeofday', 'Time of Day');\n            data.addColumn('number', 'Motivation Level');\n            data.addColumn('number', 'Energy Level');\n\n            data.addRows([\n                [{\n                    v: [8, 0, 0],\n                    f: '8 am'\n                }, 1, .25],\n                [{\n                    v: [9, 0, 0],\n                    f: '9 am'\n                }, 2, .5],\n                [{\n                    v: [10, 0, 0],\n                    f: '10 am'\n                }, 3, 1],\n                [{\n                    v: [11, 0, 0],\n                    f: '11 am'\n                }, 4, 2.25],\n                [{\n                    v: [12, 0, 0],\n                    f: '12 pm'\n                }, 5, 2.25],\n                [{\n                    v: [13, 0, 0],\n                    f: '1 pm'\n                }, 6, 3],\n                [{\n                    v: [14, 0, 0],\n                    f: '2 pm'\n                }, 7, 4],\n                [{\n                    v: [15, 0, 0],\n                    f: '3 pm'\n                }, 8, 5.25],\n                [{\n                    v: [16, 0, 0],\n                    f: '4 pm'\n                }, 9, 7.5],\n                [{\n                    v: [17, 0, 0],\n                    f: '5 pm'\n                }, 10, 10],\n            ]);\n\n            var options = {\n                title: 'Motivation and Energy Level Throughout the Day',\n                focusTarget: 'category',\n                hAxis: {\n                    title: 'Time of Day',\n                    format: 'h:mm a',\n                    viewWindow: {\n                        min: [7, 30, 0],\n                        max: [17, 30, 0]\n                    },\n                },\n                vAxis: {\n                    title: 'Rating (scale of 1-10)'\n                },\n                colors: ['#6e4ff5', '#fe3995']\n            };\n\n            var chart = new google.visualization.ColumnChart(document.getElementById('kt_docs_google_chart_column'));\n            chart.draw(data, options);\n        });\n    }\n\n    return {\n        // Public Functions\n        init: function () {\n            exampleColumn();\n        }\n    };\n}();\n\n// On document ready\nKTUtil.onDOMContentLoaded(function () {\n    KTGoogleChartColumnDemo.init();\n});\n\n\n//# sourceURL=webpack://keenthemes/../../../themes/docs/html/src/js/custom/documentation/charts/google-charts/column.js?");
+
+/***/ })
+
+/******/ 	});
+/************************************************************************/
+/******/ 	
+/******/ 	// startup
+/******/ 	// Load entry module and return exports
+/******/ 	// This entry module can't be inlined because the eval devtool is used.
+/******/ 	var __webpack_exports__ = {};
+/******/ 	__webpack_modules__["../../../themes/docs/html/src/js/custom/documentation/charts/google-charts/column.js"]();
+/******/ 	
+/******/ })()
+;

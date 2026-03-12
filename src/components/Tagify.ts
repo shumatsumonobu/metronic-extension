@@ -1,4 +1,3 @@
-// import Tagify, {TagData} from '@yaireo/tagify';
 import {merge} from 'deep-fusion';
 import isString from '~/utils/isString';
 import TagifyOptions from '~/interfaces/TagifyOptions';
@@ -6,7 +5,7 @@ import TagifyOptions from '~/interfaces/TagifyOptions';
 /**
  * Tag input component based on <a href="https://yaireo.github.io/tagify/" target="_blank">tagify</a>.
  */
-export default class<T extends Tagify.BaseTagData = Tagify.TagData> {
+export default class TagifyComponent<T extends Tagify.BaseTagData = Tagify.TagData> {
   /**
    * Tagify instance. This is read-only.
    * @type {typeof window.Tagify}
@@ -42,22 +41,16 @@ export default class<T extends Tagify.BaseTagData = Tagify.TagData> {
   /**
    * Create a new instance of the Tagify class.
    * See <a href="https://yaireo.github.io/tagify/" target="_blank">tagify documentation</a> for options not listed here.
-   * @param {string|HTMLInputElement|HTMLTextAreaElement|JQuery} element HTMLInputElement or HTMLTextAreaElement selector, element, or JQuery object.
+   * @param {string|HTMLInputElement|HTMLTextAreaElement} element CSS selector string, HTMLInputElement, or HTMLTextAreaElement.
    * @param {number} options.maxChars? Maximum length of tag input. This is a proprietary option and not a tagify option. The default is no limit (undefined).
    * @param {number} options.readonly? Read-only. This is a proprietary option, not a tagify option. Default is false.
    */
-  public constructor(element: string|HTMLInputElement|HTMLTextAreaElement|JQuery, options: TagifyOptions) {
-    // Check parameters.
+  public constructor(element: string|HTMLInputElement|HTMLTextAreaElement, options: TagifyOptions) {
     if (isString(element))
       element = document.querySelector<HTMLInputElement|HTMLTextAreaElement>(element as string) as HTMLInputElement|HTMLTextAreaElement;
-    else if (element instanceof HTMLInputElement || element instanceof HTMLTextAreaElement)
-      element = element;
-    else if (element instanceof $)
-      element = (element as JQuery).get(0) as HTMLInputElement|HTMLTextAreaElement;
-    else
-      throw new TypeError('element parameter should be HTMLInputElement or HTMLTextAreaElement selectors, elements, and JQuery object');
+    else if (!(element instanceof HTMLInputElement) && !(element instanceof HTMLTextAreaElement))
+      throw new TypeError('element parameter should be a CSS selector string, HTMLInputElement, or HTMLTextAreaElement');
 
-    // Initialize options.
     options = merge({
       enforceWhitelist: false,
       maxTags: Infinity,
@@ -72,40 +65,31 @@ export default class<T extends Tagify.BaseTagData = Tagify.TagData> {
       readonly: false
     }, options);
 
-    // Save maxChars custom options.
+    // Extract custom options before passing the rest to Tagify.
     const maxChars = options.maxChars;
     delete options.maxChars;
-
-    // Save readonly custom options.
     const readonly = options.readonly;
     delete options.readonly;
 
-    // Overlaps the specified transformTag options.
+    // Wrap transformTag to enforce maxChars truncation before any user-supplied transform.
     const transformTag = options.transformTag || null;
     options.transformTag = (tagData: Tagify.TagData): void => {
-      // Characters exceeding the maximum character length are truncated.
       if (maxChars)
         tagData.value = tagData.value.slice(0, maxChars);
-
-      // Invoke the specified transformTag.
       if (transformTag)
         transformTag(tagData);
     };
 
-    // Initialize tagify.
     this.#tagify = new window.Tagify(element, options);
 
-    // Make it read-only.
     if (readonly)
       this.setReadonly();
 
-    // The tag has been added.
     this.#tagify.on('add', (event: Tagify.AddEventData) => {
       this.#addTagHandler(event);
       this.#changeTagHandler(event);
     });
 
-    // The tag is removed.
     this.#tagify.on('remove', (event: Tagify.RemoveEventData) => {
       this.#removeTagHandler(event);
       this.#changeTagHandler(event);

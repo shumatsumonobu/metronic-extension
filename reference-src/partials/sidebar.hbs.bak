@@ -1,0 +1,2529 @@
+				<!--begin::Aside-->
+				<div id="kt_docs_aside" class="docs-aside" data-kt-drawer="true" data-kt-drawer-name="aside" data-kt-drawer-activate="{default: true, lg: false}" data-kt-drawer-overlay="true" data-kt-drawer-width="{default:'200px', '300px': '250px'}" data-kt-drawer-direction="start" data-kt-drawer-toggle="#kt_docs_aside_toggle">
+					<!--begin::Logo-->
+					<div class="docs-aside-logo flex-column-auto h-75px px-7" id="kt_docs_aside_logo">
+						<!--begin::Link-->
+						<a href="pages/index.html">
+							<img alt="Logo" src="assets/media/logos/metronic.svg" class="theme-light-show h-25px" />
+							<img alt="Logo" src="assets/media/logos/metronic-dark.svg" class="theme-dark-show h-25px" />
+						</a>
+						<!--end::Link-->
+					</div>
+					<!--end::Logo-->					<!--begin::Aside Menu-->
+					<!--begin::Menu wrapper-->
+					<div class="docs-aside-menu flex-column-fluid">
+						<div class="hover-scroll-overlay-y mt-5 mb-5 mt-lg-0 mb-lg-5 mx-3" id="kt_docs_aside_menu_wrapper" data-kt-scroll="true" data-kt-scroll-activate="{default: false, lg: true}" data-kt-scroll-height="auto" data-kt-scroll-dependencies="#kt_docs_aside_logo" data-kt-scroll-wrappers="#kt_docs_aside_menu" data-kt-scroll-offset="10px">
+							<!--begin::Menu-->
+							<div class="menu menu-fit menu-column menu-title-gray-800 menu-arrow-gray-500 menu-state-primary fw-semibold px-5" id="#kt_docs_aside_menu" data-kt-menu="true">
+								<!--begin:Menu item-->
+								<div class="menu-item">
+									<!--begin:Menu heading-->
+									<h4 class="menu-content text-muted mb-0 fs-7 text-uppercase">Getting Started</h4>
+									<!--end:Menu heading-->
+								</div>
+								<!--end:Menu item-->
+								<!--begin:Menu item-->
+								<div class="menu-item">
+									<!--begin:Menu link-->
+									<a class="menu-link py-2" href="pages/index.html">
+										<span class="menu-title">Overview</span>
+									</a>
+									<!--end:Menu link-->
+								</div>
+								<!--end:Menu item-->
+								<!--begin:Menu item-->
+								<div class="menu-item">
+									<!--begin:Menu link-->
+									<a class="menu-link py-2" href="pages/getting-started/file-structure.html">
+										<span class="menu-title">File Structure</span>
+									</a>
+									<!--end:Menu link-->
+								</div>
+								<!--end:Menu item-->
+								<!--begin:Menu item-->
+								<div class="menu-item">
+									<!--begin:Menu link-->
+									<a class="menu-link py-2" href="pages/getting-started/dark-mode.html">
+										<span class="menu-title">Dark Mode 
+										<span class="badge badge-light-success fw-semibold fs-8 px-2 ms-2">New</span></span>
+									</a>
+									<!--end:Menu link-->
+								</div>
+								<!--end:Menu item-->
+								<!--begin:Menu item-->
+								<div class="menu-item">
+									<!--begin:Menu link-->
+									<a class="menu-link py-2" href="pages/getting-started/illustrations.html">
+										<span class="menu-title">Illustrations</span>
+									</a>
+									<!--end:Menu link-->
+								</div>
+								<!--end:Menu item-->
+								<!--begin:Menu item-->
+								<div class="menu-item">
+									<!--begin:Menu link-->
+									<a class="menu-link py-2" href="pages/getting-started/references.html">
+										<span class="menu-title">References</span>
+									</a>
+									<!--end:Menu link-->
+								</div>
+								<!--end:Menu item-->
+								<!--begin:Menu item-->
+								<div class="menu-item">
+									<div class="h-30px"></div>
+								</div>
+								<!--end:Menu item-->
+								<!--begin:Menu item-->
+								<div class="menu-item">
+									<!--begin:Menu heading-->
+									<h4 class="menu-content text-muted mb-0 fs-7 text-uppercase">Base</h4>
+									<!--end:Menu heading-->
+								</div>
+								<!--end:Menu item-->
+								<!--begin:Menu item-->
+								<div class="menu-item">
+									<!--begin:Menu link-->
+									<a class="menu-link py-2" href="pages/base/utilities.html">
+										<span class="menu-title">Utilities</span>
+									</a>
+									<!--end:Menu link-->
+								</div>
+								<!--end:Menu item-->
+								<!--begin:Menu item-->
+								<div data-kt-menu-trigger="click" class="menu-item menu-accordion">
+									<!--begin:Menu link-->
+									<span class="menu-link py-2">
+										<span class="menu-title">Helpers</span>
+										<span class="menu-arrow"></span>
+									</span>
+									<!--end:Menu link-->
+									<!--begin:Menu sub-->
+									<div class="menu-sub menu-sub-accordion">
+										<!--begin:Menu item-->
+										<div class="menu-item">
+											<!--begin:Menu link-->
+											<a class="menu-link py-2" href="pages/base/helpers/flex-layouts.html">
+												<span class="menu-bullet">
+													<span class="bullet bullet-dot"></span>
+												</span>
+												<span class="menu-title">Flex Layouts
+												<span class="badge badge-exclusive badge-light-success fw-semibold fs-8 px-2 py-1 ms-1" data-bs-toggle="tooltip" data-bs-placement="right" title="In-house component">Exclusive</span></span>
+											</a>
+											<!--end:Menu link-->
+										</div>
+										<!--end:Menu item-->
+										<!--begin:Menu item-->
+										<div class="menu-item">
+											<!--begin:Menu link-->
+											<a class="menu-link py-2" href="pages/base/helpers/text.html">
+												<span class="menu-bullet">
+													<span class="bullet bullet-dot"></span>
+												</span>
+												<span class="menu-title">Text</span>
+											</a>
+											<!--end:Menu link-->
+										</div>
+										<!--end:Menu item-->
+										<!--begin:Menu item-->
+										<div class="menu-item">
+											<!--begin:Menu link-->
+											<a class="menu-link py-2" href="pages/base/helpers/background.html">
+												<span class="menu-bullet">
+													<span class="bullet bullet-dot"></span>
+												</span>
+												<span class="menu-title">Background</span>
+											</a>
+											<!--end:Menu link-->
+										</div>
+										<!--end:Menu item-->
+										<!--begin:Menu item-->
+										<div class="menu-item">
+											<!--begin:Menu link-->
+											<a class="menu-link py-2" href="pages/base/helpers/borders.html">
+												<span class="menu-bullet">
+													<span class="bullet bullet-dot"></span>
+												</span>
+												<span class="menu-title">Borders</span>
+											</a>
+											<!--end:Menu link-->
+										</div>
+										<!--end:Menu item-->
+										<!--begin:Menu item-->
+										<div class="menu-item">
+											<!--begin:Menu link-->
+											<a class="menu-link py-2" href="pages/base/helpers/opacity.html">
+												<span class="menu-bullet">
+													<span class="bullet bullet-dot"></span>
+												</span>
+												<span class="menu-title">Opacity</span>
+											</a>
+											<!--end:Menu link-->
+										</div>
+										<!--end:Menu item-->
+									</div>
+									<!--end:Menu sub-->
+								</div>
+								<!--end:Menu item-->
+								<!--begin:Menu item-->
+								<div data-kt-menu-trigger="click" class="menu-item menu-accordion">
+									<!--begin:Menu link-->
+									<span class="menu-link py-2">
+										<span class="menu-title">Forms</span>
+										<span class="menu-arrow"></span>
+									</span>
+									<!--end:Menu link-->
+									<!--begin:Menu sub-->
+									<div class="menu-sub menu-sub-accordion">
+										<!--begin:Menu item-->
+										<div class="menu-item">
+											<!--begin:Menu link-->
+											<a class="menu-link py-2" href="pages/base/forms/controls.html">
+												<span class="menu-bullet">
+													<span class="bullet bullet-dot"></span>
+												</span>
+												<span class="menu-title">Controls</span>
+											</a>
+											<!--end:Menu link-->
+										</div>
+										<!--end:Menu item-->
+										<!--begin:Menu item-->
+										<div class="menu-item">
+											<!--begin:Menu link-->
+											<a class="menu-link py-2" href="pages/base/forms/checks-radios.html">
+												<span class="menu-bullet">
+													<span class="bullet bullet-dot"></span>
+												</span>
+												<span class="menu-title">Checks & Radios</span>
+											</a>
+											<!--end:Menu link-->
+										</div>
+										<!--end:Menu item-->
+										<!--begin:Menu item-->
+										<div class="menu-item">
+											<!--begin:Menu link-->
+											<a class="menu-link py-2" href="pages/base/forms/input-group.html">
+												<span class="menu-bullet">
+													<span class="bullet bullet-dot"></span>
+												</span>
+												<span class="menu-title">Input Group</span>
+											</a>
+											<!--end:Menu link-->
+										</div>
+										<!--end:Menu item-->
+										<!--begin:Menu item-->
+										<div class="menu-item">
+											<!--begin:Menu link-->
+											<a class="menu-link py-2" href="pages/base/forms/floating-labels.html">
+												<span class="menu-bullet">
+													<span class="bullet bullet-dot"></span>
+												</span>
+												<span class="menu-title">Floating Labels</span>
+											</a>
+											<!--end:Menu link-->
+										</div>
+										<!--end:Menu item-->
+										<!--begin:Menu item-->
+										<div class="menu-item">
+											<!--begin:Menu link-->
+											<a class="menu-link py-2" href="pages/base/forms/advanced.html">
+												<span class="menu-bullet">
+													<span class="bullet bullet-dot"></span>
+												</span>
+												<span class="menu-title">Advanced</span>
+											</a>
+											<!--end:Menu link-->
+										</div>
+										<!--end:Menu item-->
+									</div>
+									<!--end:Menu sub-->
+								</div>
+								<!--end:Menu item-->
+								<!--begin:Menu item-->
+								<div class="menu-item">
+									<!--begin:Menu link-->
+									<a class="menu-link py-2" href="pages/base/buttons.html">
+										<span class="menu-title">Buttons</span>
+									</a>
+									<!--end:Menu link-->
+								</div>
+								<!--end:Menu item-->
+								<!--begin:Menu item-->
+								<div class="menu-item">
+									<!--begin:Menu link-->
+									<a class="menu-link py-2" href="pages/base/accordion.html">
+										<span class="menu-title">Accordion</span>
+									</a>
+									<!--end:Menu link-->
+								</div>
+								<!--end:Menu item-->
+								<!--begin:Menu item-->
+								<div class="menu-item">
+									<!--begin:Menu link-->
+									<a class="menu-link py-2" href="pages/base/alerts.html">
+										<span class="menu-title">Alerts</span>
+									</a>
+									<!--end:Menu link-->
+								</div>
+								<!--end:Menu item-->
+								<!--begin:Menu item-->
+								<div class="menu-item">
+									<!--begin:Menu link-->
+									<a class="menu-link py-2" href="pages/base/badges.html">
+										<span class="menu-title">Badges</span>
+									</a>
+									<!--end:Menu link-->
+								</div>
+								<!--end:Menu item-->
+								<!--begin:Menu item-->
+								<div class="menu-item">
+									<!--begin:Menu link-->
+									<a class="menu-link py-2" href="pages/base/breadcrumb.html">
+										<span class="menu-title">Breadcrumb</span>
+									</a>
+									<!--end:Menu link-->
+								</div>
+								<!--end:Menu item-->
+								<!--begin:Menu item-->
+								<div class="menu-item">
+									<!--begin:Menu link-->
+									<a class="menu-link py-2" href="pages/base/bullets.html">
+										<span class="menu-title">Bullets
+										<span class="badge badge-exclusive badge-light-success fw-semibold fs-8 px-2 py-1 ms-1" data-bs-toggle="tooltip" data-bs-placement="right" title="In-house component">Exclusive</span></span>
+									</a>
+									<!--end:Menu link-->
+								</div>
+								<!--end:Menu item-->
+								<!--begin:Menu item-->
+								<div class="menu-item">
+									<!--begin:Menu link-->
+									<a class="menu-link py-2" href="pages/base/cards.html">
+										<span class="menu-title">Cards</span>
+									</a>
+									<!--end:Menu link-->
+								</div>
+								<!--end:Menu item-->
+								<!--begin:Menu item-->
+								<div class="menu-item">
+									<!--begin:Menu link-->
+									<a class="menu-link py-2" href="pages/base/carousel.html">
+										<span class="menu-title">Carousel</span>
+									</a>
+									<!--end:Menu link-->
+								</div>
+								<!--end:Menu item-->
+								<!--begin:Menu item-->
+								<div class="menu-item">
+									<!--begin:Menu link-->
+									<a class="menu-link py-2" href="pages/base/indicator.html">
+										<span class="menu-title">Indicator
+										<span class="badge badge-exclusive badge-light-success fw-semibold fs-8 px-2 py-1 ms-1" data-bs-toggle="tooltip" data-bs-placement="right" title="In-house component">Exclusive</span></span>
+									</a>
+									<!--end:Menu link-->
+								</div>
+								<!--end:Menu item-->
+								<!--begin:Menu item-->
+								<div class="menu-item">
+									<!--begin:Menu link-->
+									<a class="menu-link py-2" href="pages/base/page-loading.html">
+										<span class="menu-title">Page Loading
+										<span class="badge badge-exclusive badge-light-success fw-semibold fs-8 px-2 py-1 ms-1" data-bs-toggle="tooltip" data-bs-placement="right" title="In-house component">Exclusive</span></span>
+									</a>
+									<!--end:Menu link-->
+								</div>
+								<!--end:Menu item-->
+								<!--begin:Menu item-->
+								<div class="menu-item">
+									<!--begin:Menu link-->
+									<a class="menu-link py-2" href="pages/base/modal.html">
+										<span class="menu-title">Modal</span>
+									</a>
+									<!--end:Menu link-->
+								</div>
+								<!--end:Menu item-->
+								<!--begin:Menu item-->
+								<div class="menu-item">
+									<!--begin:Menu link-->
+									<a class="menu-link py-2" href="pages/base/overlay.html">
+										<span class="menu-title">Overlay
+										<span class="badge badge-exclusive badge-light-success fw-semibold fs-8 px-2 py-1 ms-1" data-bs-toggle="tooltip" data-bs-placement="right" title="In-house component">Exclusive</span></span>
+									</a>
+									<!--end:Menu link-->
+								</div>
+								<!--end:Menu item-->
+								<!--begin:Menu item-->
+								<div class="menu-item">
+									<!--begin:Menu link-->
+									<a class="menu-link py-2" href="pages/base/pagination.html">
+										<span class="menu-title">Pagination</span>
+									</a>
+									<!--end:Menu link-->
+								</div>
+								<!--end:Menu item-->
+								<!--begin:Menu item-->
+								<div class="menu-item">
+									<!--begin:Menu link-->
+									<a class="menu-link py-2" href="pages/base/popovers.html">
+										<span class="menu-title">Popovers</span>
+									</a>
+									<!--end:Menu link-->
+								</div>
+								<!--end:Menu item-->
+								<!--begin:Menu item-->
+								<div class="menu-item">
+									<!--begin:Menu link-->
+									<a class="menu-link py-2" href="pages/base/hover.html">
+										<span class="menu-title">Hover
+										<span class="badge badge-exclusive badge-light-success fw-semibold fs-8 px-2 py-1 ms-1" data-bs-toggle="tooltip" data-bs-placement="right" title="In-house component">Exclusive</span></span>
+									</a>
+									<!--end:Menu link-->
+								</div>
+								<!--end:Menu item-->
+								<!--begin:Menu item-->
+								<div class="menu-item">
+									<!--begin:Menu link-->
+									<a class="menu-link py-2" href="pages/base/pulse.html">
+										<span class="menu-title">Pulse
+										<span class="badge badge-exclusive badge-light-success fw-semibold fs-8 px-2 py-1 ms-1" data-bs-toggle="tooltip" data-bs-placement="right" title="In-house component">Exclusive</span></span>
+									</a>
+									<!--end:Menu link-->
+								</div>
+								<!--end:Menu item-->
+								<!--begin:Menu item-->
+								<div class="menu-item">
+									<!--begin:Menu link-->
+									<a class="menu-link py-2" href="pages/base/rating.html">
+										<span class="menu-title">Rating
+										<span class="badge badge-exclusive badge-light-success fw-semibold fs-8 px-2 py-1 ms-1" data-bs-toggle="tooltip" data-bs-placement="right" title="In-house component">Exclusive</span></span>
+									</a>
+									<!--end:Menu link-->
+								</div>
+								<!--end:Menu item-->
+								<!--begin:Menu item-->
+								<div class="menu-item">
+									<!--begin:Menu link-->
+									<a class="menu-link py-2" href="pages/base/ribbon.html">
+										<span class="menu-title">Ribbon
+										<span class="badge badge-exclusive badge-light-success fw-semibold fs-8 px-2 py-1 ms-1" data-bs-toggle="tooltip" data-bs-placement="right" title="In-house component">Exclusive</span></span>
+									</a>
+									<!--end:Menu link-->
+								</div>
+								<!--end:Menu item-->
+								<!--begin:Menu item-->
+								<div class="menu-item">
+									<!--begin:Menu link-->
+									<a class="menu-link py-2" href="pages/base/rotate.html">
+										<span class="menu-title">Rotate
+										<span class="badge badge-exclusive badge-light-success fw-semibold fs-8 px-2 py-1 ms-1" data-bs-toggle="tooltip" data-bs-placement="right" title="In-house component">Exclusive</span></span>
+									</a>
+									<!--end:Menu link-->
+								</div>
+								<!--end:Menu item-->
+								<!--begin:Menu item-->
+								<div class="menu-item">
+									<!--begin:Menu link-->
+									<a class="menu-link py-2" href="pages/base/separator.html">
+										<span class="menu-title">Separator
+										<span class="badge badge-exclusive badge-light-success fw-semibold fs-8 px-2 py-1 ms-1" data-bs-toggle="tooltip" data-bs-placement="right" title="In-house component">Exclusive</span></span>
+									</a>
+									<!--end:Menu link-->
+								</div>
+								<!--end:Menu item-->
+								<!--begin:Menu item-->
+								<div class="menu-item">
+									<!--begin:Menu link-->
+									<a class="menu-link py-2" href="pages/base/symbol.html">
+										<span class="menu-title">Symbol
+										<span class="badge badge-exclusive badge-light-success fw-semibold fs-8 px-2 py-1 ms-1" data-bs-toggle="tooltip" data-bs-placement="right" title="In-house component">Exclusive</span></span>
+									</a>
+									<!--end:Menu link-->
+								</div>
+								<!--end:Menu item-->
+								<!--begin:Menu item-->
+								<div class="menu-item">
+									<!--begin:Menu link-->
+									<a class="menu-link py-2" href="pages/base/tables.html">
+										<span class="menu-title">Tables</span>
+									</a>
+									<!--end:Menu link-->
+								</div>
+								<!--end:Menu item-->
+								<!--begin:Menu item-->
+								<div class="menu-item">
+									<!--begin:Menu link-->
+									<a class="menu-link py-2" href="pages/base/tabs.html">
+										<span class="menu-title">Tabs</span>
+									</a>
+									<!--end:Menu link-->
+								</div>
+								<!--end:Menu item-->
+								<!--begin:Menu item-->
+								<div class="menu-item">
+									<!--begin:Menu link-->
+									<a class="menu-link py-2" href="pages/base/toasts.html">
+										<span class="menu-title">Toasts</span>
+									</a>
+									<!--end:Menu link-->
+								</div>
+								<!--end:Menu item-->
+								<!--begin:Menu item-->
+								<div class="menu-item">
+									<!--begin:Menu link-->
+									<a class="menu-link py-2" href="pages/base/tooltips.html">
+										<span class="menu-title">Tooltips</span>
+									</a>
+									<!--end:Menu link-->
+								</div>
+								<!--end:Menu item-->
+								<!--begin:Menu item-->
+								<div class="menu-item">
+									<!--begin:Menu link-->
+									<a class="menu-link py-2" href="pages/base/underline.html">
+										<span class="menu-title">Underline</span>
+									</a>
+									<!--end:Menu link-->
+								</div>
+								<!--end:Menu item-->
+								<!--begin:Menu item-->
+								<div class="menu-item">
+									<div class="h-30px"></div>
+								</div>
+								<!--end:Menu item-->
+								<!--begin:Menu item-->
+								<div class="menu-item">
+									<!--begin:Menu heading-->
+									<h4 class="menu-content text-muted mb-0 fs-7 text-uppercase">Forms</h4>
+									<!--end:Menu heading-->
+								</div>
+								<!--end:Menu item-->
+								<!--begin:Menu item-->
+								<div class="menu-item">
+									<!--begin:Menu link-->
+									<a class="menu-link py-2" href="pages/forms/autosize.html">
+										<span class="menu-title">Autosize</span>
+									</a>
+									<!--end:Menu link-->
+								</div>
+								<!--end:Menu item-->
+								<!--begin:Menu item-->
+								<div class="menu-item">
+									<!--begin:Menu link-->
+									<a class="menu-link py-2" href="pages/forms/bootstrap-maxlength.html">
+										<span class="menu-title">Bootstrap Maxlength</span>
+									</a>
+									<!--end:Menu link-->
+								</div>
+								<!--end:Menu item-->
+								<!--begin:Menu item-->
+								<div class="menu-item">
+									<!--begin:Menu link-->
+									<a class="menu-link py-2" href="pages/forms/clipboard.html">
+										<span class="menu-title">Clipboard</span>
+									</a>
+									<!--end:Menu link-->
+								</div>
+								<!--end:Menu item-->
+								<!--begin:Menu item-->
+								<div class="menu-item">
+									<!--begin:Menu link-->
+									<a class="menu-link py-2" href="pages/forms/tempus-dominus-datepicker.html">
+										<span class="menu-title">Tempus Dominus Datepicker</span>
+									</a>
+									<!--end:Menu link-->
+								</div>
+								<!--end:Menu item-->
+								<!--begin:Menu item-->
+								<div class="menu-item">
+									<!--begin:Menu link-->
+									<a class="menu-link py-2" href="pages/forms/flatpickr.html">
+										<span class="menu-title">Flatpickr</span>
+									</a>
+									<!--end:Menu link-->
+								</div>
+								<!--end:Menu item-->
+								<!--begin:Menu item-->
+								<div class="menu-item">
+									<!--begin:Menu link-->
+									<a class="menu-link py-2" href="pages/forms/daterangepicker.html">
+										<span class="menu-title">Date Range Picker</span>
+									</a>
+									<!--end:Menu link-->
+								</div>
+								<!--end:Menu item-->
+								<!--begin:Menu item-->
+								<div class="menu-item">
+									<!--begin:Menu link-->
+									<a class="menu-link py-2" href="pages/forms/dialer.html">
+										<span class="menu-title">Dialer
+										<span class="badge badge-exclusive badge-light-success fw-semibold fs-8 px-2 py-1 ms-1" data-bs-toggle="tooltip" data-bs-placement="right" title="In-house component">Exclusive</span></span>
+									</a>
+									<!--end:Menu link-->
+								</div>
+								<!--end:Menu item-->
+								<!--begin:Menu item-->
+								<div class="menu-item">
+									<!--begin:Menu link-->
+									<a class="menu-link py-2" href="pages/forms/dropzonejs.html">
+										<span class="menu-title">DropzoneJS</span>
+									</a>
+									<!--end:Menu link-->
+								</div>
+								<!--end:Menu item-->
+								<!--begin:Menu item-->
+								<div data-kt-menu-trigger="click" class="menu-item menu-accordion">
+									<!--begin:Menu link-->
+									<span class="menu-link py-2">
+										<span class="menu-title">FormValidation</span>
+										<span class="menu-arrow"></span>
+									</span>
+									<!--end:Menu link-->
+									<!--begin:Menu sub-->
+									<div class="menu-sub menu-sub-accordion">
+										<!--begin:Menu item-->
+										<div class="menu-item">
+											<!--begin:Menu link-->
+											<a class="menu-link py-2" href="pages/forms/formvalidation/overview.html">
+												<span class="menu-bullet">
+													<span class="bullet bullet-dot"></span>
+												</span>
+												<span class="menu-title">Overview</span>
+											</a>
+											<!--end:Menu link-->
+										</div>
+										<!--end:Menu item-->
+										<!--begin:Menu item-->
+										<div class="menu-item">
+											<!--begin:Menu link-->
+											<a class="menu-link py-2" href="pages/forms/formvalidation/basic.html">
+												<span class="menu-bullet">
+													<span class="bullet bullet-dot"></span>
+												</span>
+												<span class="menu-title">Basic</span>
+											</a>
+											<!--end:Menu link-->
+										</div>
+										<!--end:Menu item-->
+										<!--begin:Menu item-->
+										<div class="menu-item">
+											<!--begin:Menu link-->
+											<a class="menu-link py-2" href="pages/forms/formvalidation/advanced.html">
+												<span class="menu-bullet">
+													<span class="bullet bullet-dot"></span>
+												</span>
+												<span class="menu-title">Advanced</span>
+											</a>
+											<!--end:Menu link-->
+										</div>
+										<!--end:Menu item-->
+									</div>
+									<!--end:Menu sub-->
+								</div>
+								<!--end:Menu item-->
+								<!--begin:Menu item-->
+								<div data-kt-menu-trigger="click" class="menu-item menu-accordion">
+									<!--begin:Menu link-->
+									<span class="menu-link py-2">
+										<span class="menu-title">Form Repeater</span>
+										<span class="menu-arrow"></span>
+									</span>
+									<!--end:Menu link-->
+									<!--begin:Menu sub-->
+									<div class="menu-sub menu-sub-accordion">
+										<!--begin:Menu item-->
+										<div class="menu-item">
+											<!--begin:Menu link-->
+											<a class="menu-link py-2" href="pages/forms/formrepeater/overview.html">
+												<span class="menu-bullet">
+													<span class="bullet bullet-dot"></span>
+												</span>
+												<span class="menu-title">Overview</span>
+											</a>
+											<!--end:Menu link-->
+										</div>
+										<!--end:Menu item-->
+										<!--begin:Menu item-->
+										<div class="menu-item">
+											<!--begin:Menu link-->
+											<a class="menu-link py-2" href="pages/forms/formrepeater/basic.html">
+												<span class="menu-bullet">
+													<span class="bullet bullet-dot"></span>
+												</span>
+												<span class="menu-title">Basic</span>
+											</a>
+											<!--end:Menu link-->
+										</div>
+										<!--end:Menu item-->
+										<!--begin:Menu item-->
+										<div class="menu-item">
+											<!--begin:Menu link-->
+											<a class="menu-link py-2" href="pages/forms/formrepeater/nested.html">
+												<span class="menu-bullet">
+													<span class="bullet bullet-dot"></span>
+												</span>
+												<span class="menu-title">Nested</span>
+											</a>
+											<!--end:Menu link-->
+										</div>
+										<!--end:Menu item-->
+										<!--begin:Menu item-->
+										<div class="menu-item">
+											<!--begin:Menu link-->
+											<a class="menu-link py-2" href="pages/forms/formrepeater/advanced.html">
+												<span class="menu-bullet">
+													<span class="bullet bullet-dot"></span>
+												</span>
+												<span class="menu-title">Advanced</span>
+											</a>
+											<!--end:Menu link-->
+										</div>
+										<!--end:Menu item-->
+									</div>
+									<!--end:Menu sub-->
+								</div>
+								<!--end:Menu item-->
+								<!--begin:Menu item-->
+								<div class="menu-item">
+									<!--begin:Menu link-->
+									<a class="menu-link py-2" href="pages/forms/image-input.html">
+										<span class="menu-title">Image Input
+										<span class="badge badge-exclusive badge-light-success fw-semibold fs-8 px-2 py-1 ms-1" data-bs-toggle="tooltip" data-bs-placement="right" title="In-house component">Exclusive</span></span>
+									</a>
+									<!--end:Menu link-->
+								</div>
+								<!--end:Menu item-->
+								<!--begin:Menu item-->
+								<div class="menu-item">
+									<!--begin:Menu link-->
+									<a class="menu-link py-2" href="pages/forms/inputmask.html">
+										<span class="menu-title">Inputmask</span>
+									</a>
+									<!--end:Menu link-->
+								</div>
+								<!--end:Menu item-->
+								<!--begin:Menu item-->
+								<div class="menu-item">
+									<!--begin:Menu link-->
+									<a class="menu-link py-2" href="pages/forms/bootstrap-multiselectsplitter.html">
+										<span class="menu-title">Multiselectsplitter</span>
+									</a>
+									<!--end:Menu link-->
+								</div>
+								<!--end:Menu item-->
+								<!--begin:Menu item-->
+								<div class="menu-item">
+									<!--begin:Menu link-->
+									<a class="menu-link py-2" href="pages/forms/nouislider.html">
+										<span class="menu-title">noUiSlider</span>
+									</a>
+									<!--end:Menu link-->
+								</div>
+								<!--end:Menu item-->
+								<!--begin:Menu item-->
+								<div class="menu-item">
+									<!--begin:Menu link-->
+									<a class="menu-link py-2" href="pages/forms/password-meter.html">
+										<span class="menu-title">Password Meter
+										<span class="badge badge-exclusive badge-light-success fw-semibold fs-8 px-2 py-1 ms-1" data-bs-toggle="tooltip" data-bs-placement="right" title="In-house component">Exclusive</span></span>
+									</a>
+									<!--end:Menu link-->
+								</div>
+								<!--end:Menu item-->
+								<!--begin:Menu item-->
+								<div class="menu-item">
+									<!--begin:Menu link-->
+									<a class="menu-link py-2" href="pages/forms/google-recaptcha.html">
+										<span class="menu-title">reCAPTCHA</span>
+									</a>
+									<!--end:Menu link-->
+								</div>
+								<!--end:Menu item-->
+								<!--begin:Menu item-->
+								<div class="menu-item">
+									<!--begin:Menu link-->
+									<a class="menu-link py-2" href="pages/forms/select2.html">
+										<span class="menu-title">Select2</span>
+									</a>
+									<!--end:Menu link-->
+								</div>
+								<!--end:Menu item-->
+								<!--begin:Menu item-->
+								<div class="menu-item">
+									<!--begin:Menu link-->
+									<a class="menu-link py-2" href="pages/forms/tagify.html">
+										<span class="menu-title">Tagify</span>
+									</a>
+									<!--end:Menu link-->
+								</div>
+								<!--end:Menu item-->
+								<!--begin:Menu item-->
+								<div class="menu-item">
+									<div class="h-30px"></div>
+								</div>
+								<!--end:Menu item-->
+								<!--begin:Menu item-->
+								<div class="menu-item">
+									<!--begin:Menu heading-->
+									<h4 class="menu-content text-muted mb-0 fs-7 text-uppercase">Editors</h4>
+									<!--end:Menu heading-->
+								</div>
+								<!--end:Menu item-->
+								<!--begin:Menu item-->
+								<div data-kt-menu-trigger="click" class="menu-item menu-accordion">
+									<!--begin:Menu link-->
+									<span class="menu-link py-2">
+										<span class="menu-title">CKEditor</span>
+										<span class="menu-arrow"></span>
+									</span>
+									<!--end:Menu link-->
+									<!--begin:Menu sub-->
+									<div class="menu-sub menu-sub-accordion">
+										<!--begin:Menu item-->
+										<div class="menu-item">
+											<!--begin:Menu link-->
+											<a class="menu-link py-2" href="pages/editors/ckeditor/overview.html">
+												<span class="menu-bullet">
+													<span class="bullet bullet-dot"></span>
+												</span>
+												<span class="menu-title">Overview</span>
+											</a>
+											<!--end:Menu link-->
+										</div>
+										<!--end:Menu item-->
+										<!--begin:Menu item-->
+										<div class="menu-item">
+											<!--begin:Menu link-->
+											<a class="menu-link py-2" href="pages/editors/ckeditor/classic.html">
+												<span class="menu-bullet">
+													<span class="bullet bullet-dot"></span>
+												</span>
+												<span class="menu-title">Classic</span>
+											</a>
+											<!--end:Menu link-->
+										</div>
+										<!--end:Menu item-->
+										<!--begin:Menu item-->
+										<div class="menu-item">
+											<!--begin:Menu link-->
+											<a class="menu-link py-2" href="pages/editors/ckeditor/inline.html">
+												<span class="menu-bullet">
+													<span class="bullet bullet-dot"></span>
+												</span>
+												<span class="menu-title">Inline</span>
+											</a>
+											<!--end:Menu link-->
+										</div>
+										<!--end:Menu item-->
+										<!--begin:Menu item-->
+										<div class="menu-item">
+											<!--begin:Menu link-->
+											<a class="menu-link py-2" href="pages/editors/ckeditor/balloon.html">
+												<span class="menu-bullet">
+													<span class="bullet bullet-dot"></span>
+												</span>
+												<span class="menu-title">Balloon</span>
+											</a>
+											<!--end:Menu link-->
+										</div>
+										<!--end:Menu item-->
+										<!--begin:Menu item-->
+										<div class="menu-item">
+											<!--begin:Menu link-->
+											<a class="menu-link py-2" href="pages/editors/ckeditor/balloon-block.html">
+												<span class="menu-bullet">
+													<span class="bullet bullet-dot"></span>
+												</span>
+												<span class="menu-title">Balloon Block</span>
+											</a>
+											<!--end:Menu link-->
+										</div>
+										<!--end:Menu item-->
+										<!--begin:Menu item-->
+										<div class="menu-item">
+											<!--begin:Menu link-->
+											<a class="menu-link py-2" href="pages/editors/ckeditor/document.html">
+												<span class="menu-bullet">
+													<span class="bullet bullet-dot"></span>
+												</span>
+												<span class="menu-title">Document</span>
+											</a>
+											<!--end:Menu link-->
+										</div>
+										<!--end:Menu item-->
+									</div>
+									<!--end:Menu sub-->
+								</div>
+								<!--end:Menu item-->
+								<!--begin:Menu item-->
+								<div data-kt-menu-trigger="click" class="menu-item menu-accordion">
+									<!--begin:Menu link-->
+									<span class="menu-link py-2">
+										<span class="menu-title">Quill</span>
+										<span class="menu-arrow"></span>
+									</span>
+									<!--end:Menu link-->
+									<!--begin:Menu sub-->
+									<div class="menu-sub menu-sub-accordion">
+										<!--begin:Menu item-->
+										<div class="menu-item">
+											<!--begin:Menu link-->
+											<a class="menu-link py-2" href="pages/editors/quill/overview.html">
+												<span class="menu-bullet">
+													<span class="bullet bullet-dot"></span>
+												</span>
+												<span class="menu-title">Overview</span>
+											</a>
+											<!--end:Menu link-->
+										</div>
+										<!--end:Menu item-->
+										<!--begin:Menu item-->
+										<div class="menu-item">
+											<!--begin:Menu link-->
+											<a class="menu-link py-2" href="pages/editors/quill/basic.html">
+												<span class="menu-bullet">
+													<span class="bullet bullet-dot"></span>
+												</span>
+												<span class="menu-title">Basic</span>
+											</a>
+											<!--end:Menu link-->
+										</div>
+										<!--end:Menu item-->
+										<!--begin:Menu item-->
+										<div class="menu-item">
+											<!--begin:Menu link-->
+											<a class="menu-link py-2" href="pages/editors/quill/autosave.html">
+												<span class="menu-bullet">
+													<span class="bullet bullet-dot"></span>
+												</span>
+												<span class="menu-title">Autosave</span>
+											</a>
+											<!--end:Menu link-->
+										</div>
+										<!--end:Menu item-->
+									</div>
+									<!--end:Menu sub-->
+								</div>
+								<!--end:Menu item-->
+								<!--begin:Menu item-->
+								<div data-kt-menu-trigger="click" class="menu-item menu-accordion">
+									<!--begin:Menu link-->
+									<span class="menu-link py-2">
+										<span class="menu-title">TinyMCE</span>
+										<span class="menu-arrow"></span>
+									</span>
+									<!--end:Menu link-->
+									<!--begin:Menu sub-->
+									<div class="menu-sub menu-sub-accordion">
+										<!--begin:Menu item-->
+										<div class="menu-item">
+											<!--begin:Menu link-->
+											<a class="menu-link py-2" href="pages/editors/tinymce/overview.html">
+												<span class="menu-bullet">
+													<span class="bullet bullet-dot"></span>
+												</span>
+												<span class="menu-title">Overview</span>
+											</a>
+											<!--end:Menu link-->
+										</div>
+										<!--end:Menu item-->
+										<!--begin:Menu item-->
+										<div class="menu-item">
+											<!--begin:Menu link-->
+											<a class="menu-link py-2" href="pages/editors/tinymce/basic.html">
+												<span class="menu-bullet">
+													<span class="bullet bullet-dot"></span>
+												</span>
+												<span class="menu-title">Basic</span>
+											</a>
+											<!--end:Menu link-->
+										</div>
+										<!--end:Menu item-->
+										<!--begin:Menu item-->
+										<div class="menu-item">
+											<!--begin:Menu link-->
+											<a class="menu-link py-2" href="pages/editors/tinymce/plugins.html">
+												<span class="menu-bullet">
+													<span class="bullet bullet-dot"></span>
+												</span>
+												<span class="menu-title">Plugin Addons</span>
+											</a>
+											<!--end:Menu link-->
+										</div>
+										<!--end:Menu item-->
+										<!--begin:Menu item-->
+										<div class="menu-item">
+											<!--begin:Menu link-->
+											<a class="menu-link py-2" href="pages/editors/tinymce/hidden.html">
+												<span class="menu-bullet">
+													<span class="bullet bullet-dot"></span>
+												</span>
+												<span class="menu-title">Hidden Menubar</span>
+											</a>
+											<!--end:Menu link-->
+										</div>
+										<!--end:Menu item-->
+									</div>
+									<!--end:Menu sub-->
+								</div>
+								<!--end:Menu item-->
+								<!--begin:Menu item-->
+								<div class="menu-item">
+									<div class="h-30px"></div>
+								</div>
+								<!--end:Menu item-->
+								<!--begin:Menu item-->
+								<div class="menu-item">
+									<!--begin:Menu heading-->
+									<h4 class="menu-content text-muted mb-0 fs-7 text-uppercase">Charts</h4>
+									<!--end:Menu heading-->
+								</div>
+								<!--end:Menu item-->
+								<!--begin:Menu item-->
+								<div data-kt-menu-trigger="click" class="menu-item menu-accordion">
+									<!--begin:Menu link-->
+									<span class="menu-link py-2">
+										<span class="menu-title">AmCharts</span>
+										<span class="menu-arrow"></span>
+									</span>
+									<!--end:Menu link-->
+									<!--begin:Menu sub-->
+									<div class="menu-sub menu-sub-accordion">
+										<!--begin:Menu item-->
+										<div class="menu-item">
+											<!--begin:Menu link-->
+											<a class="menu-link py-2" href="pages/charts/amcharts/charts.html">
+												<span class="menu-bullet">
+													<span class="bullet bullet-dot"></span>
+												</span>
+												<span class="menu-title">AmChart Charts</span>
+											</a>
+											<!--end:Menu link-->
+										</div>
+										<!--end:Menu item-->
+										<!--begin:Menu item-->
+										<div class="menu-item">
+											<!--begin:Menu link-->
+											<a class="menu-link py-2" href="pages/charts/amcharts/maps.html">
+												<span class="menu-bullet">
+													<span class="bullet bullet-dot"></span>
+												</span>
+												<span class="menu-title">AmChart Maps</span>
+											</a>
+											<!--end:Menu link-->
+										</div>
+										<!--end:Menu item-->
+										<!--begin:Menu item-->
+										<div class="menu-item">
+											<!--begin:Menu link-->
+											<a class="menu-link py-2" href="pages/charts/amcharts/stock-charts.html">
+												<span class="menu-bullet">
+													<span class="bullet bullet-dot"></span>
+												</span>
+												<span class="menu-title">AmChart Stock Charts</span>
+											</a>
+											<!--end:Menu link-->
+										</div>
+										<!--end:Menu item-->
+									</div>
+									<!--end:Menu sub-->
+								</div>
+								<!--end:Menu item-->
+								<!--begin:Menu item-->
+								<div class="menu-item">
+									<!--begin:Menu link-->
+									<a class="menu-link py-2" href="pages/charts/apexcharts.html">
+										<span class="menu-title">ApexCharts</span>
+									</a>
+									<!--end:Menu link-->
+								</div>
+								<!--end:Menu item-->
+								<!--begin:Menu item-->
+								<div class="menu-item">
+									<!--begin:Menu link-->
+									<a class="menu-link py-2" href="pages/charts/chartjs.html">
+										<span class="menu-title">ChartJS</span>
+									</a>
+									<!--end:Menu link-->
+								</div>
+								<!--end:Menu item-->
+								<!--begin:Menu item-->
+								<div data-kt-menu-trigger="click" class="menu-item menu-accordion">
+									<!--begin:Menu link-->
+									<span class="menu-link py-2">
+										<span class="menu-title">Flotcharts</span>
+										<span class="menu-arrow"></span>
+									</span>
+									<!--end:Menu link-->
+									<!--begin:Menu sub-->
+									<div class="menu-sub menu-sub-accordion">
+										<!--begin:Menu item-->
+										<div class="menu-item">
+											<!--begin:Menu link-->
+											<a class="menu-link py-2" href="pages/charts/flotcharts/overview.html">
+												<span class="menu-bullet">
+													<span class="bullet bullet-dot"></span>
+												</span>
+												<span class="menu-title">Overview</span>
+											</a>
+											<!--end:Menu link-->
+										</div>
+										<!--end:Menu item-->
+										<!--begin:Menu item-->
+										<div class="menu-item">
+											<!--begin:Menu link-->
+											<a class="menu-link py-2" href="pages/charts/flotcharts/basic.html">
+												<span class="menu-bullet">
+													<span class="bullet bullet-dot"></span>
+												</span>
+												<span class="menu-title">Basic Chart</span>
+											</a>
+											<!--end:Menu link-->
+										</div>
+										<!--end:Menu item-->
+										<!--begin:Menu item-->
+										<div class="menu-item">
+											<!--begin:Menu link-->
+											<a class="menu-link py-2" href="pages/charts/flotcharts/axis.html">
+												<span class="menu-bullet">
+													<span class="bullet bullet-dot"></span>
+												</span>
+												<span class="menu-title">Axis Labels</span>
+											</a>
+											<!--end:Menu link-->
+										</div>
+										<!--end:Menu item-->
+										<!--begin:Menu item-->
+										<div class="menu-item">
+											<!--begin:Menu link-->
+											<a class="menu-link py-2" href="pages/charts/flotcharts/tracking.html">
+												<span class="menu-bullet">
+													<span class="bullet bullet-dot"></span>
+												</span>
+												<span class="menu-title">Tracking Curves</span>
+											</a>
+											<!--end:Menu link-->
+										</div>
+										<!--end:Menu item-->
+										<!--begin:Menu item-->
+										<div class="menu-item">
+											<!--begin:Menu link-->
+											<a class="menu-link py-2" href="pages/charts/flotcharts/dynamic.html">
+												<span class="menu-bullet">
+													<span class="bullet bullet-dot"></span>
+												</span>
+												<span class="menu-title">Dynamic Chart</span>
+											</a>
+											<!--end:Menu link-->
+										</div>
+										<!--end:Menu item-->
+										<!--begin:Menu item-->
+										<div class="menu-item">
+											<!--begin:Menu link-->
+											<a class="menu-link py-2" href="pages/charts/flotcharts/stack.html">
+												<span class="menu-bullet">
+													<span class="bullet bullet-dot"></span>
+												</span>
+												<span class="menu-title">Stack Chart Controls</span>
+											</a>
+											<!--end:Menu link-->
+										</div>
+										<!--end:Menu item-->
+										<!--begin:Menu item-->
+										<div class="menu-item">
+											<!--begin:Menu link-->
+											<a class="menu-link py-2" href="pages/charts/flotcharts/bar.html">
+												<span class="menu-bullet">
+													<span class="bullet bullet-dot"></span>
+												</span>
+												<span class="menu-title">Bar Chart</span>
+											</a>
+											<!--end:Menu link-->
+										</div>
+										<!--end:Menu item-->
+										<!--begin:Menu item-->
+										<div class="menu-item">
+											<!--begin:Menu link-->
+											<a class="menu-link py-2" href="pages/charts/flotcharts/pie.html">
+												<span class="menu-bullet">
+													<span class="bullet bullet-dot"></span>
+												</span>
+												<span class="menu-title">Pie Chart</span>
+											</a>
+											<!--end:Menu link-->
+										</div>
+										<!--end:Menu item-->
+									</div>
+									<!--end:Menu sub-->
+								</div>
+								<!--end:Menu item-->
+								<!--begin:Menu item-->
+								<div data-kt-menu-trigger="click" class="menu-item menu-accordion">
+									<!--begin:Menu link-->
+									<span class="menu-link py-2">
+										<span class="menu-title">Google Charts</span>
+										<span class="menu-arrow"></span>
+									</span>
+									<!--end:Menu link-->
+									<!--begin:Menu sub-->
+									<div class="menu-sub menu-sub-accordion">
+										<!--begin:Menu item-->
+										<div class="menu-item">
+											<!--begin:Menu link-->
+											<a class="menu-link py-2" href="pages/charts/google-charts/overview.html">
+												<span class="menu-bullet">
+													<span class="bullet bullet-dot"></span>
+												</span>
+												<span class="menu-title">Overview</span>
+											</a>
+											<!--end:Menu link-->
+										</div>
+										<!--end:Menu item-->
+										<!--begin:Menu item-->
+										<div class="menu-item">
+											<!--begin:Menu link-->
+											<a class="menu-link py-2" href="pages/charts/google-charts/column.html">
+												<span class="menu-bullet">
+													<span class="bullet bullet-dot"></span>
+												</span>
+												<span class="menu-title">Column Chart</span>
+											</a>
+											<!--end:Menu link-->
+										</div>
+										<!--end:Menu item-->
+										<!--begin:Menu item-->
+										<div class="menu-item">
+											<!--begin:Menu link-->
+											<a class="menu-link py-2" href="pages/charts/google-charts/pie.html">
+												<span class="menu-bullet">
+													<span class="bullet bullet-dot"></span>
+												</span>
+												<span class="menu-title">Pie Chart</span>
+											</a>
+											<!--end:Menu link-->
+										</div>
+										<!--end:Menu item-->
+										<!--begin:Menu item-->
+										<div class="menu-item">
+											<!--begin:Menu link-->
+											<a class="menu-link py-2" href="pages/charts/google-charts/line.html">
+												<span class="menu-bullet">
+													<span class="bullet bullet-dot"></span>
+												</span>
+												<span class="menu-title">Line Chart</span>
+											</a>
+											<!--end:Menu link-->
+										</div>
+										<!--end:Menu item-->
+									</div>
+									<!--end:Menu sub-->
+								</div>
+								<!--end:Menu item-->
+								<!--begin:Menu item-->
+								<div class="menu-item">
+									<div class="h-30px"></div>
+								</div>
+								<!--end:Menu item-->
+								<!--begin:Menu item-->
+								<div class="menu-item">
+									<!--begin:Menu heading-->
+									<h4 class="menu-content text-muted mb-0 fs-7 text-uppercase">General</h4>
+									<!--end:Menu heading-->
+								</div>
+								<!--end:Menu item-->
+								<!--begin:Menu item-->
+								<div data-kt-menu-trigger="click" class="menu-item menu-accordion">
+									<!--begin:Menu link-->
+									<span class="menu-link py-2">
+										<span class="menu-title">DataTables</span>
+										<span class="menu-arrow"></span>
+									</span>
+									<!--end:Menu link-->
+									<!--begin:Menu sub-->
+									<div class="menu-sub menu-sub-accordion">
+										<!--begin:Menu item-->
+										<div class="menu-item">
+											<!--begin:Menu link-->
+											<a class="menu-link py-2" href="pages/general/datatables/overview.html">
+												<span class="menu-bullet">
+													<span class="bullet bullet-dot"></span>
+												</span>
+												<span class="menu-title">Overview</span>
+											</a>
+											<!--end:Menu link-->
+										</div>
+										<!--end:Menu item-->
+										<!--begin:Menu item-->
+										<div class="menu-item">
+											<!--begin:Menu link-->
+											<a class="menu-link py-2" href="pages/general/datatables/basic.html">
+												<span class="menu-bullet">
+													<span class="bullet bullet-dot"></span>
+												</span>
+												<span class="menu-title">Basic</span>
+											</a>
+											<!--end:Menu link-->
+										</div>
+										<!--end:Menu item-->
+										<!--begin:Menu item-->
+										<div class="menu-item">
+											<!--begin:Menu link-->
+											<a class="menu-link py-2" href="pages/general/datatables/advanced.html">
+												<span class="menu-bullet">
+													<span class="bullet bullet-dot"></span>
+												</span>
+												<span class="menu-title">Advanced</span>
+											</a>
+											<!--end:Menu link-->
+										</div>
+										<!--end:Menu item-->
+										<!--begin:Menu item-->
+										<div data-kt-menu-trigger="click" class="menu-item menu-accordion">
+											<!--begin:Menu link-->
+											<span class="menu-link py-2">
+												<span class="menu-bullet">
+													<span class="bullet bullet-dot"></span>
+												</span>
+												<span class="menu-title">Buttons</span>
+												<span class="menu-arrow"></span>
+											</span>
+											<!--end:Menu link-->
+											<!--begin:Menu sub-->
+											<div class="menu-sub menu-sub-accordion">
+												<!--begin:Menu item-->
+												<div class="menu-item">
+													<!--begin:Menu link-->
+													<a class="menu-link py-2" href="pages/general/datatables/buttons/export.html">
+														<span class="menu-bullet">
+															<span class="bullet bullet-dot"></span>
+														</span>
+														<span class="menu-title">Export</span>
+													</a>
+													<!--end:Menu link-->
+												</div>
+												<!--end:Menu item-->
+											</div>
+											<!--end:Menu sub-->
+										</div>
+										<!--end:Menu item-->
+										<!--begin:Menu item-->
+										<div class="menu-item">
+											<!--begin:Menu link-->
+											<a class="menu-link py-2" href="pages/general/datatables/server-side.html">
+												<span class="menu-bullet">
+													<span class="bullet bullet-dot"></span>
+												</span>
+												<span class="menu-title">Ajax Server Side</span>
+											</a>
+											<!--end:Menu link-->
+										</div>
+										<!--end:Menu item-->
+										<!--begin:Menu item-->
+										<div class="menu-item">
+											<!--begin:Menu link-->
+											<a class="menu-link py-2" href="pages/general/datatables/subtable.html">
+												<span class="menu-bullet">
+													<span class="bullet bullet-dot"></span>
+												</span>
+												<span class="menu-title">Subtable</span>
+											</a>
+											<!--end:Menu link-->
+										</div>
+										<!--end:Menu item-->
+										<!--begin:Menu item-->
+										<div class="menu-item">
+											<!--begin:Menu link-->
+											<a class="menu-link py-2" href="pages/general/datatables/api.html">
+												<span class="menu-bullet">
+													<span class="bullet bullet-dot"></span>
+												</span>
+												<span class="menu-title">API</span>
+											</a>
+											<!--end:Menu link-->
+										</div>
+										<!--end:Menu item-->
+									</div>
+									<!--end:Menu sub-->
+								</div>
+								<!--end:Menu item-->
+								<!--begin:Menu item-->
+								<div data-kt-menu-trigger="click" class="menu-item menu-accordion">
+									<!--begin:Menu link-->
+									<span class="menu-link py-2">
+										<span class="menu-title">Menu
+										<span class="badge badge-exclusive badge-light-success fw-semibold fs-8 px-2 py-1 ms-1" data-bs-toggle="tooltip" data-bs-placement="right" title="In-house component">Exclusive</span></span>
+										<span class="menu-arrow"></span>
+									</span>
+									<!--end:Menu link-->
+									<!--begin:Menu sub-->
+									<div class="menu-sub menu-sub-accordion">
+										<!--begin:Menu item-->
+										<div class="menu-item">
+											<!--begin:Menu link-->
+											<a class="menu-link py-2" href="pages/general/menu/overview.html">
+												<span class="menu-bullet">
+													<span class="bullet bullet-dot"></span>
+												</span>
+												<span class="menu-title">Overview</span>
+											</a>
+											<!--end:Menu link-->
+										</div>
+										<!--end:Menu item-->
+										<!--begin:Menu item-->
+										<div class="menu-item">
+											<!--begin:Menu link-->
+											<a class="menu-link py-2" href="pages/general/menu/customization.html">
+												<span class="menu-bullet">
+													<span class="bullet bullet-dot"></span>
+												</span>
+												<span class="menu-title">Customization</span>
+											</a>
+											<!--end:Menu link-->
+										</div>
+										<!--end:Menu item-->
+										<!--begin:Menu item-->
+										<div class="menu-item">
+											<!--begin:Menu link-->
+											<a class="menu-link py-2" href="pages/general/menu/advanced.html">
+												<span class="menu-bullet">
+													<span class="bullet bullet-dot"></span>
+												</span>
+												<span class="menu-title">Advanced</span>
+											</a>
+											<!--end:Menu link-->
+										</div>
+										<!--end:Menu item-->
+										<!--begin:Menu item-->
+										<div class="menu-item">
+											<!--begin:Menu link-->
+											<a class="menu-link py-2" href="pages/general/menu/integration.html">
+												<span class="menu-bullet">
+													<span class="bullet bullet-dot"></span>
+												</span>
+												<span class="menu-title">Integration</span>
+											</a>
+											<!--end:Menu link-->
+										</div>
+										<!--end:Menu item-->
+										<!--begin:Menu item-->
+										<div class="menu-item">
+											<!--begin:Menu link-->
+											<a class="menu-link py-2" href="pages/general/menu/api.html">
+												<span class="menu-bullet">
+													<span class="bullet bullet-dot"></span>
+												</span>
+												<span class="menu-title">Options & API</span>
+											</a>
+											<!--end:Menu link-->
+										</div>
+										<!--end:Menu item-->
+									</div>
+									<!--end:Menu sub-->
+								</div>
+								<!--end:Menu item-->
+								<!--begin:Menu item-->
+								<div class="menu-item">
+									<!--begin:Menu link-->
+									<a class="menu-link py-2" href="pages/general/blockui.html">
+										<span class="menu-title">BlockUI
+										<span class="badge badge-exclusive badge-light-success fw-semibold fs-8 px-2 py-1 ms-1" data-bs-toggle="tooltip" data-bs-placement="right" title="In-house component">Exclusive</span></span>
+									</a>
+									<!--end:Menu link-->
+								</div>
+								<!--end:Menu item-->
+								<!--begin:Menu item-->
+								<div class="menu-item">
+									<!--begin:Menu link-->
+									<a class="menu-link py-2" href="pages/general/cookie.html">
+										<span class="menu-title">Cookie
+										<span class="badge badge-exclusive badge-light-success fw-semibold fs-8 px-2 py-1 ms-1" data-bs-toggle="tooltip" data-bs-placement="right" title="In-house component">Exclusive</span></span>
+									</a>
+									<!--end:Menu link-->
+								</div>
+								<!--end:Menu item-->
+								<!--begin:Menu item-->
+								<div class="menu-item">
+									<!--begin:Menu link-->
+									<a class="menu-link py-2" href="pages/general/cookiealert.html">
+										<span class="menu-title">Cookie Alert</span>
+									</a>
+									<!--end:Menu link-->
+								</div>
+								<!--end:Menu item-->
+								<!--begin:Menu item-->
+								<div class="menu-item">
+									<!--begin:Menu link-->
+									<a class="menu-link py-2" href="pages/general/countup.html">
+										<span class="menu-title">CountUp</span>
+									</a>
+									<!--end:Menu link-->
+								</div>
+								<!--end:Menu item-->
+								<!--begin:Menu item-->
+								<div class="menu-item">
+									<!--begin:Menu link-->
+									<a class="menu-link py-2" href="pages/general/cropper.html">
+										<span class="menu-title">Cropper</span>
+									</a>
+									<!--end:Menu link-->
+								</div>
+								<!--end:Menu item-->
+								<!--begin:Menu item-->
+								<div data-kt-menu-trigger="click" class="menu-item menu-accordion">
+									<!--begin:Menu link-->
+									<span class="menu-link py-2">
+										<span class="menu-title">Draggable</span>
+										<span class="menu-arrow"></span>
+									</span>
+									<!--end:Menu link-->
+									<!--begin:Menu sub-->
+									<div class="menu-sub menu-sub-accordion">
+										<!--begin:Menu item-->
+										<div class="menu-item">
+											<!--begin:Menu link-->
+											<a class="menu-link py-2" href="pages/general/draggable/overview.html">
+												<span class="menu-bullet">
+													<span class="bullet bullet-dot"></span>
+												</span>
+												<span class="menu-title">Overview</span>
+											</a>
+											<!--end:Menu link-->
+										</div>
+										<!--end:Menu item-->
+										<!--begin:Menu item-->
+										<div class="menu-item">
+											<!--begin:Menu link-->
+											<a class="menu-link py-2" href="pages/general/draggable/cards.html">
+												<span class="menu-bullet">
+													<span class="bullet bullet-dot"></span>
+												</span>
+												<span class="menu-title">Draggable</span>
+											</a>
+											<!--end:Menu link-->
+										</div>
+										<!--end:Menu item-->
+										<!--begin:Menu item-->
+										<div class="menu-item">
+											<!--begin:Menu link-->
+											<a class="menu-link py-2" href="pages/general/draggable/multiple-containers.html">
+												<span class="menu-bullet">
+													<span class="bullet bullet-dot"></span>
+												</span>
+												<span class="menu-title">Multiple Containers</span>
+											</a>
+											<!--end:Menu link-->
+										</div>
+										<!--end:Menu item-->
+										<!--begin:Menu item-->
+										<div class="menu-item">
+											<!--begin:Menu link-->
+											<a class="menu-link py-2" href="pages/general/draggable/swappable.html">
+												<span class="menu-bullet">
+													<span class="bullet bullet-dot"></span>
+												</span>
+												<span class="menu-title">Swappable</span>
+											</a>
+											<!--end:Menu link-->
+										</div>
+										<!--end:Menu item-->
+										<!--begin:Menu item-->
+										<div class="menu-item">
+											<!--begin:Menu link-->
+											<a class="menu-link py-2" href="pages/general/draggable/restricted.html">
+												<span class="menu-bullet">
+													<span class="bullet bullet-dot"></span>
+												</span>
+												<span class="menu-title">Restricted</span>
+											</a>
+											<!--end:Menu link-->
+										</div>
+										<!--end:Menu item-->
+									</div>
+									<!--end:Menu sub-->
+								</div>
+								<!--end:Menu item-->
+								<!--begin:Menu item-->
+								<div class="menu-item">
+									<!--begin:Menu link-->
+									<a class="menu-link py-2" href="pages/general/drawer.html">
+										<span class="menu-title">Drawer
+										<span class="badge badge-exclusive badge-light-success fw-semibold fs-8 px-2 py-1 ms-1" data-bs-toggle="tooltip" data-bs-placement="right" title="In-house component">Exclusive</span></span>
+									</a>
+									<!--end:Menu link-->
+								</div>
+								<!--end:Menu item-->
+								<!--begin:Menu item-->
+								<div data-kt-menu-trigger="click" class="menu-item menu-accordion">
+									<!--begin:Menu link-->
+									<span class="menu-link py-2">
+										<span class="menu-title">Fullcalendar</span>
+										<span class="menu-arrow"></span>
+									</span>
+									<!--end:Menu link-->
+									<!--begin:Menu sub-->
+									<div class="menu-sub menu-sub-accordion">
+										<!--begin:Menu item-->
+										<div class="menu-item">
+											<!--begin:Menu link-->
+											<a class="menu-link py-2" href="pages/general/fullcalendar/overview.html">
+												<span class="menu-bullet">
+													<span class="bullet bullet-dot"></span>
+												</span>
+												<span class="menu-title">Overview</span>
+											</a>
+											<!--end:Menu link-->
+										</div>
+										<!--end:Menu item-->
+										<!--begin:Menu item-->
+										<div class="menu-item">
+											<!--begin:Menu link-->
+											<a class="menu-link py-2" href="pages/general/fullcalendar/basic.html">
+												<span class="menu-bullet">
+													<span class="bullet bullet-dot"></span>
+												</span>
+												<span class="menu-title">Basic</span>
+											</a>
+											<!--end:Menu link-->
+										</div>
+										<!--end:Menu item-->
+										<!--begin:Menu item-->
+										<div class="menu-item">
+											<!--begin:Menu link-->
+											<a class="menu-link py-2" href="pages/general/fullcalendar/drag-n-drop.html">
+												<span class="menu-bullet">
+													<span class="bullet bullet-dot"></span>
+												</span>
+												<span class="menu-title">Drag-n-Drop</span>
+											</a>
+											<!--end:Menu link-->
+										</div>
+										<!--end:Menu item-->
+										<!--begin:Menu item-->
+										<div class="menu-item">
+											<!--begin:Menu link-->
+											<a class="menu-link py-2" href="pages/general/fullcalendar/selectable.html">
+												<span class="menu-bullet">
+													<span class="bullet bullet-dot"></span>
+												</span>
+												<span class="menu-title">Selectable Dates</span>
+											</a>
+											<!--end:Menu link-->
+										</div>
+										<!--end:Menu item-->
+										<!--begin:Menu item-->
+										<div class="menu-item">
+											<!--begin:Menu link-->
+											<a class="menu-link py-2" href="pages/general/fullcalendar/background-events.html">
+												<span class="menu-bullet">
+													<span class="bullet bullet-dot"></span>
+												</span>
+												<span class="menu-title">Background Events</span>
+											</a>
+											<!--end:Menu link-->
+										</div>
+										<!--end:Menu item-->
+										<!--begin:Menu item-->
+										<div class="menu-item">
+											<!--begin:Menu link-->
+											<a class="menu-link py-2" href="pages/general/fullcalendar/locales.html">
+												<span class="menu-bullet">
+													<span class="bullet bullet-dot"></span>
+												</span>
+												<span class="menu-title">Localization</span>
+											</a>
+											<!--end:Menu link-->
+										</div>
+										<!--end:Menu item-->
+										<!--begin:Menu item-->
+										<div class="menu-item">
+											<!--begin:Menu link-->
+											<a class="menu-link py-2" href="pages/general/fullcalendar/timezone.html">
+												<span class="menu-bullet">
+													<span class="bullet bullet-dot"></span>
+												</span>
+												<span class="menu-title">Timezone</span>
+											</a>
+											<!--end:Menu link-->
+										</div>
+										<!--end:Menu item-->
+									</div>
+									<!--end:Menu sub-->
+								</div>
+								<!--end:Menu item-->
+								<!--begin:Menu item-->
+								<div class="menu-item">
+									<!--begin:Menu link-->
+									<a class="menu-link py-2" href="pages/general/fslightbox.html">
+										<span class="menu-title">Fullscreen Lightbox</span>
+									</a>
+									<!--end:Menu link-->
+								</div>
+								<!--end:Menu item-->
+								<!--begin:Menu item-->
+								<div data-kt-menu-trigger="click" class="menu-item menu-accordion">
+									<!--begin:Menu link-->
+									<span class="menu-link py-2">
+										<span class="menu-title">jKanban Board</span>
+										<span class="menu-arrow"></span>
+									</span>
+									<!--end:Menu link-->
+									<!--begin:Menu sub-->
+									<div class="menu-sub menu-sub-accordion">
+										<!--begin:Menu item-->
+										<div class="menu-item">
+											<!--begin:Menu link-->
+											<a class="menu-link py-2" href="pages/general/jkanban/overview.html">
+												<span class="menu-bullet">
+													<span class="bullet bullet-dot"></span>
+												</span>
+												<span class="menu-title">Overview</span>
+											</a>
+											<!--end:Menu link-->
+										</div>
+										<!--end:Menu item-->
+										<!--begin:Menu item-->
+										<div class="menu-item">
+											<!--begin:Menu link-->
+											<a class="menu-link py-2" href="pages/general/jkanban/basic.html">
+												<span class="menu-bullet">
+													<span class="bullet bullet-dot"></span>
+												</span>
+												<span class="menu-title">Basic</span>
+											</a>
+											<!--end:Menu link-->
+										</div>
+										<!--end:Menu item-->
+										<!--begin:Menu item-->
+										<div class="menu-item">
+											<!--begin:Menu link-->
+											<a class="menu-link py-2" href="pages/general/jkanban/color.html">
+												<span class="menu-bullet">
+													<span class="bullet bullet-dot"></span>
+												</span>
+												<span class="menu-title">Colored</span>
+											</a>
+											<!--end:Menu link-->
+										</div>
+										<!--end:Menu item-->
+										<!--begin:Menu item-->
+										<div class="menu-item">
+											<!--begin:Menu link-->
+											<a class="menu-link py-2" href="pages/general/jkanban/restricted.html">
+												<span class="menu-bullet">
+													<span class="bullet bullet-dot"></span>
+												</span>
+												<span class="menu-title">Restricted</span>
+											</a>
+											<!--end:Menu link-->
+										</div>
+										<!--end:Menu item-->
+										<!--begin:Menu item-->
+										<div class="menu-item">
+											<!--begin:Menu link-->
+											<a class="menu-link py-2" href="pages/general/jkanban/rich.html">
+												<span class="menu-bullet">
+													<span class="bullet bullet-dot"></span>
+												</span>
+												<span class="menu-title">Rich Content</span>
+											</a>
+											<!--end:Menu link-->
+										</div>
+										<!--end:Menu item-->
+										<!--begin:Menu item-->
+										<div class="menu-item">
+											<!--begin:Menu link-->
+											<a class="menu-link py-2" href="pages/general/jkanban/fixed-height.html">
+												<span class="menu-bullet">
+													<span class="bullet bullet-dot"></span>
+												</span>
+												<span class="menu-title">Fixed Height</span>
+											</a>
+											<!--end:Menu link-->
+										</div>
+										<!--end:Menu item-->
+									</div>
+									<!--end:Menu sub-->
+								</div>
+								<!--end:Menu item-->
+								<!--begin:Menu item-->
+								<div data-kt-menu-trigger="click" class="menu-item menu-accordion">
+									<!--begin:Menu link-->
+									<span class="menu-link py-2">
+										<span class="menu-title">jsTree</span>
+										<span class="menu-arrow"></span>
+									</span>
+									<!--end:Menu link-->
+									<!--begin:Menu sub-->
+									<div class="menu-sub menu-sub-accordion">
+										<!--begin:Menu item-->
+										<div class="menu-item">
+											<!--begin:Menu link-->
+											<a class="menu-link py-2" href="pages/general/jstree/overview.html">
+												<span class="menu-bullet">
+													<span class="bullet bullet-dot"></span>
+												</span>
+												<span class="menu-title">Overview</span>
+											</a>
+											<!--end:Menu link-->
+										</div>
+										<!--end:Menu item-->
+										<!--begin:Menu item-->
+										<div class="menu-item">
+											<!--begin:Menu link-->
+											<a class="menu-link py-2" href="pages/general/jstree/basic.html">
+												<span class="menu-bullet">
+													<span class="bullet bullet-dot"></span>
+												</span>
+												<span class="menu-title">Basic Tree</span>
+											</a>
+											<!--end:Menu link-->
+										</div>
+										<!--end:Menu item-->
+										<!--begin:Menu item-->
+										<div class="menu-item">
+											<!--begin:Menu link-->
+											<a class="menu-link py-2" href="pages/general/jstree/contextual.html">
+												<span class="menu-bullet">
+													<span class="bullet bullet-dot"></span>
+												</span>
+												<span class="menu-title">Contextual Menu</span>
+											</a>
+											<!--end:Menu link-->
+										</div>
+										<!--end:Menu item-->
+										<!--begin:Menu item-->
+										<div class="menu-item">
+											<!--begin:Menu link-->
+											<a class="menu-link py-2" href="pages/general/jstree/customicons.html">
+												<span class="menu-bullet">
+													<span class="bullet bullet-dot"></span>
+												</span>
+												<span class="menu-title">Custom Icons</span>
+											</a>
+											<!--end:Menu link-->
+										</div>
+										<!--end:Menu item-->
+										<!--begin:Menu item-->
+										<div class="menu-item">
+											<!--begin:Menu link-->
+											<a class="menu-link py-2" href="pages/general/jstree/dragdrop.html">
+												<span class="menu-bullet">
+													<span class="bullet bullet-dot"></span>
+												</span>
+												<span class="menu-title">Drag & Drop</span>
+											</a>
+											<!--end:Menu link-->
+										</div>
+										<!--end:Menu item-->
+										<!--begin:Menu item-->
+										<div class="menu-item">
+											<!--begin:Menu link-->
+											<a class="menu-link py-2" href="pages/general/jstree/checkable.html">
+												<span class="menu-bullet">
+													<span class="bullet bullet-dot"></span>
+												</span>
+												<span class="menu-title">Checkable Tree</span>
+											</a>
+											<!--end:Menu link-->
+										</div>
+										<!--end:Menu item-->
+										<!--begin:Menu item-->
+										<div class="menu-item">
+											<!--begin:Menu link-->
+											<a class="menu-link py-2" href="pages/general/jstree/ajax.html">
+												<span class="menu-bullet">
+													<span class="bullet bullet-dot"></span>
+												</span>
+												<span class="menu-title">Ajax Data</span>
+											</a>
+											<!--end:Menu link-->
+										</div>
+										<!--end:Menu item-->
+									</div>
+									<!--end:Menu sub-->
+								</div>
+								<!--end:Menu item-->
+								<!--begin:Menu item-->
+								<div class="menu-item">
+									<!--begin:Menu link-->
+									<a class="menu-link py-2" href="pages/general/scroll.html">
+										<span class="menu-title">Scroll
+										<span class="badge badge-exclusive badge-light-success fw-semibold fs-8 px-2 py-1 ms-1" data-bs-toggle="tooltip" data-bs-placement="right" title="In-house component">Exclusive</span></span>
+									</a>
+									<!--end:Menu link-->
+								</div>
+								<!--end:Menu item-->
+								<!--begin:Menu item-->
+								<div class="menu-item">
+									<!--begin:Menu link-->
+									<a class="menu-link py-2" href="pages/general/scrolltop.html">
+										<span class="menu-title">Scrolltop
+										<span class="badge badge-exclusive badge-light-success fw-semibold fs-8 px-2 py-1 ms-1" data-bs-toggle="tooltip" data-bs-placement="right" title="In-house component">Exclusive</span></span>
+									</a>
+									<!--end:Menu link-->
+								</div>
+								<!--end:Menu item-->
+								<!--begin:Menu item-->
+								<div class="menu-item">
+									<!--begin:Menu link-->
+									<a class="menu-link py-2" href="pages/general/search.html">
+										<span class="menu-title">Quick Search
+										<span class="badge badge-exclusive badge-light-success fw-semibold fs-8 px-2 py-1 ms-1" data-bs-toggle="tooltip" data-bs-placement="right" title="In-house component">Exclusive</span></span>
+									</a>
+									<!--end:Menu link-->
+								</div>
+								<!--end:Menu item-->
+								<!--begin:Menu item-->
+								<div class="menu-item">
+									<!--begin:Menu link-->
+									<a class="menu-link py-2" href="pages/general/smooth-scroll.html">
+										<span class="menu-title">Smooth Scroll</span>
+									</a>
+									<!--end:Menu link-->
+								</div>
+								<!--end:Menu item-->
+								<!--begin:Menu item-->
+								<div class="menu-item">
+									<!--begin:Menu link-->
+									<a class="menu-link py-2" href="pages/general/stepper.html">
+										<span class="menu-title">Stepper
+										<span class="badge badge-exclusive badge-light-success fw-semibold fs-8 px-2 py-1 ms-1" data-bs-toggle="tooltip" data-bs-placement="right" title="In-house component">Exclusive</span></span>
+									</a>
+									<!--end:Menu link-->
+								</div>
+								<!--end:Menu item-->
+								<!--begin:Menu item-->
+								<div class="menu-item">
+									<!--begin:Menu link-->
+									<a class="menu-link py-2" href="pages/general/sticky.html">
+										<span class="menu-title">Sticky
+										<span class="badge badge-exclusive badge-light-success fw-semibold fs-8 px-2 py-1 ms-1" data-bs-toggle="tooltip" data-bs-placement="right" title="In-house component">Exclusive</span></span>
+									</a>
+									<!--end:Menu link-->
+								</div>
+								<!--end:Menu item-->
+								<!--begin:Menu item-->
+								<div class="menu-item">
+									<!--begin:Menu link-->
+									<a class="menu-link py-2" href="pages/general/swapper.html">
+										<span class="menu-title">Swapper
+										<span class="badge badge-exclusive badge-light-success fw-semibold fs-8 px-2 py-1 ms-1" data-bs-toggle="tooltip" data-bs-placement="right" title="In-house component">Exclusive</span></span>
+									</a>
+									<!--end:Menu link-->
+								</div>
+								<!--end:Menu item-->
+								<!--begin:Menu item-->
+								<div class="menu-item">
+									<!--begin:Menu link-->
+									<a class="menu-link py-2" href="pages/general/sweetalert.html">
+										<span class="menu-title">SweetAlert</span>
+									</a>
+									<!--end:Menu link-->
+								</div>
+								<!--end:Menu item-->
+								<!--begin:Menu item-->
+								<div class="menu-item">
+									<!--begin:Menu link-->
+									<a class="menu-link py-2" href="pages/general/lozad.html">
+										<span class="menu-title">Lozad</span>
+									</a>
+									<!--end:Menu link-->
+								</div>
+								<!--end:Menu item-->
+								<!--begin:Menu item-->
+								<div data-kt-menu-trigger="click" class="menu-item menu-accordion">
+									<!--begin:Menu link-->
+									<span class="menu-link py-2">
+										<span class="menu-title">Tiny Slider</span>
+										<span class="menu-arrow"></span>
+									</span>
+									<!--end:Menu link-->
+									<!--begin:Menu sub-->
+									<div class="menu-sub menu-sub-accordion">
+										<!--begin:Menu item-->
+										<div class="menu-item">
+											<!--begin:Menu link-->
+											<a class="menu-link py-2" href="pages/general/tiny-slider/overview.html">
+												<span class="menu-bullet">
+													<span class="bullet bullet-dot"></span>
+												</span>
+												<span class="menu-title">Overview</span>
+											</a>
+											<!--end:Menu link-->
+										</div>
+										<!--end:Menu item-->
+										<!--begin:Menu item-->
+										<div class="menu-item">
+											<!--begin:Menu link-->
+											<a class="menu-link py-2" href="pages/general/tiny-slider/basic.html">
+												<span class="menu-bullet">
+													<span class="bullet bullet-dot"></span>
+												</span>
+												<span class="menu-title">Basic</span>
+											</a>
+											<!--end:Menu link-->
+										</div>
+										<!--end:Menu item-->
+										<!--begin:Menu item-->
+										<div class="menu-item">
+											<!--begin:Menu link-->
+											<a class="menu-link py-2" href="pages/general/tiny-slider/advanced.html">
+												<span class="menu-bullet">
+													<span class="bullet bullet-dot"></span>
+												</span>
+												<span class="menu-title">Advanced</span>
+											</a>
+											<!--end:Menu link-->
+										</div>
+										<!--end:Menu item-->
+										<!--begin:Menu item-->
+										<div class="menu-item">
+											<!--begin:Menu link-->
+											<a class="menu-link py-2" href="pages/general/tiny-slider/thumbnails.html">
+												<span class="menu-bullet">
+													<span class="bullet bullet-dot"></span>
+												</span>
+												<span class="menu-title">Thumbnails</span>
+											</a>
+											<!--end:Menu link-->
+										</div>
+										<!--end:Menu item-->
+									</div>
+									<!--end:Menu sub-->
+								</div>
+								<!--end:Menu item-->
+								<!--begin:Menu item-->
+								<div class="menu-item">
+									<!--begin:Menu link-->
+									<a class="menu-link py-2" href="pages/general/toastr.html">
+										<span class="menu-title">Toastr</span>
+									</a>
+									<!--end:Menu link-->
+								</div>
+								<!--end:Menu item-->
+								<!--begin:Menu item-->
+								<div class="menu-item">
+									<!--begin:Menu link-->
+									<a class="menu-link py-2" href="pages/general/toggle.html">
+										<span class="menu-title">Toggle
+										<span class="badge badge-exclusive badge-light-success fw-semibold fs-8 px-2 py-1 ms-1" data-bs-toggle="tooltip" data-bs-placement="right" title="In-house component">Exclusive</span></span>
+									</a>
+									<!--end:Menu link-->
+								</div>
+								<!--end:Menu item-->
+								<!--begin:Menu item-->
+								<div class="menu-item">
+									<!--begin:Menu link-->
+									<a class="menu-link py-2" href="pages/general/typedjs.html">
+										<span class="menu-title">Typed.js</span>
+									</a>
+									<!--end:Menu link-->
+								</div>
+								<!--end:Menu item-->
+								<!--begin:Menu item-->
+								<div data-kt-menu-trigger="click" class="menu-item menu-accordion">
+									<!--begin:Menu link-->
+									<span class="menu-link py-2">
+										<span class="menu-title">Vis-Timeline</span>
+										<span class="menu-arrow"></span>
+									</span>
+									<!--end:Menu link-->
+									<!--begin:Menu sub-->
+									<div class="menu-sub menu-sub-accordion">
+										<!--begin:Menu item-->
+										<div class="menu-item">
+											<!--begin:Menu link-->
+											<a class="menu-link py-2" href="pages/general/vis-timeline/overview.html">
+												<span class="menu-bullet">
+													<span class="bullet bullet-dot"></span>
+												</span>
+												<span class="menu-title">Overview</span>
+											</a>
+											<!--end:Menu link-->
+										</div>
+										<!--end:Menu item-->
+										<!--begin:Menu item-->
+										<div class="menu-item">
+											<!--begin:Menu link-->
+											<a class="menu-link py-2" href="pages/general/vis-timeline/basic.html">
+												<span class="menu-bullet">
+													<span class="bullet bullet-dot"></span>
+												</span>
+												<span class="menu-title">Basic</span>
+											</a>
+											<!--end:Menu link-->
+										</div>
+										<!--end:Menu item-->
+										<!--begin:Menu item-->
+										<div class="menu-item">
+											<!--begin:Menu link-->
+											<a class="menu-link py-2" href="pages/general/vis-timeline/style.html">
+												<span class="menu-bullet">
+													<span class="bullet bullet-dot"></span>
+												</span>
+												<span class="menu-title">Custom Styling</span>
+											</a>
+											<!--end:Menu link-->
+										</div>
+										<!--end:Menu item-->
+										<!--begin:Menu item-->
+										<div class="menu-item">
+											<!--begin:Menu link-->
+											<a class="menu-link py-2" href="pages/general/vis-timeline/group.html">
+												<span class="menu-bullet">
+													<span class="bullet bullet-dot"></span>
+												</span>
+												<span class="menu-title">Groups</span>
+											</a>
+											<!--end:Menu link-->
+										</div>
+										<!--end:Menu item-->
+										<!--begin:Menu item-->
+										<div class="menu-item">
+											<!--begin:Menu link-->
+											<a class="menu-link py-2" href="pages/general/vis-timeline/interaction.html">
+												<span class="menu-bullet">
+													<span class="bullet bullet-dot"></span>
+												</span>
+												<span class="menu-title">Interactions</span>
+											</a>
+											<!--end:Menu link-->
+										</div>
+										<!--end:Menu item-->
+										<!--begin:Menu item-->
+										<div class="menu-item">
+											<!--begin:Menu link-->
+											<a class="menu-link py-2" href="pages/general/vis-timeline/template.html">
+												<span class="menu-bullet">
+													<span class="bullet bullet-dot"></span>
+												</span>
+												<span class="menu-title">Templates</span>
+											</a>
+											<!--end:Menu link-->
+										</div>
+										<!--end:Menu item-->
+									</div>
+									<!--end:Menu sub-->
+								</div>
+								<!--end:Menu item-->
+								<!--begin:Menu item-->
+								<div class="menu-item">
+									<div class="h-30px"></div>
+								</div>
+								<!--end:Menu item-->
+								<!--begin:Menu item-->
+								<div class="menu-item">
+									<!--begin:Menu heading-->
+									<h4 class="menu-content text-muted mb-0 fs-7 text-uppercase">Icons</h4>
+									<!--end:Menu heading-->
+								</div>
+								<!--end:Menu item-->
+								<!--begin:Menu item-->
+								<div class="menu-item">
+									<!--begin:Menu link-->
+									<a class="menu-link py-2" href="pages/icons/keenicons.html">
+										<span class="menu-title">KeenIcons
+										<span class="badge badge-exclusive badge-light-success fw-semibold fs-8 px-2 py-1 ms-1" data-bs-toggle="tooltip" data-bs-placement="right" title="In-house component">Exclusive</span></span>
+									</a>
+									<!--end:Menu link-->
+								</div>
+								<!--end:Menu item-->
+								<!--begin:Menu item-->
+								<div class="menu-item">
+									<!--begin:Menu link-->
+									<a class="menu-link py-2" href="pages/icons/bootstrap-icons.html">
+										<span class="menu-title">Bootstrap Icons</span>
+									</a>
+									<!--end:Menu link-->
+								</div>
+								<!--end:Menu item-->
+								<!--begin:Menu item-->
+								<div class="menu-item">
+									<!--begin:Menu link-->
+									<a class="menu-link py-2" href="pages/icons/font-awesome.html">
+										<span class="menu-title">Font Awesome</span>
+									</a>
+									<!--end:Menu link-->
+								</div>
+								<!--end:Menu item-->
+								<!--begin:Menu item-->
+								<div class="menu-item">
+									<!--begin:Menu link-->
+									<a class="menu-link py-2" href="pages/icons/line-awesome.html">
+										<span class="menu-title">Line Awesome</span>
+									</a>
+									<!--end:Menu link-->
+								</div>
+								<!--end:Menu item-->
+								<!--begin:Menu item-->
+								<div class="menu-item">
+									<!--begin:Menu link-->
+									<a class="menu-link py-2" href="pages/icons/duotune.html">
+										<span class="menu-title">Duotune
+										<span class="badge badge-exclusive badge-light-danger fw-semibold fs-8 px-2 py-1 ms-1">Depreciated</span></span>
+									</a>
+									<!--end:Menu link-->
+								</div>
+								<!--end:Menu item-->
+								<!--begin:Menu item-->
+								<div class="menu-item">
+									<div class="h-30px"></div>
+								</div>
+								<!--end:Menu item-->
+								<!--begin:Menu item-->
+								<div class="menu-item">
+									<!--begin:Menu heading-->
+									<h4 class="menu-content text-muted mb-0 fs-7 text-uppercase">Extension</h4>
+									<!--end:Menu heading-->
+								</div>
+								<!--end:Menu item-->
+								<!--begin:Menu item-->
+								<div data-kt-menu-trigger="click" class="menu-item menu-accordion">
+									<!--begin:Menu link-->
+									<span class="menu-link py-2">
+										<span class="menu-title">Components</span>
+										<span class="menu-arrow"></span>
+									</span>
+									<!--end:Menu link-->
+									<!--begin:Menu sub-->
+									<div class="menu-sub menu-sub-accordion">
+										<div class="menu-item">
+											<a class="menu-link py-2" href="pages/extension/components/api-client.html">
+												<span class="menu-bullet"><span class="bullet bullet-dot"></span></span>
+												<span class="menu-title">APIClient</span>
+											</a>
+										</div>
+										<div class="menu-item">
+											<a class="menu-link py-2" href="pages/extension/components/bar-chart.html">
+												<span class="menu-bullet"><span class="bullet bullet-dot"></span></span>
+												<span class="menu-title">BarChart</span>
+											</a>
+										</div>
+										<div class="menu-item">
+											<a class="menu-link py-2" href="pages/extension/components/block-ui.html">
+												<span class="menu-bullet"><span class="bullet bullet-dot"></span></span>
+												<span class="menu-title">BlockUI</span>
+											</a>
+										</div>
+										<div class="menu-item">
+											<a class="menu-link py-2" href="pages/extension/components/data-table.html">
+												<span class="menu-bullet"><span class="bullet bullet-dot"></span></span>
+												<span class="menu-title">DataTable</span>
+											</a>
+										</div>
+										<div class="menu-item">
+											<a class="menu-link py-2" href="pages/extension/components/dialog.html">
+												<span class="menu-bullet"><span class="bullet bullet-dot"></span></span>
+												<span class="menu-title">Dialog</span>
+											</a>
+										</div>
+										<div class="menu-item">
+											<a class="menu-link py-2" href="pages/extension/components/dropzone.html">
+												<span class="menu-bullet"><span class="bullet bullet-dot"></span></span>
+												<span class="menu-title">Dropzone</span>
+											</a>
+										</div>
+										<div class="menu-item">
+											<a class="menu-link py-2" href="pages/extension/components/image-input.html">
+												<span class="menu-bullet"><span class="bullet bullet-dot"></span></span>
+												<span class="menu-title">ImageInput</span>
+											</a>
+										</div>
+										<div class="menu-item">
+											<a class="menu-link py-2" href="pages/extension/components/line-chart.html">
+												<span class="menu-bullet"><span class="bullet bullet-dot"></span></span>
+												<span class="menu-title">LineChart</span>
+											</a>
+										</div>
+										<div class="menu-item">
+											<a class="menu-link py-2" href="pages/extension/components/modal.html">
+												<span class="menu-bullet"><span class="bullet bullet-dot"></span></span>
+												<span class="menu-title">Modal</span>
+											</a>
+										</div>
+										<div class="menu-item">
+											<a class="menu-link py-2" href="pages/extension/components/pie-chart.html">
+												<span class="menu-bullet"><span class="bullet bullet-dot"></span></span>
+												<span class="menu-title">PieChart</span>
+											</a>
+										</div>
+										<div class="menu-item">
+											<a class="menu-link py-2" href="pages/extension/components/tagify.html">
+												<span class="menu-bullet"><span class="bullet bullet-dot"></span></span>
+												<span class="menu-title">Tagify</span>
+											</a>
+										</div>
+										<div class="menu-item">
+											<a class="menu-link py-2" href="pages/extension/components/toast.html">
+												<span class="menu-bullet"><span class="bullet bullet-dot"></span></span>
+												<span class="menu-title">Toast</span>
+											</a>
+										</div>
+										<div class="menu-item">
+											<a class="menu-link py-2" href="pages/extension/components/tree.html">
+												<span class="menu-bullet"><span class="bullet bullet-dot"></span></span>
+												<span class="menu-title">Tree</span>
+											</a>
+										</div>
+										<div class="menu-item">
+											<a class="menu-link py-2" href="pages/extension/components/validation.html">
+												<span class="menu-bullet"><span class="bullet bullet-dot"></span></span>
+												<span class="menu-title">Validation</span>
+											</a>
+										</div>
+									</div>
+									<!--end:Menu sub-->
+								</div>
+								<!--end:Menu item-->
+								<!--begin:Menu item-->
+								<div data-kt-menu-trigger="click" class="menu-item menu-accordion">
+									<!--begin:Menu link-->
+									<span class="menu-link py-2">
+										<span class="menu-title">Initializers</span>
+										<span class="menu-arrow"></span>
+									</span>
+									<!--end:Menu link-->
+									<!--begin:Menu sub-->
+									<div class="menu-sub menu-sub-accordion">
+										<div class="menu-item">
+											<a class="menu-link py-2" href="pages/extension/initializers/btn-toggle.html">
+												<span class="menu-bullet"><span class="bullet bullet-dot"></span></span>
+												<span class="menu-title">initBtnToggle</span>
+											</a>
+										</div>
+										<div class="menu-item">
+											<a class="menu-link py-2" href="pages/extension/initializers/clipboard.html">
+												<span class="menu-bullet"><span class="bullet bullet-dot"></span></span>
+												<span class="menu-title">initClipboard</span>
+											</a>
+										</div>
+										<div class="menu-item">
+											<a class="menu-link py-2" href="pages/extension/initializers/date-range-menu.html">
+												<span class="menu-bullet"><span class="bullet bullet-dot"></span></span>
+												<span class="menu-title">initDateRangeMenu</span>
+											</a>
+										</div>
+										<div class="menu-item">
+											<a class="menu-link py-2" href="pages/extension/initializers/date-range-picker.html">
+												<span class="menu-bullet"><span class="bullet bullet-dot"></span></span>
+												<span class="menu-title">initDateRangePicker</span>
+											</a>
+										</div>
+										<div class="menu-item">
+											<a class="menu-link py-2" href="pages/extension/initializers/pwd-toggle.html">
+												<span class="menu-bullet"><span class="bullet bullet-dot"></span></span>
+												<span class="menu-title">initPwdToggle</span>
+											</a>
+										</div>
+										<div class="menu-item">
+											<a class="menu-link py-2" href="pages/extension/initializers/tooltip.html">
+												<span class="menu-bullet"><span class="bullet bullet-dot"></span></span>
+												<span class="menu-title">initTooltip</span>
+											</a>
+										</div>
+									</div>
+									<!--end:Menu sub-->
+								</div>
+								<!--end:Menu item-->
+								<!--begin:Menu item-->
+								<div data-kt-menu-trigger="click" class="menu-item menu-accordion">
+									<!--begin:Menu link-->
+									<span class="menu-link py-2">
+										<span class="menu-title">Validators</span>
+										<span class="menu-arrow"></span>
+									</span>
+									<!--end:Menu link-->
+									<!--begin:Menu sub-->
+									<div class="menu-sub menu-sub-accordion">
+										<div class="menu-item">
+											<a class="menu-link py-2" href="pages/extension/validators/is-data-uri.html">
+												<span class="menu-bullet"><span class="bullet bullet-dot"></span></span>
+												<span class="menu-title">isDataURI</span>
+											</a>
+										</div>
+										<div class="menu-item">
+											<a class="menu-link py-2" href="pages/extension/validators/is-fqdn.html">
+												<span class="menu-bullet"><span class="bullet bullet-dot"></span></span>
+												<span class="menu-title">isFQDN</span>
+											</a>
+										</div>
+										<div class="menu-item">
+											<a class="menu-link py-2" href="pages/extension/validators/is-fqdn-or-ip.html">
+												<span class="menu-bullet"><span class="bullet bullet-dot"></span></span>
+												<span class="menu-title">isFQDNOrIP</span>
+											</a>
+										</div>
+										<div class="menu-item">
+											<a class="menu-link py-2" href="pages/extension/validators/is-html.html">
+												<span class="menu-bullet"><span class="bullet bullet-dot"></span></span>
+												<span class="menu-title">isHTML</span>
+											</a>
+										</div>
+										<div class="menu-item">
+											<a class="menu-link py-2" href="pages/extension/validators/is-in-range.html">
+												<span class="menu-bullet"><span class="bullet bullet-dot"></span></span>
+												<span class="menu-title">isInRange</span>
+											</a>
+										</div>
+										<div class="menu-item">
+											<a class="menu-link py-2" href="pages/extension/validators/is-ip.html">
+												<span class="menu-bullet"><span class="bullet bullet-dot"></span></span>
+												<span class="menu-title">isIP</span>
+											</a>
+										</div>
+										<div class="menu-item">
+											<a class="menu-link py-2" href="pages/extension/validators/is-kana.html">
+												<span class="menu-bullet"><span class="bullet bullet-dot"></span></span>
+												<span class="menu-title">isKana</span>
+											</a>
+										</div>
+										<div class="menu-item">
+											<a class="menu-link py-2" href="pages/extension/validators/is-path.html">
+												<span class="menu-bullet"><span class="bullet bullet-dot"></span></span>
+												<span class="menu-title">isPath</span>
+											</a>
+										</div>
+										<div class="menu-item">
+											<a class="menu-link py-2" href="pages/extension/validators/is-phone-jp.html">
+												<span class="menu-bullet"><span class="bullet bullet-dot"></span></span>
+												<span class="menu-title">isPhoneJP</span>
+											</a>
+										</div>
+										<div class="menu-item">
+											<a class="menu-link py-2" href="pages/extension/validators/is-port.html">
+												<span class="menu-bullet"><span class="bullet bullet-dot"></span></span>
+												<span class="menu-title">isPort</span>
+											</a>
+										</div>
+										<div class="menu-item">
+											<a class="menu-link py-2" href="pages/extension/validators/is-url.html">
+												<span class="menu-bullet"><span class="bullet bullet-dot"></span></span>
+												<span class="menu-title">isURL</span>
+											</a>
+										</div>
+										<div class="menu-item">
+											<a class="menu-link py-2" href="pages/extension/validators/is-unix-user.html">
+												<span class="menu-bullet"><span class="bullet bullet-dot"></span></span>
+												<span class="menu-title">isUnixUser</span>
+											</a>
+										</div>
+									</div>
+									<!--end:Menu sub-->
+								</div>
+								<!--end:Menu item-->
+								<!--begin:Menu item-->
+								<div data-kt-menu-trigger="click" class="menu-item menu-accordion">
+									<!--begin:Menu link-->
+									<span class="menu-link py-2">
+										<span class="menu-title">Utilities</span>
+										<span class="menu-arrow"></span>
+									</span>
+									<!--end:Menu link-->
+									<!--begin:Menu sub-->
+									<div class="menu-sub menu-sub-accordion">
+										<div class="menu-item">
+											<a class="menu-link py-2" href="pages/extension/utilities/data-url-2-ext.html">
+												<span class="menu-bullet"><span class="bullet bullet-dot"></span></span>
+												<span class="menu-title">dataURL2Ext</span>
+											</a>
+										</div>
+										<div class="menu-item">
+											<a class="menu-link py-2" href="pages/extension/utilities/escape-html.html">
+												<span class="menu-bullet"><span class="bullet bullet-dot"></span></span>
+												<span class="menu-title">escapeHTML</span>
+											</a>
+										</div>
+										<div class="menu-item">
+											<a class="menu-link py-2" href="pages/extension/utilities/fetch-data-url.html">
+												<span class="menu-bullet"><span class="bullet bullet-dot"></span></span>
+												<span class="menu-title">fetchDataURL</span>
+											</a>
+										</div>
+										<div class="menu-item">
+											<a class="menu-link py-2" href="pages/extension/utilities/fetch-image.html">
+												<span class="menu-bullet"><span class="bullet bullet-dot"></span></span>
+												<span class="menu-title">fetchImage</span>
+											</a>
+										</div>
+										<div class="menu-item">
+											<a class="menu-link py-2" href="pages/extension/utilities/format-bytes.html">
+												<span class="menu-bullet"><span class="bullet bullet-dot"></span></span>
+												<span class="menu-title">formatBytes</span>
+											</a>
+										</div>
+										<div class="menu-item">
+											<a class="menu-link py-2" href="pages/extension/utilities/format-number.html">
+												<span class="menu-bullet"><span class="bullet bullet-dot"></span></span>
+												<span class="menu-title">formatNumber</span>
+											</a>
+										</div>
+										<div class="menu-item">
+											<a class="menu-link py-2" href="pages/extension/utilities/is-async-fn.html">
+												<span class="menu-bullet"><span class="bullet bullet-dot"></span></span>
+												<span class="menu-title">isAsyncFn</span>
+											</a>
+										</div>
+										<div class="menu-item">
+											<a class="menu-link py-2" href="pages/extension/utilities/is-empty.html">
+												<span class="menu-bullet"><span class="bullet bullet-dot"></span></span>
+												<span class="menu-title">isEmpty</span>
+											</a>
+										</div>
+										<div class="menu-item">
+											<a class="menu-link py-2" href="pages/extension/utilities/is-fn.html">
+												<span class="menu-bullet"><span class="bullet bullet-dot"></span></span>
+												<span class="menu-title">isFn</span>
+											</a>
+										</div>
+										<div class="menu-item">
+											<a class="menu-link py-2" href="pages/extension/utilities/is-plain-object.html">
+												<span class="menu-bullet"><span class="bullet bullet-dot"></span></span>
+												<span class="menu-title">isPlainObject</span>
+											</a>
+										</div>
+										<div class="menu-item">
+											<a class="menu-link py-2" href="pages/extension/utilities/is-string.html">
+												<span class="menu-bullet"><span class="bullet bullet-dot"></span></span>
+												<span class="menu-title">isString</span>
+											</a>
+										</div>
+										<div class="menu-item">
+											<a class="menu-link py-2" href="pages/extension/utilities/is-symbol.html">
+												<span class="menu-bullet"><span class="bullet bullet-dot"></span></span>
+												<span class="menu-title">isSymbol</span>
+											</a>
+										</div>
+										<div class="menu-item">
+											<a class="menu-link py-2" href="pages/extension/utilities/resolve-refs.html">
+												<span class="menu-bullet"><span class="bullet bullet-dot"></span></span>
+												<span class="menu-title">resolveRefs</span>
+											</a>
+										</div>
+										<div class="menu-item">
+											<a class="menu-link py-2" href="pages/extension/utilities/trim.html">
+												<span class="menu-bullet"><span class="bullet bullet-dot"></span></span>
+												<span class="menu-title">trim</span>
+											</a>
+										</div>
+										<div class="menu-item">
+											<a class="menu-link py-2" href="pages/extension/utilities/type-of.html">
+												<span class="menu-bullet"><span class="bullet bullet-dot"></span></span>
+												<span class="menu-title">typeOf</span>
+											</a>
+										</div>
+										<div class="menu-item">
+											<a class="menu-link py-2" href="pages/extension/utilities/url-2-mime.html">
+												<span class="menu-bullet"><span class="bullet bullet-dot"></span></span>
+												<span class="menu-title">url2Mime</span>
+											</a>
+										</div>
+									</div>
+									<!--end:Menu sub-->
+								</div>
+								<!--end:Menu item-->
+							</div>
+							<!--end::Menu-->
+						</div>
+					</div>
+					<!--end::Menu wrapper-->
+					<!--begin::Footer-->
+					<!--end::Footer-->
+				</div>
+				<!--end::Aside-->

@@ -1,0 +1,243 @@
+{{> head title="Dashboard" }}
+{{> body-open }}
+{{> header }}
+{{> sidebar }}
+					<!--begin::Main-->
+					<div class="app-main flex-column flex-row-fluid" id="kt_app_main">
+						<!--begin::Content wrapper-->
+						<div class="d-flex flex-column flex-column-fluid">
+							<!--begin::Toolbar-->
+							<div id="kt_app_toolbar" class="app-toolbar py-3 py-lg-6">
+								<div id="kt_app_toolbar_container" class="app-container container-fluid d-flex flex-stack">
+									<div class="page-title d-flex flex-column justify-content-center flex-wrap me-3">
+										<h1 class="page-heading d-flex text-gray-900 fw-bold fs-3 flex-column justify-content-center my-0">Dashboard</h1>
+										<ul class="breadcrumb breadcrumb-separatorless fw-semibold fs-7 my-0 pt-1">
+											<li class="breadcrumb-item text-gray-600">Home</li>
+											<li class="breadcrumb-item"><span class="bullet bg-gray-500 w-5px h-2px"></span></li>
+											<li class="breadcrumb-item text-gray-600">Dashboard</li>
+										</ul>
+									</div>
+								</div>
+							</div>
+							<!--end::Toolbar-->
+							<!--begin::Content-->
+							<div id="kt_app_content" class="app-content flex-column-fluid">
+								<div id="kt_app_content_container" class="app-container container-fluid">
+									<!--begin::Row - Stats-->
+									<div class="row g-5 g-xl-8">
+										<div class="col-xl-3">
+											<div class="card card-xl-stretch mb-xl-8">
+												<div class="card-body">
+													<div class="d-flex align-items-center">
+														<div class="symbol symbol-45px w-45px bg-light-primary me-5">
+															<span class="symbol-label">
+																<i class="ki-duotone ki-people text-primary fs-2x"><span class="path1"></span><span class="path2"></span><span class="path3"></span><span class="path4"></span><span class="path5"></span></i>
+															</span>
+														</div>
+														<div>
+															<div class="fs-2 fw-bold text-gray-900">1,250</div>
+															<div class="fw-semibold text-gray-600 fs-7">Total Users</div>
+														</div>
+													</div>
+													<div class="d-flex align-items-center mt-4">
+														<span class="badge badge-light-success fs-8 fw-bold me-2">+12.5%</span>
+														<span class="text-gray-600 fs-8">vs last month</span>
+													</div>
+												</div>
+											</div>
+										</div>
+										<div class="col-xl-3">
+											<div class="card card-xl-stretch mb-xl-8">
+												<div class="card-body">
+													<div class="d-flex align-items-center">
+														<div class="symbol symbol-45px w-45px bg-light-success me-5">
+															<span class="symbol-label">
+																<i class="ki-duotone ki-chart-simple text-success fs-2x"><span class="path1"></span><span class="path2"></span><span class="path3"></span><span class="path4"></span></i>
+															</span>
+														</div>
+														<div>
+															<div class="fs-2 fw-bold text-gray-900">85%</div>
+															<div class="fw-semibold text-gray-600 fs-7">Active Rate</div>
+														</div>
+													</div>
+													<div class="d-flex align-items-center mt-4">
+														<span class="badge badge-light-success fs-8 fw-bold me-2">+3.2%</span>
+														<span class="text-gray-600 fs-8">vs last month</span>
+													</div>
+												</div>
+											</div>
+										</div>
+										<div class="col-xl-3">
+											<div class="card card-xl-stretch mb-xl-8">
+												<div class="card-body">
+													<div class="d-flex align-items-center">
+														<div class="symbol symbol-45px w-45px bg-light-warning me-5">
+															<span class="symbol-label">
+																<i class="ki-duotone ki-basket text-warning fs-2x"><span class="path1"></span><span class="path2"></span><span class="path3"></span><span class="path4"></span></i>
+															</span>
+														</div>
+														<div>
+															<div class="fs-2 fw-bold text-gray-900">3,420</div>
+															<div class="fw-semibold text-gray-600 fs-7">Orders</div>
+														</div>
+													</div>
+													<div class="d-flex align-items-center mt-4">
+														<span class="badge badge-light-warning fs-8 fw-bold me-2">-1.8%</span>
+														<span class="text-gray-600 fs-8">vs last month</span>
+													</div>
+												</div>
+											</div>
+										</div>
+										<div class="col-xl-3">
+											<div class="card card-xl-stretch mb-xl-8">
+												<div class="card-body">
+													<div class="d-flex align-items-center">
+														<div class="symbol symbol-45px w-45px bg-light-info me-5">
+															<span class="symbol-label">
+																<i class="ki-duotone ki-dollar text-info fs-2x"><span class="path1"></span><span class="path2"></span><span class="path3"></span></i>
+															</span>
+														</div>
+														<div>
+															<div class="fs-2 fw-bold text-gray-900">$48.5K</div>
+															<div class="fw-semibold text-gray-600 fs-7">Revenue</div>
+														</div>
+													</div>
+													<div class="d-flex align-items-center mt-4">
+														<span class="badge badge-light-success fs-8 fw-bold me-2">+8.7%</span>
+														<span class="text-gray-600 fs-8">vs last month</span>
+													</div>
+												</div>
+											</div>
+										</div>
+									</div>
+									<!--end::Row - Stats-->
+									<!--begin::Row - Charts-->
+									<div class="row g-5 g-xl-8">
+										<div class="col-xl-8">
+											<div class="card card-xl-stretch mb-5 mb-xl-8">
+												<div class="card-header border-0 pt-5">
+													<h3 class="card-title align-items-start flex-column">
+														<span class="card-label fw-bold fs-3 mb-1">Monthly Revenue</span>
+														<span class="text-gray-600 fw-semibold fs-7">Jan - Jun 2024</span>
+													</h3>
+												</div>
+												<div class="card-body">
+													<div id="barChart"></div>
+												</div>
+											</div>
+										</div>
+										<div class="col-xl-4">
+											<div class="card card-xl-stretch mb-5 mb-xl-8">
+												<div class="card-header border-0 pt-5">
+													<h3 class="card-title align-items-start flex-column">
+														<span class="card-label fw-bold fs-3 mb-1">Traffic Sources</span>
+														<span class="text-gray-600 fw-semibold fs-7">Current month</span>
+													</h3>
+												</div>
+												<div class="card-body d-flex align-items-center">
+													<div id="pieChart" style="width:100%;"></div>
+												</div>
+											</div>
+										</div>
+									</div>
+									<!--end::Row - Charts-->
+									<!--begin::Row - Line chart + Recent orders-->
+									<div class="row g-5 g-xl-8">
+										<div class="col-xl-6">
+											<div class="card card-xl-stretch mb-5 mb-xl-8">
+												<div class="card-header border-0 pt-5">
+													<h3 class="card-title align-items-start flex-column">
+														<span class="card-label fw-bold fs-3 mb-1">User Growth</span>
+														<span class="text-gray-600 fw-semibold fs-7">Last 6 months</span>
+													</h3>
+												</div>
+												<div class="card-body">
+													<div id="lineChart"></div>
+												</div>
+											</div>
+										</div>
+										<div class="col-xl-6">
+											<div class="card card-xl-stretch mb-5 mb-xl-8">
+												<div class="card-header border-0 pt-5">
+													<h3 class="card-title align-items-start flex-column">
+														<span class="card-label fw-bold fs-3 mb-1">Recent Orders</span>
+														<span class="text-gray-600 fw-semibold fs-7">Latest 5 transactions</span>
+													</h3>
+												</div>
+												<div class="card-body py-3">
+													<div class="table-responsive">
+														<table class="table align-middle gs-0 gy-4">
+															<thead>
+																<tr class="fw-bold text-gray-600 bg-light">
+																	<th class="ps-4 min-w-125px rounded-start">Order ID</th>
+																	<th class="min-w-125px">Customer</th>
+																	<th class="min-w-100px">Amount</th>
+																	<th class="min-w-80px text-end rounded-end pe-4">Status</th>
+																</tr>
+															</thead>
+															<tbody>
+																<tr>
+																	<td class="ps-4"><span class="text-gray-900 fw-bold">#ORD-7291</span></td>
+																	<td><span class="text-gray-700">Emma Wilson</span></td>
+																	<td><span class="text-gray-900 fw-bold">$240.00</span></td>
+																	<td class="text-end pe-4"><span class="badge badge-light-success">Completed</span></td>
+																</tr>
+																<tr>
+																	<td class="ps-4"><span class="text-gray-900 fw-bold">#ORD-7290</span></td>
+																	<td><span class="text-gray-700">James Chen</span></td>
+																	<td><span class="text-gray-900 fw-bold">$185.50</span></td>
+																	<td class="text-end pe-4"><span class="badge badge-light-primary">Processing</span></td>
+																</tr>
+																<tr>
+																	<td class="ps-4"><span class="text-gray-900 fw-bold">#ORD-7289</span></td>
+																	<td><span class="text-gray-700">Sofia Garcia</span></td>
+																	<td><span class="text-gray-900 fw-bold">$520.00</span></td>
+																	<td class="text-end pe-4"><span class="badge badge-light-success">Completed</span></td>
+																</tr>
+																<tr>
+																	<td class="ps-4"><span class="text-gray-900 fw-bold">#ORD-7288</span></td>
+																	<td><span class="text-gray-700">Alex Johnson</span></td>
+																	<td><span class="text-gray-900 fw-bold">$92.30</span></td>
+																	<td class="text-end pe-4"><span class="badge badge-light-warning">Pending</span></td>
+																</tr>
+																<tr>
+																	<td class="ps-4"><span class="text-gray-900 fw-bold">#ORD-7287</span></td>
+																	<td><span class="text-gray-700">Mia Tanaka</span></td>
+																	<td><span class="text-gray-900 fw-bold">$310.00</span></td>
+																	<td class="text-end pe-4"><span class="badge badge-light-success">Completed</span></td>
+																</tr>
+															</tbody>
+														</table>
+													</div>
+												</div>
+											</div>
+										</div>
+									</div>
+									<!--end::Row - Line chart + Recent orders-->
+								</div>
+							</div>
+							<!--end::Content-->
+						</div>
+						<!--end::Content wrapper-->
+{{> scripts }}
+	<script>
+	(function() {
+		var BarChart = metronicExtension.components.BarChart;
+		var LineChart = metronicExtension.components.LineChart;
+		var PieChart = metronicExtension.components.PieChart;
+
+		new BarChart(document.getElementById('barChart'), {
+			ajax: {url: 'json/monthly-revenue.json'},
+		});
+
+		new LineChart(document.getElementById('lineChart'), {
+			ajax: {url: 'json/user-growth.json'},
+		});
+
+		new PieChart(document.getElementById('pieChart'), {
+			ajax: {url: 'json/traffic-source.json'},
+		});
+	})();
+	</script>
+	</body>
+</html>

@@ -4,7 +4,7 @@ import {SweetAlertOptions} from 'sweetalert2';
 /**
  * Dialogue based on sweetalert2.
  */
-export default class {
+export default class Dialog {
   /** 
    * Audio object.
    * @type {HTMLAudioElement|undefined}

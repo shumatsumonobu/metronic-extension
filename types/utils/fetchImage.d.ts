@@ -1,7 +1,8 @@
 /**
- * Get the fetched result as an Image object.
- * @param {string} url URL.
- * @return {Promise<HTMLImageElement>} Image object.
+ * Fetch a resource and return it as an Image element.
+ * The image is loaded with `crossOrigin = 'use-credentials'` to support cross-origin requests with cookies.
+ * @param {string} url URL of the image resource.
+ * @return {Promise<HTMLImageElement>} Loaded image element.
  * @example
  * ```js
  * import {utils} from 'metronic-extension';

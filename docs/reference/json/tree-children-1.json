@@ -1,0 +1,6 @@
+[
+  {"id": "2", "text": "src", "type": "folder", "children": true, "state": {"opened": true}},
+  {"id": "3", "text": "docs", "type": "folder", "children": false},
+  {"id": "1", "text": "README.md", "type": "file"},
+  {"id": "2", "text": "package.json", "type": "file"}
+]

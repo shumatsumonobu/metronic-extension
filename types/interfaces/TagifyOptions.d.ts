@@ -1,4 +1,3 @@
-/// <reference types="yaireo__tagify" />
 /**
  * Tag input UI options.
  */

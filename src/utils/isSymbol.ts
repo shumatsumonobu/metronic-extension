@@ -1,4 +1,4 @@
-import getType from '~/utils/getType';
+import typeOf from '~/utils/typeOf';
 
 /**
  * Checks if the type is Symbol.
@@ -22,5 +22,5 @@ import getType from '~/utils/getType';
  * ```
  */
 export default (payload: any): boolean => {
-  return getType(payload) === 'Symbol';
+  return typeOf(payload) === 'Symbol';
 }

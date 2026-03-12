@@ -1,0 +1,14 @@
+[
+  {"category": "Jan", "name": "Sales", "data": 4200, "color": "#009EF7"},
+  {"category": "Jan", "name": "Revenue", "data": 3800, "color": "#50CD89"},
+  {"category": "Feb", "name": "Sales", "data": 5100, "color": "#009EF7"},
+  {"category": "Feb", "name": "Revenue", "data": 4200, "color": "#50CD89"},
+  {"category": "Mar", "name": "Sales", "data": 6200, "color": "#009EF7"},
+  {"category": "Mar", "name": "Revenue", "data": 5100, "color": "#50CD89"},
+  {"category": "Apr", "name": "Sales", "data": 4800, "color": "#009EF7"},
+  {"category": "Apr", "name": "Revenue", "data": 4600, "color": "#50CD89"},
+  {"category": "May", "name": "Sales", "data": 7300, "color": "#009EF7"},
+  {"category": "May", "name": "Revenue", "data": 6200, "color": "#50CD89"},
+  {"category": "Jun", "name": "Sales", "data": 8100, "color": "#009EF7"},
+  {"category": "Jun", "name": "Revenue", "data": 7400, "color": "#50CD89"}
+]

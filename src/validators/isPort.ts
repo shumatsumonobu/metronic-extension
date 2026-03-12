@@ -18,6 +18,5 @@ import validator from 'validator';
  * ```
  */
 export default (value: string): boolean => {
-  // Returns validation results.
   return validator.isPort(value);
 }

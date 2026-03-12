@@ -1,0 +1,185 @@
+{{> head title="Customized Bootstrap Alerts by KeenThemes" }}
+{{> body-open }}
+{{> sidebar }}
+{{> header-top }}
+<ul class="breadcrumb breadcrumb-separatorless fw-semibold fs-6 my-1">
+												<!--begin::Item-->
+												<li class="breadcrumb-item text-gray-600">
+													<a href="index.html" class="text-gray-600 text-hover-primary">Home</a>
+												</li>
+												<!--end::Item-->
+												<!--begin::Item-->
+												<li class="breadcrumb-item">
+													<span class="bullet w-5px h-2px"></span>
+												</li>
+												<!--end::Item-->
+												<!--begin::Item-->
+												<li class="breadcrumb-item text-gray-900">Alerts</li>
+												<!--end::Item-->
+											</ul>
+											<!--end::Breadcrumb-->
+{{> header-bottom }}
+					<!--begin::Content-->
+					<div class="docs-content d-flex flex-column flex-column-fluid" id="kt_docs_content">
+						<!--begin::Container-->
+						<div class="container d-flex flex-column flex-lg-row" id="kt_docs_content_container">
+							<!--begin::Card-->
+							<div class="card card-docs flex-row-fluid mb-2" id="kt_docs_content_card">
+								<!--begin::Card Body-->
+								<div class="card-body fs-6 py-15 px-10 py-lg-15 px-lg-15 text-gray-700">
+									<!--begin::Section-->
+									<div class="pb-10">
+										<!--begin::Heading-->
+										<h1 class="anchor fw-bold mb-5" id="overview" data-kt-scroll-offset="50">
+										<a href="#overview"></a>Overview</h1>
+										<!--end::Heading-->
+										<!--begin::Block-->
+										<div class="py-5">Metronic customizes the 
+										<a href="https://getbootstrap.com/docs/5.2/components/alerts/" target="_blank" class="fw-semibold">Bootstrap Alerts</a>&nbsp; through creative use of Bootstrap utilities and with handpicked icons.</div>
+										<!--end::Block-->
+									</div>
+									<!--end::Section-->
+									<!--begin::Section-->
+									<div class="py-10">
+										<!--begin::Heading-->
+										<h1 class="anchor fw-bold mb-5" id="basic" data-kt-scroll-offset="50">
+										<a href="#basic"></a>Basic</h1>
+										<!--end::Heading-->
+										<!--begin::Block-->
+										<div class="py-5">Use 
+										<code>.alert</code>with 
+										<code>.alert-{color}</code>classes to set the alert's style defined with 
+										<code>$theme-colors</code>mapped in 
+										<code>src/sass/components/_variables.scss</code>:</div>
+										<!--end::Block-->
+										<!--begin::Block-->
+										<div class="py-5">
+											<div class="rounded border p-10 pb-0 d-flex flex-column">
+												<div class="alert alert-primary d-flex align-items-center p-5 mb-10">
+													<i class="ki-duotone ki-shield-tick fs-2hx text-primary me-4">
+														<span class="path1"></span>
+														<span class="path2"></span>
+													</i>
+													<div class="d-flex flex-column">
+														<h4 class="mb-1 text-primary">This is an alert</h4>
+														<span>The alert component can be used to highlight certain parts of your page for higher content visibility.</span>
+													</div>
+												</div>
+												<div class="alert alert-success d-flex align-items-center p-5 mb-10">
+													<i class="ki-duotone ki-shield-tick fs-2hx text-success me-4">
+														<span class="path1"></span>
+														<span class="path2"></span>
+													</i>
+													<div class="d-flex flex-column">
+														<h4 class="mb-1 text-success">This is an alert</h4>
+														<span>The alert component can be used to highlight certain parts of your page for higher content visibility.</span>
+													</div>
+												</div>
+												<div class="alert alert-info d-flex align-items-center p-5 mb-10">
+													<i class="ki-duotone ki-shield-tick fs-2hx text-info me-4">
+														<span class="path1"></span>
+														<span class="path2"></span>
+													</i>
+													<div class="d-flex flex-column">
+														<h4 class="mb-1 text-info">This is an alert</h4>
+														<span>The alert component can be used to highlight certain parts of your page for higher content visibility.</span>
+													</div>
+												</div>
+												<div class="alert alert-warning d-flex align-items-center p-5 mb-10">
+													<i class="ki-duotone ki-shield-tick fs-2hx text-warning me-4">
+														<span class="path1"></span>
+														<span class="path2"></span>
+													</i>
+													<div class="d-flex flex-column">
+														<h4 class="mb-1 text-warning">This is an alert</h4>
+														<span>The alert component can be used to highlight certain parts of your page for higher content visibility.</span>
+													</div>
+												</div>
+												<div class="alert alert-danger d-flex align-items-center p-5 mb-10">
+													<i class="ki-duotone ki-shield-tick fs-2hx text-danger me-4">
+														<span class="path1"></span>
+														<span class="path2"></span>
+													</i>
+													<div class="d-flex flex-column">
+														<h4 class="mb-1 text-danger">This is an alert</h4>
+														<span>The alert component can be used to highlight certain parts of your page for higher content visibility.</span>
+													</div>
+												</div>
+											</div>
+										</div>
+										<!--end::Block-->
+										<!--begin::Code-->
+										<div class="py-5">
+											<!--begin::Highlight-->
+											<div class="highlight">
+												<button class="highlight-copy btn" data-bs-toggle="tooltip" title="Copy code">copy</button>
+												<div class="highlight-code">
+													<pre class="language-html">
+<code class="language-html">&lt;!--begin::Alert--&gt;    
+&lt;div class=&quot;alert alert-primary d-flex align-items-center p-5&quot;&gt;
+    &lt;!--begin::Icon--&gt;
+    &lt;i class=&quot;ki-duotone ki-shield-tick fs-2hx text-success me-4&quot;&gt;&lt;span class=&quot;path1&quot;&gt;&lt;/span&gt;&lt;span class=&quot;path2&quot;&gt;&lt;/span&gt;&lt;/i&gt;
+    &lt;!--end::Icon--&gt;
+
+    &lt;!--begin::Wrapper--&gt;
+    &lt;div class=&quot;d-flex flex-column&quot;&gt;
+        &lt;!--begin::Title--&gt;
+        &lt;h4 class=&quot;mb-1 text-dark&quot;&gt;This is an alert&lt;/h4&gt;
+        &lt;!--end::Title--&gt;
+        
+        &lt;!--begin::Content--&gt;
+        &lt;span&gt;The alert component can be used to highlight certain parts of your page for higher content visibility.&lt;/span&gt;
+        &lt;!--end::Content--&gt;
+    &lt;/div&gt;              
+    &lt;!--end::Wrapper--&gt;      
+&lt;/div&gt;
+&lt;!--end::Alert--&gt;</code>
+</pre>
+												</div>
+											</div>
+											<!--end::Highlight-->
+										</div>
+										<!--end::Code-->
+									</div>
+									<!--end::Section-->
+									<!--begin::Section-->
+									<div class="py-10">
+										<!--begin::Heading-->
+										<h1 class="anchor fw-bold mb-5" id="solid-colors" data-kt-scroll-offset="50">
+										<a href="#solid-colors"></a>Solid Colors</h1>
+										<!--end::Heading-->
+										<!--begin::Block-->
+										<div class="py-5">Use 
+										<code>.alert</code>with 
+										<code>.bg-{color}</code>classes to set the alert's style with a solid color. Please refer to our 
+										<a href="base/utilities#theme-colors.html" class="me-1">Theme colors</a>for more info.</div>
+										<!--end::Block-->
+										<!--begin::Block-->
+										<div class="py-5">Add the class 
+										<code>.alert-dismissible</code>to the parent 
+										<code>.alert</code>wrapper and 
+										<code>data-bs-dismiss="alert"</code>to the close button to allow dismissing alerts. Please take note of the HTML markup sample below for all required responsive classes.</div>
+										<!--end::Block-->
+										<!--begin::Block-->
+										<div class="py-5">
+											<div class="rounded border p-10 pb-0 d-flex flex-column">
+												<!--begin::Alert-->
+												<div class="alert alert-dismissible bg-primary d-flex flex-column flex-sm-row w-100 p-5 mb-10">
+													<!--begin::Icon-->
+													<i class="ki-duotone ki-search-list fs-2hx text-light me-4 mb-5 mb-sm-0">
+														<span class="path1"></span>
+														<span class="path2"></span>
+														<span class="path3"></span>
+													</i>
+													<!--end::Icon-->
+													<!--begin::Content-->
+													<div class="d-flex flex-column text-light pe-0 pe-sm-10">
+														<h4 class="mb-2 text-light">This is an alert</h4>
+														<span>The alert component can be used to highlight certain parts of your page for higher content visibility.</span>
+													</div>
+													<!--end::Content-->
+{{> scripts }}
+		<!--end::Javascript-->
+	</body>
+	<!--end::Body-->
+</html>

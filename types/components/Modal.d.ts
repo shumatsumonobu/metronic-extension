@@ -2,14 +2,14 @@
  * Abstract class for a modal that extends <a href="https://getbootstrap.com/docs/5.2/components/modal/" target="_blank">Bootstrap Modal</a>.
  * @abstract
  */
-export default abstract class {
+export default abstract class Modal {
     #private;
     /**
-     * A jQuery object for a modal element. This is read-only.
-     * @type {JQuery<HTMLDivElement>}
+     * The modal element. This is read-only.
+     * @type {HTMLDivElement}
      * @readonly
      */
-    protected get element(): JQuery<HTMLDivElement>;
+    protected get element(): HTMLDivElement;
     /**
      * bootstrap.Modal instance. This is read-only.
      * @type {bootstrap.Modal}
@@ -38,7 +38,7 @@ export default abstract class {
     constructor();
     /**
      * Implement the initial processing required when the modal is opened in a subclass.
-     * Within this process, the modal's jQuery object (this.element) and instance (this.instance) are accessible.
+     * Within this process, the modal's element (this.element) and instance (this.instance) are accessible.
      * This is called after the render method is called when showing a modal in a superclass.
      * @abstract
      * @param {...any} params The parameters received by the method that opens the modal (show method) are taken over as is.

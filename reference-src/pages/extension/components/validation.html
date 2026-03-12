@@ -1,0 +1,620 @@
+{{> head title="Validation - metronic-extension" }}
+{{> body-open }}
+{{> sidebar }}
+{{> header-top }}
+<ul class="breadcrumb breadcrumb-separatorless fw-semibold fs-6 my-1">
+												<li class="breadcrumb-item text-gray-600">
+													<a href="index.html" class="text-gray-600 text-hover-primary">Home</a>
+												</li>
+												<li class="breadcrumb-item">
+													<span class="bullet w-5px h-2px"></span>
+												</li>
+												<li class="breadcrumb-item text-gray-600">Components</li>
+												<li class="breadcrumb-item">
+													<span class="bullet w-5px h-2px"></span>
+												</li>
+												<li class="breadcrumb-item text-gray-900">Validation</li>
+											</ul>
+{{> header-bottom }}
+					<div class="docs-content d-flex flex-column flex-column-fluid" id="kt_docs_content">
+						<div class="container d-flex flex-column flex-lg-row" id="kt_docs_content_container">
+							<div class="card card-docs flex-row-fluid mb-2" id="kt_docs_content_card">
+								<div class="card-body fs-6 pt-15 pb-5 px-10 pt-lg-15 pb-lg-5 px-lg-15 text-gray-700">
+									<div class="pb-10">
+										<h1 class="anchor fw-bold mb-5" id="overview" data-kt-scroll-offset="50">
+										<a href="#overview"></a>Overview</h1>
+										<div class="py-5">
+											<code>Validation</code> is a wrapper around <a href="https://formvalidation.io/" target="_blank">FormValidation</a> that provides
+											form validation with Metronic-styled error messages, submit button indicators, and field-level validation controls.
+											The parent element of each validated field must have the <code>fv-row</code> CSS class.
+										</div>
+									</div>
+									<div class="py-10">
+										<h1 class="anchor fw-bold mb-5" id="import" data-kt-scroll-offset="50">
+										<a href="#import"></a>Import</h1>
+										<div class="py-5">
+											<div class="highlight">
+												<button class="highlight-copy btn" data-bs-toggle="tooltip" title="Copy code">copy</button>
+												<div class="highlight-code">
+													<pre class="language-javascript">
+<code class="language-javascript">import {components} from 'metronic-extension';
+const {Validation} = components;</code>
+</pre>
+												</div>
+											</div>
+										</div>
+									</div>
+									<div class="py-10">
+										<h1 class="anchor fw-bold mb-5" id="constructor" data-kt-scroll-offset="50">
+										<a href="#constructor"></a>Constructor</h1>
+										<div class="py-5">
+											<div class="highlight">
+												<button class="highlight-copy btn" data-bs-toggle="tooltip" title="Copy code">copy</button>
+												<div class="highlight-code">
+													<pre class="language-javascript">
+<code class="language-javascript">new Validation(form, fields, enableSubmitTrigger?, enableSequence?, shouldFocus?)</code>
+</pre>
+												</div>
+											</div>
+										</div>
+										<div class="table-responsive">
+											<table class="table table-row-bordered">
+												<thead>
+													<tr class="fw-bold fs-6 text-gray-800">
+														<th>Parameter</th>
+														<th>Type</th>
+														<th>Default</th>
+														<th>Description</th>
+													</tr>
+												</thead>
+												<tbody>
+													<tr>
+														<td><code>form</code></td>
+														<td><code>string | HTMLFormElement</code></td>
+														<td>-</td>
+														<td>CSS selector string or HTMLFormElement.</td>
+													</tr>
+													<tr>
+														<td><code>fields</code></td>
+														<td><code>FieldsOptions</code></td>
+														<td>-</td>
+														<td>Field validation rules.</td>
+													</tr>
+													<tr>
+														<td><code>enableSubmitTrigger</code></td>
+														<td><code>boolean</code></td>
+														<td><code>true</code></td>
+														<td>If true, validation runs when the submit button is pressed.</td>
+													</tr>
+													<tr>
+														<td><code>enableSequence</code></td>
+														<td><code>boolean</code></td>
+														<td><code>true</code></td>
+														<td>If true, stops validation after the first failure.</td>
+													</tr>
+													<tr>
+														<td><code>shouldFocus</code></td>
+														<td><code>boolean</code></td>
+														<td><code>true</code></td>
+														<td>If true, focuses the first invalid field.</td>
+													</tr>
+												</tbody>
+											</table>
+										</div>
+									</div>
+									<div class="py-10">
+										<h1 class="anchor fw-bold mb-5" id="properties" data-kt-scroll-offset="50">
+										<a href="#properties"></a>Properties</h1>
+										<div class="table-responsive">
+											<table class="table table-row-bordered">
+												<thead>
+													<tr class="fw-bold fs-6 text-gray-800">
+														<th>Property</th>
+														<th>Type</th>
+														<th>Description</th>
+													</tr>
+												</thead>
+												<tbody>
+													<tr>
+														<td><code>form</code></td>
+														<td><code>HTMLFormElement</code></td>
+														<td>The form element.</td>
+													</tr>
+													<tr>
+														<td><code>submit</code></td>
+														<td><code>HTMLButtonElement | null</code></td>
+														<td>The submit button element (auto-detected from form).</td>
+													</tr>
+													<tr>
+														<td><code>fv</code></td>
+														<td><code>FormValidation.core.Core</code></td>
+														<td>The underlying FormValidation instance.</td>
+													</tr>
+												</tbody>
+											</table>
+										</div>
+									</div>
+									<div class="py-10">
+										<h1 class="anchor fw-bold mb-5" id="methods" data-kt-scroll-offset="50">
+										<a href="#methods"></a>Methods</h1>
+										<div class="table-responsive">
+											<table class="table table-row-bordered">
+												<thead>
+													<tr class="fw-bold fs-6 text-gray-800">
+														<th>Method</th>
+														<th>Return</th>
+														<th>Description</th>
+													</tr>
+												</thead>
+												<tbody>
+													<tr>
+														<td><code>validate()</code></td>
+														<td><code>Promise&lt;boolean&gt;</code></td>
+														<td>Validates all fields. Returns true if valid.</td>
+													</tr>
+													<tr>
+														<td><code>validateField(field)</code></td>
+														<td><code>Promise&lt;boolean&gt;</code></td>
+														<td>Validates a single field by name attribute.</td>
+													</tr>
+													<tr>
+														<td><code>onValid(handler)</code></td>
+														<td><code>Validation</code></td>
+														<td>Callback when the entire form is valid.</td>
+													</tr>
+													<tr>
+														<td><code>onInvalid(handler)</code></td>
+														<td><code>Validation</code></td>
+														<td>Callback when the form is invalid.</td>
+													</tr>
+													<tr>
+														<td><code>onFieldValid(handler)</code></td>
+														<td><code>Validation</code></td>
+														<td>Callback when a field becomes valid. Receives the field name.</td>
+													</tr>
+													<tr>
+														<td><code>onFieldInvalid(handler)</code></td>
+														<td><code>Validation</code></td>
+														<td>Callback when a field becomes invalid. Receives the field name.</td>
+													</tr>
+													<tr>
+														<td><code>onIndicator()</code></td>
+														<td><code>Validation</code></td>
+														<td>Enables the submit button loading indicator during validation.</td>
+													</tr>
+													<tr>
+														<td><code>offIndicator()</code></td>
+														<td><code>Validation</code></td>
+														<td>Disables the submit button loading indicator.</td>
+													</tr>
+													<tr>
+														<td><code>setError(field, validator)</code></td>
+														<td><code>Validation</code></td>
+														<td>Manually sets a field as invalid for a given validator.</td>
+													</tr>
+													<tr>
+														<td><code>enableValidator(field, validator?)</code></td>
+														<td><code>Validation</code></td>
+														<td>Enables a validator for a field.</td>
+													</tr>
+													<tr>
+														<td><code>disableValidator(field, validator?)</code></td>
+														<td><code>Validation</code></td>
+														<td>Disables a validator for a field.</td>
+													</tr>
+													<tr>
+														<td><code>resetField(field, reset?)</code></td>
+														<td><code>Validation</code></td>
+														<td>Resets a field's validation state. Pass true to clear value.</td>
+													</tr>
+													<tr>
+														<td><code>resetForm(reset?)</code></td>
+														<td><code>Validation</code></td>
+														<td>Resets all fields' validation state.</td>
+													</tr>
+													<tr>
+														<td><code>addField(field, validators)</code></td>
+														<td><code>Validation</code></td>
+														<td>Dynamically adds a field with validators.</td>
+													</tr>
+													<tr>
+														<td><code>removeField(field)</code></td>
+														<td><code>Validation</code></td>
+														<td>Removes a field from validation.</td>
+													</tr>
+													<tr>
+														<td><code>removeAllField()</code></td>
+														<td><code>void</code></td>
+														<td>Removes all fields from validation.</td>
+													</tr>
+													<tr>
+														<td><code>getFields()</code></td>
+														<td><code>FieldsOptions</code></td>
+														<td>Returns the current field validation options.</td>
+													</tr>
+													<tr>
+														<td><code>addRule(validator, func)</code></td>
+														<td><code>Validation</code></td>
+														<td>Registers a custom validation rule.</td>
+													</tr>
+													<tr>
+														<td><code>destroy()</code></td>
+														<td><code>void</code></td>
+														<td>Destroys the validation instance.</td>
+													</tr>
+												</tbody>
+											</table>
+										</div>
+									</div>
+									<div class="py-10">
+										<h1 class="anchor fw-bold mb-5" id="basic-example" data-kt-scroll-offset="50">
+										<a href="#basic-example"></a>Basic Example</h1>
+										<div class="py-5">A form with required, length, and email validators. Press Submit to trigger validation. The submit button shows a loading indicator on success.</div>
+										<div class="py-5">
+											<div class="rounded border p-10">
+												<form id="validationBasicForm">
+													<div class="fv-row mb-7">
+														<label class="fs-6 fw-semibold form-label mb-2 required">Name</label>
+														<input type="text" name="name" class="form-control form-control-solid" placeholder="Enter name">
+													</div>
+													<div class="fv-row mb-7">
+														<label class="fs-6 fw-semibold form-label mb-2 required">Email</label>
+														<input type="text" name="email" class="form-control form-control-solid" placeholder="Enter email">
+													</div>
+													<div class="fv-row mb-7">
+														<label class="fs-6 fw-semibold form-label mb-2 required">Password</label>
+														<input type="password" name="password" class="form-control form-control-solid" placeholder="Enter password">
+													</div>
+													<div class="d-flex gap-3">
+														<button type="submit" class="btn btn-primary">
+															<span class="indicator-label">Submit</span>
+															<span class="indicator-progress">Please wait... <span class="spinner-border spinner-border-sm align-middle ms-2"></span></span>
+														</button>
+														<button type="button" id="validationBasicReset" class="btn btn-light">Reset</button>
+													</div>
+												</form>
+												<div id="validationBasicLog" class="mt-5 text-gray-600 fs-7"></div>
+											</div>
+										</div>
+										<div class="py-5">
+											<div class="highlight">
+												<button class="highlight-copy btn" data-bs-toggle="tooltip" title="Copy code">copy</button>
+												<ul class="nav nav-pills" role="tablist">
+													<li class="nav-item"><a class="nav-link active" data-bs-toggle="tab" href="#basic-html-tab" role="tab">HTML</a></li>
+													<li class="nav-item"><a class="nav-link" data-bs-toggle="tab" href="#basic-js-tab" role="tab">JAVASCRIPT</a></li>
+												</ul>
+												<div class="tab-content">
+													<div class="tab-pane fade show active" id="basic-html-tab" role="tabpanel">
+														<div class="highlight-code">
+															<pre class="language-html">
+<code class="language-html">&lt;form id="myForm"&gt;
+  &lt;div class="fv-row mb-7"&gt;
+    &lt;label class="fs-6 fw-semibold form-label mb-2 required"&gt;Name&lt;/label&gt;
+    &lt;input type="text" name="name" class="form-control form-control-solid"&gt;
+  &lt;/div&gt;
+  &lt;div class="fv-row mb-7"&gt;
+    &lt;label class="fs-6 fw-semibold form-label mb-2 required"&gt;Email&lt;/label&gt;
+    &lt;input type="text" name="email" class="form-control form-control-solid"&gt;
+  &lt;/div&gt;
+  &lt;div class="fv-row mb-7"&gt;
+    &lt;label class="fs-6 fw-semibold form-label mb-2 required"&gt;Password&lt;/label&gt;
+    &lt;input type="password" name="password" class="form-control form-control-solid"&gt;
+  &lt;/div&gt;
+  &lt;button type="submit" class="btn btn-primary"&gt;
+    &lt;span class="indicator-label"&gt;Submit&lt;/span&gt;
+    &lt;span class="indicator-progress"&gt;Please wait...
+      &lt;span class="spinner-border spinner-border-sm align-middle ms-2"&gt;&lt;/span&gt;
+    &lt;/span&gt;
+  &lt;/button&gt;
+&lt;/form&gt;</code>
+</pre>
+														</div>
+													</div>
+													<div class="tab-pane fade" id="basic-js-tab" role="tabpanel">
+														<div class="highlight-code">
+															<pre class="language-javascript">
+<code class="language-javascript">import {components} from 'metronic-extension';
+const {Validation} = components;
+
+const validation = new Validation('#myForm', {
+  name: {
+    validators: {
+      notEmpty: {message: 'Name is required'},
+      stringLength: {min: 2, max: 50, message: 'Name must be 2-50 characters'},
+    },
+  },
+  email: {
+    validators: {
+      notEmpty: {message: 'Email is required'},
+      emailAddress: {message: 'Invalid email address'},
+    },
+  },
+  password: {
+    validators: {
+      notEmpty: {message: 'Password is required'},
+      stringLength: {min: 8, message: 'Password must be at least 8 characters'},
+    },
+  },
+});
+
+validation.onValid(async () =&gt; {
+  validation.onIndicator();
+  // Simulate async save
+  await new Promise(r =&gt; setTimeout(r, 1500));
+  validation.offIndicator();
+  alert('Form is valid!');
+});
+
+validation.onInvalid(() =&gt; {
+  console.log('Form has errors');
+});</code>
+</pre>
+														</div>
+													</div>
+												</div>
+											</div>
+										</div>
+									</div>
+									<div class="py-10">
+										<h1 class="anchor fw-bold mb-5" id="custom-validator-example" data-kt-scroll-offset="50">
+										<a href="#custom-validator-example"></a>Custom Validator Example</h1>
+										<div class="py-5">Use <code>addRule()</code> to register a custom validation function, then reference it by name in the field validators.</div>
+										<div class="py-5">
+											<div class="rounded border p-10">
+												<form id="validationCustomForm">
+													<div class="fv-row mb-7">
+														<label class="fs-6 fw-semibold form-label mb-2 required">Age</label>
+														<input type="text" name="age" class="form-control form-control-solid" placeholder="Enter age (18-99)">
+													</div>
+													<div class="fv-row mb-7">
+														<label class="fs-6 fw-semibold form-label mb-2 required">Invitation Code</label>
+														<input type="text" name="code" class="form-control form-control-solid" placeholder='Enter code (must start with "INV-")'>
+													</div>
+													<button type="submit" class="btn btn-primary">
+														<span class="indicator-label">Submit</span>
+														<span class="indicator-progress">Please wait... <span class="spinner-border spinner-border-sm align-middle ms-2"></span></span>
+													</button>
+												</form>
+												<div id="validationCustomLog" class="mt-5 text-gray-600 fs-7"></div>
+											</div>
+										</div>
+										<div class="py-5">
+											<div class="highlight">
+												<button class="highlight-copy btn" data-bs-toggle="tooltip" title="Copy code">copy</button>
+												<ul class="nav nav-pills" role="tablist">
+													<li class="nav-item"><a class="nav-link active" data-bs-toggle="tab" href="#custom-html-tab" role="tab">HTML</a></li>
+													<li class="nav-item"><a class="nav-link" data-bs-toggle="tab" href="#custom-js-tab" role="tab">JAVASCRIPT</a></li>
+												</ul>
+												<div class="tab-content">
+													<div class="tab-pane fade show active" id="custom-html-tab" role="tabpanel">
+														<div class="highlight-code">
+															<pre class="language-html">
+<code class="language-html">&lt;form id="myForm"&gt;
+  &lt;div class="fv-row mb-7"&gt;
+    &lt;label class="fs-6 fw-semibold form-label mb-2 required"&gt;Age&lt;/label&gt;
+    &lt;input type="text" name="age" class="form-control form-control-solid"&gt;
+  &lt;/div&gt;
+  &lt;div class="fv-row mb-7"&gt;
+    &lt;label class="fs-6 fw-semibold form-label mb-2 required"&gt;Invitation Code&lt;/label&gt;
+    &lt;input type="text" name="code" class="form-control form-control-solid"&gt;
+  &lt;/div&gt;
+  &lt;button type="submit" class="btn btn-primary"&gt;
+    &lt;span class="indicator-label"&gt;Submit&lt;/span&gt;
+    &lt;span class="indicator-progress"&gt;Please wait...
+      &lt;span class="spinner-border spinner-border-sm align-middle ms-2"&gt;&lt;/span&gt;
+    &lt;/span&gt;
+  &lt;/button&gt;
+&lt;/form&gt;</code>
+</pre>
+														</div>
+													</div>
+													<div class="tab-pane fade" id="custom-js-tab" role="tabpanel">
+														<div class="highlight-code">
+															<pre class="language-javascript">
+<code class="language-javascript">import {components} from 'metronic-extension';
+const {Validation} = components;
+
+const validation = new Validation('#myForm', {
+  age: {
+    validators: {
+      notEmpty: {message: 'Age is required'},
+      isAdult: {message: 'Age must be between 18 and 99'},
+    },
+  },
+  code: {
+    validators: {
+      notEmpty: {message: 'Invitation code is required'},
+      hasPrefix: {message: 'Code must start with "INV-"', prefix: 'INV-'},
+    },
+  },
+});
+
+// Custom rule: check if value is a number between 18-99
+validation.addRule('isAdult', function() {
+  return {
+    validate: function(input) {
+      var val = parseInt(input.value, 10);
+      return {valid: !isNaN(val) &amp;&amp; val &gt;= 18 &amp;&amp; val &lt;= 99};
+    },
+  };
+});
+
+// Custom rule with options: check if value starts with a given prefix
+validation.addRule('hasPrefix', function() {
+  return {
+    validate: function(input) {
+      var prefix = input.options.prefix || '';
+      return {valid: input.value.indexOf(prefix) === 0};
+    },
+  };
+});</code>
+</pre>
+														</div>
+													</div>
+												</div>
+											</div>
+										</div>
+									</div>
+								</div>
+								<div class="d-flex justify-content-between gap-3 pt-0 pb-10 px-10 px-lg-15">
+									<a href="extension/components/tree.html" class="btn btn-light-primary d-flex align-items-center justify-content-start w-50 py-4">
+										<i class="ki-duotone ki-arrow-left fs-2x"><span class="path1"></span><span class="path2"></span></i>
+										<span class="text-start ms-3">
+											<span class="fw-semibold d-block fs-7">Previous</span>
+											<span class="fw-bold fs-3">Tree</span>
+										</span>
+									</a>
+									<a href="extension/initializers/btn-toggle.html" class="btn btn-light-primary d-flex align-items-center justify-content-end w-50 py-4">
+										<span class="text-end me-3">
+											<span class="fw-semibold d-block fs-7">Next</span>
+											<span class="fw-bold fs-3">initBtnToggle</span>
+										</span>
+										<i class="ki-duotone ki-arrow-right fs-2x"><span class="path1"></span><span class="path2"></span></i>
+									</a>
+								</div>
+							</div>
+							<div class="ms-7 flex-row-auto w-lg-250px">
+							<div class="card card-flush d-none d-lg-flex" data-kt-sticky="true" data-kt-sticky-name="sidebar-navs" data-kt-sticky-offset="{default: false, lg: 250}" data-kt-sticky-width="250px" data-kt-sticky-animation="false" data-kt-sticky-left="auto" data-kt-sticky-top="25px" data-kt-sticky-zindex="5">
+								<div class="card-body px-0 px-6 py-6">
+									<ul id="kt_sidebar_nav" class="nav nav-flush menu menu-column menu-title-gray-700 menu-bullet-gray-300 menu-state-primary fw-semibold fs-6 mb-8">
+											<li class="menu-item py-2 px-3">
+												<a href="#overview" data-kt-scroll-toggle="true" class="menu-link p-0 nav-link">
+													<span class="menu-bullet"><span class="bullet bullet-dot"></span></span>
+													<span class="menu-title">Overview</span>
+												</a>
+											</li>
+											<li class="menu-item py-2 px-3">
+												<a href="#import" data-kt-scroll-toggle="true" class="menu-link p-0 nav-link">
+													<span class="menu-bullet"><span class="bullet bullet-dot"></span></span>
+													<span class="menu-title">Import</span>
+												</a>
+											</li>
+											<li class="menu-item py-2 px-3">
+												<a href="#constructor" data-kt-scroll-toggle="true" class="menu-link p-0 nav-link">
+													<span class="menu-bullet"><span class="bullet bullet-dot"></span></span>
+													<span class="menu-title">Constructor</span>
+												</a>
+											</li>
+											<li class="menu-item py-2 px-3">
+												<a href="#properties" data-kt-scroll-toggle="true" class="menu-link p-0 nav-link">
+													<span class="menu-bullet"><span class="bullet bullet-dot"></span></span>
+													<span class="menu-title">Properties</span>
+												</a>
+											</li>
+											<li class="menu-item py-2 px-3">
+												<a href="#methods" data-kt-scroll-toggle="true" class="menu-link p-0 nav-link">
+													<span class="menu-bullet"><span class="bullet bullet-dot"></span></span>
+													<span class="menu-title">Methods</span>
+												</a>
+											</li>
+											<li class="menu-item py-2 px-3">
+												<a href="#basic-example" data-kt-scroll-toggle="true" class="menu-link p-0 nav-link">
+													<span class="menu-bullet"><span class="bullet bullet-dot"></span></span>
+													<span class="menu-title">Basic Example</span>
+												</a>
+											</li>
+											<li class="menu-item py-2 px-3">
+												<a href="#custom-validator-example" data-kt-scroll-toggle="true" class="menu-link p-0 nav-link">
+													<span class="menu-bullet"><span class="bullet bullet-dot"></span></span>
+													<span class="menu-title">Custom Validator Example</span>
+												</a>
+											</li>
+									</ul>
+								</div>
+							</div>
+						</div>
+						</div>
+					</div>
+{{> scripts }}
+	<script>
+	(function() {
+		var Validation = metronicExtension.components.Validation;
+
+		// Basic Example
+		var basicValidation = new Validation('#validationBasicForm', {
+			name: {
+				validators: {
+					notEmpty: {message: 'Name is required'},
+					stringLength: {min: 2, max: 50, message: 'Name must be 2-50 characters'},
+				},
+			},
+			email: {
+				validators: {
+					notEmpty: {message: 'Email is required'},
+					emailAddress: {message: 'Invalid email address'},
+				},
+			},
+			password: {
+				validators: {
+					notEmpty: {message: 'Password is required'},
+					stringLength: {min: 8, message: 'Password must be at least 8 characters'},
+				},
+			},
+		});
+
+		basicValidation.onValid(function() {
+			basicValidation.onIndicator();
+			setTimeout(function() {
+				basicValidation.offIndicator();
+				document.getElementById('validationBasicLog').textContent = 'Form is valid! All fields passed validation.';
+			}, 1500);
+		});
+
+		basicValidation.onInvalid(function() {
+			document.getElementById('validationBasicLog').textContent = 'Form has errors. Please fix the highlighted fields.';
+		});
+
+		document.getElementById('validationBasicReset').addEventListener('click', function() {
+			basicValidation.resetForm(true);
+			document.getElementById('validationBasicLog').textContent = 'Form reset.';
+		});
+
+		// Custom Validator Example
+		var customValidation = new Validation('#validationCustomForm', {
+			age: {
+				validators: {
+					notEmpty: {message: 'Age is required'},
+					isAdult: {message: 'Age must be between 18 and 99'},
+				},
+			},
+			code: {
+				validators: {
+					notEmpty: {message: 'Invitation code is required'},
+					hasPrefix: {message: 'Code must start with "INV-"', prefix: 'INV-'},
+				},
+			},
+		});
+
+		customValidation.addRule('isAdult', function() {
+			return {
+				validate: function(input) {
+					var val = parseInt(input.value, 10);
+					return {valid: !isNaN(val) && val >= 18 && val <= 99};
+				},
+			};
+		});
+
+		customValidation.addRule('hasPrefix', function() {
+			return {
+				validate: function(input) {
+					var prefix = input.options.prefix || '';
+					return {valid: input.value.indexOf(prefix) === 0};
+				},
+			};
+		});
+
+		customValidation.onValid(function() {
+			customValidation.onIndicator();
+			setTimeout(function() {
+				customValidation.offIndicator();
+				document.getElementById('validationCustomLog').textContent = 'Custom validation passed!';
+			}, 1500);
+		});
+
+		customValidation.onInvalid(function() {
+			document.getElementById('validationCustomLog').textContent = 'Custom validation failed.';
+		});
+	})();
+	</script>
+</body>
+</html>

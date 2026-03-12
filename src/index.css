@@ -12,6 +12,22 @@
 
 [data-bs-theme=dark] {
   color-scheme: dark;
+  /* Night sky dark theme — navy-purple */
+  --bs-body-bg: #17122a;
+  --bs-body-bg-rgb: 23, 18, 42;
+  --bs-gray-100: #1e1836;
+  --bs-gray-100-rgb: 30, 24, 54;
+  --bs-gray-200: #272042;
+  --bs-gray-200-rgb: 39, 32, 66;
+  --bs-gray-300: #332a54;
+  --bs-gray-300-rgb: 51, 42, 84;
+  --bs-border-color: #272042;
+  --bs-docs-aside-bg-color: #0f0a1f;
+}
+
+/* Override dark-sidebar hard-coded background */
+[data-kt-app-layout=dark-sidebar] .app-sidebar {
+  background-color: #0f0a1f;
 }
 
 /* Scroll bars. */
@@ -34,6 +50,37 @@
   }
 }
   
+/* ApexCharts tooltip — ensure text is visible in dark theme. */
+[data-bs-theme=dark] .apexcharts-tooltip {
+  background: var(--bs-gray-200) !important;
+  border-color: var(--bs-gray-300) !important;
+  color: var(--bs-gray-800) !important;
+}
+
+[data-bs-theme=dark] .apexcharts-tooltip .apexcharts-tooltip-title {
+  background: var(--bs-gray-300) !important;
+  border-color: var(--bs-gray-300) !important;
+  color: var(--bs-gray-800) !important;
+}
+
+[data-bs-theme=dark] .apexcharts-tooltip .apexcharts-tooltip-text {
+  color: var(--bs-gray-800) !important;
+}
+
+[data-bs-theme=dark] .apexcharts-xaxistooltip {
+  background: var(--bs-gray-200) !important;
+  border-color: var(--bs-gray-300) !important;
+  color: var(--bs-gray-800) !important;
+}
+
+[data-bs-theme=dark] .apexcharts-xaxistooltip-bottom::after {
+  border-bottom-color: var(--bs-gray-200) !important;
+}
+
+[data-bs-theme=dark] .apexcharts-xaxistooltip-bottom::before {
+  border-bottom-color: var(--bs-gray-300) !important;
+}
+
 /* Custom styling of jstree. */
 /* Context menu. */
 .vakata-context li > a {
@@ -195,4 +242,91 @@ table.dataTable > thead .sorting_asc:after {
 /* Darkened the text color within read-only Quill editor bodies for better readability. */
 .ql-editor[contenteditable="false"] {
   color: var(--bs-text-gray-900);
+}
+
+/* Custom styling of SweetAlert2 (Dialog component). */
+.swal2-popup {
+  background-color: var(--bs-body-bg);
+  padding: 2rem;
+  border-radius: 0.475rem;
+}
+
+  .swal2-popup .swal2-title {
+    font-weight: 500;
+    font-size: 1.3rem;
+    color: var(--bs-dark);
+  }
+
+  .swal2-popup .swal2-html-container,
+  .swal2-popup .swal2-content {
+    font-weight: normal;
+    font-size: 1.1rem;
+    margin-top: 1.5rem;
+    color: var(--bs-gray-800);
+  }
+
+  .swal2-popup .btn {
+    margin: 15px 5px 0;
+  }
+
+  .swal2-popup .swal2-styled:focus {
+    box-shadow: none;
+  }
+
+  .swal2-popup .swal2-actions {
+    margin: 1.5rem auto 1rem auto;
+  }
+
+.swal2-container {
+  overflow-y: hidden !important;
+}
+
+  .swal2-container.swal2-shown {
+    background-color: rgba(0, 0, 0, 0.2);
+  }
+
+  .swal2-container .swal2-html-container {
+    max-height: 200px;
+    overflow: auto;
+  }
+
+body.swal2-height-auto {
+  height: 100% !important;
+}
+
+.swal2-icon.swal2-warning {
+  border-color: var(--bs-warning);
+  color: var(--bs-warning);
+}
+
+.swal2-icon.swal2-error {
+  border-color: var(--bs-danger);
+  color: var(--bs-danger);
+}
+
+  .swal2-icon.swal2-error [class^=swal2-x-mark-line] {
+    background-color: rgba(var(--bs-danger-rgb), 0.75);
+  }
+
+.swal2-icon.swal2-success {
+  border-color: var(--bs-success);
+  color: var(--bs-success);
+}
+
+  .swal2-icon.swal2-success [class^=swal2-success-line] {
+    background-color: var(--bs-success);
+  }
+
+  .swal2-icon.swal2-success .swal2-success-ring {
+    border-color: rgba(var(--bs-success-rgb), 0.3);
+  }
+
+.swal2-icon.swal2-info {
+  border-color: var(--bs-info);
+  color: var(--bs-info);
+}
+
+.swal2-icon.swal2-question {
+  border-color: var(--bs-primary);
+  color: var(--bs-primary);
 }

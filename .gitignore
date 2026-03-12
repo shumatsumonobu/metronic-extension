@@ -1,4 +1,8 @@
+# Dependencies
 node_modules/
+
+# IDE settings
 .vscode/
-demo/volumes/
-demo/public/build/
+
+# Claude Code config
+.claude/

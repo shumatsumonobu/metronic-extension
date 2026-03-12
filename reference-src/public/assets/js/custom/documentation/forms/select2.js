@@ -1,0 +1,33 @@
+/*
+ * ATTENTION: The "eval" devtool has been used (maybe by default in mode: "development").
+ * This devtool is neither made for production nor for readable output files.
+ * It uses "eval()" calls to create a separate source file in the browser devtools.
+ * If you are trying to read the output file, select a different devtool (https://webpack.js.org/configuration/devtool/)
+ * or disable the default devtool with "devtool: false".
+ * If you are looking for production-ready output files, see mode: "production" (https://webpack.js.org/configuration/mode/).
+ */
+/******/ (() => { // webpackBootstrap
+/******/ 	"use strict";
+/******/ 	var __webpack_modules__ = ({
+
+/***/ "../../../themes/docs/html/src/js/custom/documentation/forms/select2.js":
+/*!******************************************************************************!*\
+  !*** ../../../themes/docs/html/src/js/custom/documentation/forms/select2.js ***!
+  \******************************************************************************/
+/***/ (() => {
+
+eval("\n\n// Class definition\nvar KTFormsSelect2Demo = function () {\n    // Private functions\n    var exampleCountry = function () {\n        // Format options\n        var optionFormat = function(item) {\n            if ( !item.id ) {\n                return item.text;\n            }\n\n            var span = document.createElement('span');\n            var imgUrl = item.element.getAttribute('data-kt-select2-country');\n            var template = '';\n\n            template += '<img src=\"' + imgUrl + '\" class=\"rounded-circle h-20px me-2\" alt=\"image\"/>';\n            template += item.text;\n\n            span.innerHTML = template;\n\n            return $(span);\n        }\n\n        // Init Select2 --- more info: https://select2.org/\n        $('#kt_docs_select2_country').select2({\n            templateSelection: optionFormat,\n            templateResult: optionFormat\n        });\n    }\n\n    const exampleUsers = function () {\n        // Format options\n        var optionFormat = function(item) {\n            if ( !item.id ) {\n                return item.text;\n            }\n\n            var span = document.createElement('span');\n            var imgUrl = item.element.getAttribute('data-kt-select2-user');\n            var template = '';\n\n            template += '<img src=\"' + imgUrl + '\" class=\"rounded-circle h-20px me-2\" alt=\"image\"/>';\n            template += item.text;\n\n            span.innerHTML = template;\n\n            return $(span);\n        }\n\n        // Init Select2 --- more info: https://select2.org/\n        $('#kt_docs_select2_users').select2({\n            templateSelection: optionFormat,\n            templateResult: optionFormat\n        });\n    }\n\n    var exampleFloatingLabels1 = function() {\n        var optionFormat = function(item) {\n            if ( !item.id ) {\n                return item.text;\n            }\n\n            var span = document.createElement('span');\n            var template = '';\n\n            template += '<img src=\"' + item.element.getAttribute('data-kt-select2-image') + '\" class=\"rounded-circle h-20px me-2\" alt=\"image\"/>';\n            template += item.text;\n\n            span.innerHTML = template;\n\n            return $(span);\n        }\n\n        // Init Select2 --- more info: https://select2.org/\n        $('#kt_docs_select2_floating_labels_1').select2({\n            placeholder: \"Select coin\",\n            minimumResultsForSearch: Infinity,\n            templateSelection: optionFormat,\n            templateResult: optionFormat\n        });\n    }\n\n    var exampleFloatingLabels2 = function() {\n        var optionFormat = function(item) {\n            if ( !item.id ) {\n                return item.text;\n            }\n\n            var span = document.createElement('span');\n            var template = '';\n\n            template += '<img src=\"' + item.element.getAttribute('data-kt-select2-image') + '\" class=\"rounded-circle h-20px me-2\" alt=\"image\"/>';\n            template += item.text;\n\n            span.innerHTML = template;\n\n            return $(span);\n        }\n\n        // Init Select2 --- more info: https://select2.org/\n        $('#kt_docs_select2_floating_labels_2').select2({\n            placeholder: \"Select coin\",\n            minimumResultsForSearch: Infinity,\n            templateSelection: optionFormat,\n            templateResult: optionFormat\n        });\n    }\n\n    const exampleRichContent = () => {\n        // Format options\n        const optionFormat = (item) => {\n            if (!item.id) {\n                return item.text;\n            }\n\n            var span = document.createElement('span');\n            var template = '';\n\n            template += '<div class=\"d-flex align-items-center\">';\n            template += '<img src=\"' + item.element.getAttribute('data-kt-rich-content-icon') + '\" class=\"rounded-circle h-40px me-3\" alt=\"' + item.text + '\"/>';\n            template += '<div class=\"d-flex flex-column\">'\n            template += '<span class=\"fs-4 fw-bolder lh-1\">' + item.text + '</span>';\n            template += '<span class=\"text-muted fs-7\">' + item.element.getAttribute('data-kt-rich-content-subcontent') + '</span>';\n            template += '</div>';\n            template += '</div>';\n\n            span.innerHTML = template;\n\n            return $(span);\n        }\n\n        // Init Select2 --- more info: https://select2.org/\n        $('#kt_docs_select2_rich_content').select2({\n            placeholder: \"Select an option\",\n            minimumResultsForSearch: Infinity,\n            templateSelection: optionFormat,\n            templateResult: optionFormat\n        });\n    }\n\n    return {\n        // Public Functions\n        init: function () {\n            exampleCountry();\n            exampleUsers();\n            exampleFloatingLabels1();\n            exampleFloatingLabels2();\n            exampleRichContent();\n        }\n    };\n}();\n\n// On document ready\nKTUtil.onDOMContentLoaded(function () {\n    KTFormsSelect2Demo.init();\n});\n\n\n//# sourceURL=webpack://keenthemes/../../../themes/docs/html/src/js/custom/documentation/forms/select2.js?");
+
+/***/ })
+
+/******/ 	});
+/************************************************************************/
+/******/ 	
+/******/ 	// startup
+/******/ 	// Load entry module and return exports
+/******/ 	// This entry module can't be inlined because the eval devtool is used.
+/******/ 	var __webpack_exports__ = {};
+/******/ 	__webpack_modules__["../../../themes/docs/html/src/js/custom/documentation/forms/select2.js"]();
+/******/ 	
+/******/ })()
+;

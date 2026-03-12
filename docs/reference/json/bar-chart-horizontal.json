@@ -1,0 +1,6 @@
+[
+  {"category": "Desktop", "name": "Visits", "data": 12500, "color": "#009EF7"},
+  {"category": "Mobile", "name": "Visits", "data": 9800, "color": "#009EF7"},
+  {"category": "Tablet", "name": "Visits", "data": 4200, "color": "#009EF7"},
+  {"category": "Smart TV", "name": "Visits", "data": 1500, "color": "#009EF7"}
+]

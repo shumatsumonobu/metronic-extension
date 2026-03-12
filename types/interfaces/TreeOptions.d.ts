@@ -215,7 +215,7 @@ export default interface TreeOptions {
         /**
          * Folder node rename menu. Default is "Rename folder".
          */
-        renameFolderManu?: string;
+        renameFolderMenu?: string;
         /**
          * Default new folder node name. Default is "New Folder".
          */
@@ -251,7 +251,7 @@ export default interface TreeOptions {
         /**
          * File node rename menu. Default is "Rename file".
          */
-        renameFileManu?: string;
+        renameFileMenu?: string;
         /**
          * Default new file node name. Default is "New File".
          */

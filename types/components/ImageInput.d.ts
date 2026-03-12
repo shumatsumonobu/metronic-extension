@@ -38,7 +38,7 @@ export default class ImageInput {
     #private;
     /**
      * Create a new instance of the ImageInput class.
-     * @param {string|HTMLDivElement|JQuery} element HTMLDivElement selector, element, or JQuery object.
+     * @param {string|HTMLDivElement} element CSS selector string or HTMLDivElement.
      * @param {string} options.default? The path or Data URL of the image to display by default if no image is selected; default is none (undefined).
      * @param {string} options.current? Path or Data URL of the current image, default is none (undefined).
      * @param {HTMLInputElement} options.hiddenEl? A hidden element that sets the Data URL for the currently selected image. Default is none (undefined).
@@ -51,7 +51,7 @@ export default class ImageInput {
      * @param {string} options.language.remove? Delete button tooltip. Default is "Delete".
      * @param {string} options.language.cancel? Tooltip for the Cancel Change button. Default is "Cancel and undo changes".
      */
-    constructor(element: string | HTMLDivElement | JQuery, options: ImageInputOptions);
+    constructor(element: string | HTMLDivElement, options: ImageInputOptions);
     /**
      * Sets the callback function that will be called when an image is modified. The callback function receives the Data URL of the image.
      * @param {(dataURL: string|null) => void} handler Callback function.

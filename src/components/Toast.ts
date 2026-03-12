@@ -21,7 +21,7 @@ import bootstrap from '~/utils/bootstrap';
  * components.Toast.warning('This is a toast message');
  * ```
  */
-export default class {
+export default class Toast {
   /** 
    * Audio object.
    * @type {HTMLAudioElement|undefined}
@@ -77,16 +77,17 @@ export default class {
    */
   static async #show(message: string, title: string|undefined = undefined, type: 'success'|'info'|'warning'|'error', delay: number = 5000) {
     // Add a wrapper element that surrounds the toasts.
-    let container = $('.toast-container');
-    if (!container.length)
+    let container = document.querySelector('.toast-container') as HTMLElement|null;
+    if (!container) {
       // Create container element.
-      container = $('<div />', {
-        class: 'toast-container position-fixed bottom-0 start-0 p-3',
-        style: 'z-index: 1080;'
-      }).appendTo('body');
+      container = document.createElement('div');
+      container.className = 'toast-container position-fixed bottom-0 start-0 p-3';
+      container.style.zIndex = '1080';
+      document.body.appendChild(container);
+    }
 
     // Create new toast element.
-    const toastElement = $(hbs.compile(
+    const toastHtml = hbs.compile(
       `<div
         class="toast bg-light-info fade show d-flex align-items-baseline"
         role="alert"
@@ -100,7 +101,6 @@ export default class {
             <path d="M10.4343 12.4343L8.75 10.75C8.33579 10.3358 7.66421 10.3358 7.25 10.75C6.83579 11.1642 6.83579 11.8358 7.25 12.25L10.2929 15.2929C10.6834 15.6834 11.3166 15.6834 11.7071 15.2929L17.25 9.75C17.6642 9.33579 17.6642 8.66421 17.25 8.25C16.8358 7.83579 16.1642 7.83579 15.75 8.25L11.5657 12.4343C11.2533 12.7467 10.7467 12.7467 10.4343 12.4343Z" fill="currentColor"/>
           </svg></span>
           <!--end::Svg Icon-->
-          {{!-- <i class="fas fa-check fs-2 text-success me-3"></i> --}}
         {{else if (eq type 'info')}}
           <!--begin::Svg Icon | path: /var/www/preview.keenthemes.com/kt-products/docs/metronic/html/releases/2022-10-09-043348/core/html/src/media/icons/duotune/general/gen044.svg-->
           <span class="svg-icon svg-icon-info svg-icon-2 me-3"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -109,7 +109,6 @@ export default class {
             <rect x="11" y="17" width="2" height="2" rx="1" transform="rotate(-90 11 17)" fill="currentColor"/>
           </svg></span>
           <!--end::Svg Icon-->
-          {{!-- <i class="fas fa-info fs-2 text-info me-3"></i> --}}
         {{else if (eq type 'warning')}}
           <!--begin::Svg Icon | path: /var/www/preview.keenthemes.com/kt-products/docs/metronic/html/releases/2022-10-09-043348/core/html/src/media/icons/duotune/general/gen044.svg-->
           <span class="svg-icon svg-icon-warning svg-icon-2 me-3"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -118,7 +117,6 @@ export default class {
             <rect x="11" y="17" width="2" height="2" rx="1" transform="rotate(-90 11 17)" fill="currentColor"/>
           </svg></span>
           <!--end::Svg Icon-->
-          {{!-- <i class="fas fa-exclamation-triangle fs-2 text-warning me-3"></i> --}}
         {{else}}
           <!--begin::Svg Icon | path: /var/www/preview.keenthemes.com/kt-products/docs/metronic/html/releases/2022-10-09-043348/core/html/src/media/icons/duotune/general/gen040.svg-->
           <span class="svg-icon svg-icon-danger svg-icon-2 me-3"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -127,7 +125,6 @@ export default class {
             <rect x="8.41422" y="7" width="12" height="2" rx="1" transform="rotate(45 8.41422 7)" fill="currentColor"/>
           </svg></span>
           <!--end::Svg Icon-->
-          {{!-- <i class="fas fa-times fs-2 text-danger me-3"></i> --}}
         {{/if}}
         <div class="flex-root">
           <div
@@ -149,14 +146,18 @@ export default class {
               <!--end::Svg Icon-->
             </div>
           </div>
-          {{#if title}} 
+          {{#if title}}
             <div class="toast-body px-0 pb-0 text-dark" style="word-break: break-all;">{{message}}</div>
           {{/if}}
         </div>
-      </div>`)({title, message, type, time: moment().format('HH:mm:ss')})).appendTo(container);
+      </div>`)({title, message, type, time: moment().format('HH:mm:ss')});
+    const template = document.createElement('template');
+    template.innerHTML = toastHtml.trim();
+    const toastElement = template.content.firstElementChild as HTMLElement;
+    container.appendChild(toastElement);
 
     // Create new toast instance.
-    const toast = new bootstrap.Toast(toastElement.get(0) as HTMLElement, {autohide: delay > 0, delay});
+    const toast = new bootstrap.Toast(toastElement, {autohide: delay > 0, delay});
 
     // Play notification sound.
     await this.#playNotificationSound();
@@ -165,12 +166,12 @@ export default class {
     toast.show();
 
     // Delete the element when you close the toast.
-    toastElement.on('hidden.bs.toast', (event: any) => {
-      $(event.currentTarget).remove();
+    toastElement.addEventListener('hidden.bs.toast', () => {
+      toastElement.remove();
 
       // Delete the container if there is no toast element.
-      if (!container.find('.toast').length)
-        container.remove();
+      if (!container!.querySelector('.toast'))
+        container!.remove();
     });
   }
 

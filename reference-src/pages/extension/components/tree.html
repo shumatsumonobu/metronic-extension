@@ -1,0 +1,334 @@
+{{> head title="Tree - metronic-extension" }}
+{{> body-open }}
+{{> sidebar }}
+{{> header-top }}
+<ul class="breadcrumb breadcrumb-separatorless fw-semibold fs-6 my-1">
+												<li class="breadcrumb-item text-gray-600">
+													<a href="index.html" class="text-gray-600 text-hover-primary">Home</a>
+												</li>
+												<li class="breadcrumb-item">
+													<span class="bullet w-5px h-2px"></span>
+												</li>
+												<li class="breadcrumb-item text-gray-600">Components</li>
+												<li class="breadcrumb-item">
+													<span class="bullet w-5px h-2px"></span>
+												</li>
+												<li class="breadcrumb-item text-gray-900">Tree</li>
+											</ul>
+{{> header-bottom }}
+					<div class="docs-content d-flex flex-column flex-column-fluid" id="kt_docs_content">
+						<div class="container d-flex flex-column flex-lg-row" id="kt_docs_content_container">
+							<div class="card card-docs flex-row-fluid mb-2" id="kt_docs_content_card">
+								<div class="card-body fs-6 pt-15 pb-5 px-10 pt-lg-15 pb-lg-5 px-lg-15 text-gray-700">
+									<div class="pb-10">
+										<h1 class="anchor fw-bold mb-5" id="overview" data-kt-scroll-offset="50">
+										<a href="#overview"></a>Overview</h1>
+										<div class="py-5">
+											<code>Tree</code> is a wrapper around <a href="https://www.jstree.com/" target="_blank">jsTree</a> that provides a file-system-like tree view
+											with optional context menu (create/rename/delete files and folders), AJAX data loading, and node selection.
+										</div>
+									</div>
+									<div class="py-10">
+										<h1 class="anchor fw-bold mb-5" id="import" data-kt-scroll-offset="50">
+										<a href="#import"></a>Import</h1>
+										<div class="py-5">
+											<div class="highlight">
+												<button class="highlight-copy btn" data-bs-toggle="tooltip" title="Copy code">copy</button>
+												<div class="highlight-code">
+													<pre class="language-javascript">
+<code class="language-javascript">import {components} from 'metronic-extension';
+const {Tree} = components;</code>
+</pre>
+												</div>
+											</div>
+										</div>
+									</div>
+									<div class="py-10">
+										<h1 class="anchor fw-bold mb-5" id="constructor" data-kt-scroll-offset="50">
+										<a href="#constructor"></a>Constructor</h1>
+										<div class="py-5">
+											<div class="highlight">
+												<button class="highlight-copy btn" data-bs-toggle="tooltip" title="Copy code">copy</button>
+												<div class="highlight-code">
+													<pre class="language-javascript">
+<code class="language-javascript">new Tree(element, options)</code>
+</pre>
+												</div>
+											</div>
+										</div>
+										<div class="table-responsive">
+											<table class="table table-row-bordered">
+												<thead>
+													<tr class="fw-bold fs-6 text-gray-800">
+														<th>Parameter</th>
+														<th>Type</th>
+														<th>Description</th>
+													</tr>
+												</thead>
+												<tbody>
+													<tr>
+														<td><code>element</code></td>
+														<td><code>string | HTMLDivElement</code></td>
+														<td>CSS selector string or HTMLDivElement for the tree container.</td>
+													</tr>
+													<tr>
+														<td><code>options</code></td>
+														<td><code>TreeOptions</code></td>
+														<td>Tree configuration options.</td>
+													</tr>
+												</tbody>
+											</table>
+										</div>
+									</div>
+									<div class="py-10">
+										<h1 class="anchor fw-bold mb-5" id="methods" data-kt-scroll-offset="50">
+										<a href="#methods"></a>Methods</h1>
+										<div class="table-responsive">
+											<table class="table table-row-bordered">
+												<thead>
+													<tr class="fw-bold fs-6 text-gray-800">
+														<th>Method</th>
+														<th>Return</th>
+														<th>Description</th>
+													</tr>
+												</thead>
+												<tbody>
+													<tr>
+														<td><code>refresh(skipLoading?, forgetState?)</code></td>
+														<td><code>Tree</code></td>
+														<td>Refreshes the tree data.</td>
+													</tr>
+													<tr>
+														<td><code>refreshNode(nodeObject)</code></td>
+														<td><code>Tree</code></td>
+														<td>Refreshes a specific node.</td>
+													</tr>
+													<tr>
+														<td><code>onSelected(handler)</code></td>
+														<td><code>Tree</code></td>
+														<td>Callback when a node is selected.</td>
+													</tr>
+													<tr>
+														<td><code>onError(handler)</code></td>
+														<td><code>Tree</code></td>
+														<td>Callback on error.</td>
+													</tr>
+													<tr>
+														<td><code>onFetch(handler)</code></td>
+														<td><code>Tree</code></td>
+														<td>Callback after data is fetched.</td>
+													</tr>
+													<tr>
+														<td><code>onReady(handler)</code></td>
+														<td><code>Tree</code></td>
+														<td>Callback when the tree is fully loaded.</td>
+													</tr>
+													<tr>
+														<td><code>onCreateFileHook(hook)</code></td>
+														<td><code>Tree</code></td>
+														<td>Hook for creating files via context menu. Return node data or falsy to cancel.</td>
+													</tr>
+													<tr>
+														<td><code>getSelectedNodes(full?, index?)</code></td>
+														<td><code>any | null</code></td>
+														<td>Returns selected node(s).</td>
+													</tr>
+													<tr>
+														<td><code>getSelectedNode(full?)</code></td>
+														<td><code>any | null</code></td>
+														<td>Returns the first selected node.</td>
+													</tr>
+													<tr>
+														<td><code>getPath(nodeObject, glue?, ids?)</code></td>
+														<td><code>string[] | string</code></td>
+														<td>Returns the path of a node.</td>
+													</tr>
+													<tr>
+														<td><code>getParentNode(nodeObject)</code></td>
+														<td><code>any</code></td>
+														<td>Returns the parent node.</td>
+													</tr>
+													<tr>
+														<td><code>renameNode(nodeObject, text)</code></td>
+														<td><code>Tree</code></td>
+														<td>Renames a node.</td>
+													</tr>
+												</tbody>
+											</table>
+										</div>
+									</div>
+									<div class="py-10">
+										<h1 class="anchor fw-bold mb-5" id="basic-example" data-kt-scroll-offset="50">
+										<a href="#basic-example"></a>Basic Example</h1>
+										<div class="py-5">A read-only tree loaded via AJAX. Click a node to select it. Expand folders to load children.</div>
+										<div class="py-5">
+											<div class="rounded border p-10">
+												<div id="treeBasicDemo"></div>
+												<div id="treeBasicLog" class="mt-5 text-gray-600 fs-7"></div>
+											</div>
+										</div>
+										<div class="py-5">
+											<div class="highlight">
+												<button class="highlight-copy btn" data-bs-toggle="tooltip" title="Copy code">copy</button>
+												<ul class="nav nav-pills" role="tablist">
+													<li class="nav-item"><a class="nav-link active" data-bs-toggle="tab" href="#tree-basic-js-tab" role="tab">JAVASCRIPT</a></li>
+													<li class="nav-item"><a class="nav-link" data-bs-toggle="tab" href="#tree-basic-json-tab" role="tab">JSON</a></li>
+												</ul>
+												<div class="tab-content">
+													<div class="tab-pane fade show active" id="tree-basic-js-tab" role="tabpanel">
+														<div class="highlight-code">
+															<pre class="language-javascript">
+<code class="language-javascript">import {components} from 'metronic-extension';
+const {Tree} = components;
+
+const tree = new Tree('#fileTree', {
+  readonly: true,
+  ajax: {
+    children: node =&gt; {
+      if (node.id === '#')
+        return '/api/tree/root';
+      return '/api/tree/children/' + node.id;
+    },
+    createFolder: '#',
+    deleteFolder: '#',
+    renameFolder: '#',
+    createFile: '#',
+    deleteFile: '#',
+    renameFile: '#',
+  },
+});
+
+tree.onSelected((event, node) =&gt; {
+  console.log('Selected:', node.text, '(type:', node.type + ')');
+});
+
+tree.onReady(() =&gt; {
+  console.log('Tree loaded');
+});</code>
+</pre>
+														</div>
+													</div>
+													<div class="tab-pane fade" id="tree-basic-json-tab" role="tabpanel">
+														<p class="fw-semibold mb-3 pt-5">Root node response (<code>/api/tree/root</code>):</p>
+														<div class="highlight-code">
+															<pre class="language-json">
+<code class="language-json">[
+  {"id": "1", "text": "Project", "type": "folder", "children": true, "state": {"opened": true}}
+]</code>
+</pre>
+														</div>
+														<p class="fw-semibold mb-3 pt-5">Children response (<code>/api/tree/children/1</code>):</p>
+														<div class="highlight-code">
+															<pre class="language-json">
+<code class="language-json">[
+  {"id": "2", "text": "src", "type": "folder", "children": true, "state": {"opened": true}},
+  {"id": "3", "text": "docs", "type": "folder", "children": false},
+  {"id": "1", "text": "README.md", "type": "file"},
+  {"id": "2", "text": "package.json", "type": "file"}
+]</code>
+</pre>
+														</div>
+													</div>
+												</div>
+											</div>
+										</div>
+									</div>
+								</div>
+								<div class="d-flex justify-content-between gap-3 pt-0 pb-10 px-10 px-lg-15">
+									<a href="extension/components/toast.html" class="btn btn-light-primary d-flex align-items-center justify-content-start w-50 py-4">
+										<i class="ki-duotone ki-arrow-left fs-2x"><span class="path1"></span><span class="path2"></span></i>
+										<span class="text-start ms-3">
+											<span class="fw-semibold d-block fs-7">Previous</span>
+											<span class="fw-bold fs-3">Toast</span>
+										</span>
+									</a>
+									<a href="extension/components/validation.html" class="btn btn-light-primary d-flex align-items-center justify-content-end w-50 py-4">
+										<span class="text-end me-3">
+											<span class="fw-semibold d-block fs-7">Next</span>
+											<span class="fw-bold fs-3">Validation</span>
+										</span>
+										<i class="ki-duotone ki-arrow-right fs-2x"><span class="path1"></span><span class="path2"></span></i>
+									</a>
+								</div>
+							</div>
+							<div class="ms-7 flex-row-auto w-lg-250px">
+								<div class="card card-flush d-none d-lg-flex" data-kt-sticky="true" data-kt-sticky-name="sidebar-navs" data-kt-sticky-offset="{default: false, lg: 250}" data-kt-sticky-width="250px" data-kt-sticky-animation="false" data-kt-sticky-left="auto" data-kt-sticky-top="25px" data-kt-sticky-zindex="5">
+									<div class="card-body px-0 px-6 py-6">
+										<ul id="kt_sidebar_nav" class="nav nav-flush menu menu-column menu-title-gray-700 menu-bullet-gray-300 menu-state-primary fw-semibold fs-6 mb-8">
+											<li class="menu-item py-2 px-3">
+												<a href="#overview" data-kt-scroll-toggle="true" class="menu-link p-0 nav-link">
+													<span class="menu-bullet"><span class="bullet bullet-dot"></span></span>
+													<span class="menu-title">Overview</span>
+												</a>
+											</li>
+											<li class="menu-item py-2 px-3">
+												<a href="#import" data-kt-scroll-toggle="true" class="menu-link p-0 nav-link">
+													<span class="menu-bullet"><span class="bullet bullet-dot"></span></span>
+													<span class="menu-title">Import</span>
+												</a>
+											</li>
+											<li class="menu-item py-2 px-3">
+												<a href="#constructor" data-kt-scroll-toggle="true" class="menu-link p-0 nav-link">
+													<span class="menu-bullet"><span class="bullet bullet-dot"></span></span>
+													<span class="menu-title">Constructor</span>
+												</a>
+											</li>
+											<li class="menu-item py-2 px-3">
+												<a href="#methods" data-kt-scroll-toggle="true" class="menu-link p-0 nav-link">
+													<span class="menu-bullet"><span class="bullet bullet-dot"></span></span>
+													<span class="menu-title">Methods</span>
+												</a>
+											</li>
+											<li class="menu-item py-2 px-3">
+												<a href="#basic-example" data-kt-scroll-toggle="true" class="menu-link p-0 nav-link">
+													<span class="menu-bullet"><span class="bullet bullet-dot"></span></span>
+													<span class="menu-title">Basic Example</span>
+												</a>
+											</li>
+										</ul>
+									</div>
+								</div>
+							</div>
+						</div>
+						<!--end::Container-->
+					</div>
+					<!--end::Content-->
+{{> scripts }}
+		<script src="assets/plugins/custom/jstree/jstree.bundle.js"></script>
+		<script>
+		(function() {
+			var Tree = metronicExtension.components.Tree;
+
+			// Basic Example — read-only tree with AJAX lazy loading
+			var tree = new Tree('#treeBasicDemo', {
+				readonly: true,
+				ajax: {
+					children: function(node) {
+						if (node.id === '#')
+							return 'json/tree-root.json';
+						else if (node.id === '1')
+							return 'json/tree-children-1.json';
+						else if (node.id === '2')
+							return 'json/tree-children-2.json';
+						return 'json/tree-root.json';
+					},
+					createFolder: '#',
+					deleteFolder: '#',
+					renameFolder: '#',
+					createFile: '#',
+					deleteFile: '#',
+					renameFile: '#',
+				},
+			});
+
+			tree.onSelected(function(event, node) {
+				document.getElementById('treeBasicLog').textContent = 'Selected: ' + node.text + ' (type: ' + node.type + ')';
+			});
+
+			tree.onReady(function() {
+				document.getElementById('treeBasicLog').textContent = 'Tree loaded';
+			});
+		})();
+		</script>
+	</body>
+</html>

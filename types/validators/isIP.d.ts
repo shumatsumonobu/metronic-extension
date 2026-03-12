@@ -2,7 +2,7 @@ import IsIPOptions from '~/interfaces/IsIPOptions';
 /**
  * Check for IP (version 4 or 6).
  * @param {string} value Value to be validated.
- * @param {'4'|'6'|4|6} options.ipVersion? 4 or 6. The default is undefind (allows both versions 4 and 6).
+ * @param {'4'|'6'|4|6} options.ipVersion? 4 or 6. The default is undefined (allows both versions 4 and 6).
  * @param {boolean} options.allowIPRange? If true, allow IP range input (127.0.0.1/24, 2001::/128, etc.). Default is false.
  * @return {boolean} Pass is true, fail is false.
  * @example

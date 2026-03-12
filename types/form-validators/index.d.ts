@@ -1,0 +1,11 @@
+export { default as isFQDN } from '~/form-validators/isFQDN';
+export { default as isFQDNOrIP } from '~/form-validators/isFQDNOrIP';
+export { default as isHTML } from '~/form-validators/isHTML';
+export { default as isIP } from '~/form-validators/isIP';
+export { default as isInRange } from '~/form-validators/isInRange';
+export { default as isKana } from '~/form-validators/isKana';
+export { default as isPath } from '~/form-validators/isPath';
+export { default as isPhoneJP } from '~/form-validators/isPhoneJP';
+export { default as isPort } from '~/form-validators/isPort';
+export { default as isURL } from '~/form-validators/isURL';
+export { default as isUnixUser } from '~/form-validators/isUnixUser';

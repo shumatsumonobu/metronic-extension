@@ -7,7 +7,7 @@ import PieChartResponse from '~/interfaces/PieChartResponse';
 /**
  * Pie chart based on <a href="https://apexcharts.com/" target="_blank">ApexCharts</a>.
  */
-export default class {
+export default class PieChart {
   /**
    * Read-only ApexCharts instance.
    * @type {ApexCharts|undefined}
@@ -36,21 +36,17 @@ export default class {
 
   /**
    * Create a new instance of the PieChart class.
-   * @param {string|HTMLElement|JQuery} element HTMLElement selector, element, or JQuery object.
+   * @param {string|HTMLElement} element CSS selector string or HTMLElement.
    * @param {PieChartOptions} options Chart options.
    */
-  public constructor(element: string|HTMLElement|JQuery, options: PieChartOptions) {
-    // Check parameters.
+  public constructor(element: string|HTMLElement, options: PieChartOptions) {
     if (isString(element))
       this.#element = document.querySelector(element as string) as HTMLElement;
     else if (element instanceof HTMLElement)
       this.#element = element;
-    else if (element instanceof $)
-      this.#element = (element as JQuery).get(0) as HTMLElement;
     else
-      throw new TypeError('element parameter should be HTMLElement selectors, elements, and JQuery object');
+      throw new TypeError('element parameter should be a CSS selector string or HTMLElement');
 
-    // Initialize options.
     this.#options = merge({
       width: 250,
       ajax: {
@@ -61,7 +57,6 @@ export default class {
       },
     }, options);
 
-    // Drawing a chart.
     this.#render();
   }
 
@@ -69,23 +64,15 @@ export default class {
    * Redraw the chart.
    */
   public reload(): Promise<void> {
-    // Redraw the chart.
     return this.#render();
   }
 
-  /**
-   * Drawing a chart.
-   * @return {Promise<void>}
-   */
   async #render(): Promise<void> {
-    // Request data to be drawn on the chart.
     let res = await axios({
       method: this.#options.ajax.method,
       url: this.#options.ajax.url,
-      // If the HTTP method is GET, set parameters in the query string; if POST or PUT, set parameters in the request body.
       [this.#options.ajax.method === 'GET' ? 'params' : 'data']: this.#options.ajax.data ?
         (() => {
-          // Execute if there is a callback set up that returns data to be sent to the server.
           const data = {};
           this.#options.ajax.data(data);
           return data;
@@ -93,15 +80,11 @@ export default class {
         undefined
     });
 
-    // Extract data from the response.
-    // If a callback is set to modify data retrieved from the server, execute it.
     const data: PieChartResponse[] = this.#options.ajax.dataSrc ? this.#options.ajax.dataSrc(res.data) : res.data;
 
-    // Destroy drawn chart object.
     if (this.#instance)
       this.#instance.destroy();
 
-    // Drawing a chart.
     this.#instance = new ApexCharts(this.#element, {
       series: data.map(({data}) => data),
       chart: {

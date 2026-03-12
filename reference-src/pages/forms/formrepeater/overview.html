@@ -1,0 +1,108 @@
+{{> head title="Form Repeater and Bootstrap Integration by KeenThemes" }}
+{{> body-open }}
+{{> sidebar }}
+{{> header-top }}
+<ul class="breadcrumb breadcrumb-separatorless fw-semibold fs-6 my-1">
+												<!--begin::Item-->
+												<li class="breadcrumb-item text-gray-600">
+													<a href="index.html" class="text-gray-600 text-hover-primary">Home</a>
+												</li>
+												<!--end::Item-->
+												<!--begin::Item-->
+												<li class="breadcrumb-item">
+													<span class="bullet w-5px h-2px"></span>
+												</li>
+												<!--end::Item-->
+												<!--begin::Item-->
+												<li class="breadcrumb-item text-gray-600">Form Repeater</li>
+												<!--end::Item-->
+												<!--begin::Item-->
+												<li class="breadcrumb-item">
+													<span class="bullet w-5px h-2px"></span>
+												</li>
+												<!--end::Item-->
+												<!--begin::Item-->
+												<li class="breadcrumb-item text-gray-900">Overview</li>
+												<!--end::Item-->
+											</ul>
+											<!--end::Breadcrumb-->
+{{> header-bottom }}
+					<!--begin::Content-->
+					<div class="docs-content d-flex flex-column flex-column-fluid" id="kt_docs_content">
+						<!--begin::Container-->
+						<div class="container d-flex flex-column flex-lg-row" id="kt_docs_content_container">
+							<!--begin::Card-->
+							<div class="card card-docs flex-row-fluid mb-2" id="kt_docs_content_card">
+								<!--begin::Card Body-->
+								<div class="card-body fs-6 py-15 px-10 py-lg-15 px-lg-15 text-gray-700">
+									<!--begin::Section-->
+									<div class="pb-10">
+										<!--begin::Heading-->
+										<h1 class="anchor fw-bold mb-5" data-kt-scroll-offset="85" id="overview">
+										<a href="#overview" data-kt-scroll-toggle=""></a>Overview</h1>
+										<!--end::Heading-->
+										<!--begin::Block-->
+										<div class="py-5">Form Repeater creates an interface to add and remove a repeatable group of input elements. For more info see the official 
+										<a class="fw-bold" href="https://github.com/DubFriend/jquery.repeater">Github repository</a>.</div>
+										<!--end::Block-->
+									</div>
+									<!--end::Section-->
+									<!--begin::Section-->
+									<div class="py-10">
+										<!--begin::Heading-->
+										<h1 class="anchor fw-bold mb-5" data-kt-scroll-offset="85" id="usage">
+										<a href="#usage" data-kt-scroll-toggle=""></a>Usage</h1>
+										<!--end::Heading-->
+										<!--begin::Block-->
+										<div class="py-5">Form Repeater's script bundles are separate from our global bundle and required to be included and initialized manually on related pages.</div>
+										<!--end::Block-->
+										<!--begin::Code-->
+										<div class="py-5">
+											<!--begin::Highlight-->
+											<div class="highlight">
+												<button class="highlight-copy btn" data-bs-toggle="tooltip" title="Copy code">copy</button>
+												<div class="highlight-code">
+													<pre class="language-html">
+<code class="language-html">&lt;script src=&quot;assets/plugins/custom/formrepeater/formrepeater.bundle.js&quot;&gt;&lt;/script&gt;</code>
+</pre>
+												</div>
+											</div>
+											<!--end::Highlight-->
+										</div>
+										<!--end::Code-->
+									</div>
+									<!--end::Section-->
+									<!--begin::Section-->
+									<div class="pt-10">
+										<!--begin::Heading-->
+										<h1 class="anchor fw-bold mb-5" data-kt-scroll-offset="85" id="initialization">
+										<a href="#initialization" data-kt-scroll-toggle=""></a>Initialization</h1>
+										<!--end::Heading-->
+										<!--begin::Block-->
+										<div class="pt-5">
+											<ul class="py-0">
+												<li class="py-2">Form Repeater's CSS and Javascript is required to be added into the page via the 
+												<a href="#usage" class="me-1" data-kt-scroll-toggle="">usage code</a>snippet above, along with our other global bundles.</li>
+												<li class="py-2">Add an 
+												<code>id</code>HTML attribute to wrap the element wrapper that consists of repeated inputs. Then add 
+												<code>data-repeater-item</code>to define the repeated items.</li>
+												<li class="pt-2">Please refer to the 
+												<a href="https://github.com/DubFriend/jquery.repeater" target="_blank" class="me-1">official documentation</a>for all options available.</li>
+											</ul>
+										</div>
+										<!--end::Block-->
+									</div>
+									<!--end::Section-->
+								</div>
+								<!--end::Card Body-->
+							</div>
+							<!--end::Card-->
+						</div>
+						<!--end::Container-->
+					</div>
+					<!--end::Content-->
+{{> scripts }}
+		<!--end::Javascript-->
+	</body>
+	<!--end::Body-->
+</html>

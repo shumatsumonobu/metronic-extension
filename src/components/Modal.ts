@@ -1,20 +1,20 @@
 import hbs from 'handlebars-extd';
 import bootstrap from '~/utils/bootstrap';
-import isFunction from '~/utils/isFunction';
-import isAsyncFunction from '~/utils/isAsyncFunction';
+import isFn from '~/utils/isFn';
+import isAsyncFn from '~/utils/isAsyncFn';
 
 /**
  * Abstract class for a modal that extends <a href="https://getbootstrap.com/docs/5.2/components/modal/" target="_blank">Bootstrap Modal</a>.
  * @abstract
  */
-export default abstract class {
+export default abstract class Modal {
   /**
-   * A jQuery object for a modal element. This is read-only.
-   * @type {JQuery<HTMLDivElement>}
+   * The modal element. This is read-only.
+   * @type {HTMLDivElement}
    * @readonly
    */
-  protected get element(): JQuery<HTMLDivElement> {
-    return this.#element as JQuery<HTMLDivElement>;
+  protected get element(): HTMLDivElement {
+    return this.#element as HTMLDivElement;
   }
 
   /**
@@ -44,10 +44,10 @@ export default abstract class {
   protected focus: boolean = true;
 
   /**
-   * A jQuery object for a modal element.
-   * @type {JQuery<HTMLDivElement>|undefined}
+   * The modal element.
+   * @type {HTMLDivElement|undefined}
    */
-  #element: JQuery<HTMLDivElement>|undefined;
+  #element: HTMLDivElement|undefined;
 
   /**
    * bootstrap.Modal instance.
@@ -86,21 +86,15 @@ export default abstract class {
    * @throws {Error} Initial processing (init method) is not implemented in the subclass.
    */
   public constructor() {
-    try {
-      // Checks if the abstract method is implemented in a subclass.
-      if (!isFunction(this.render) && !isAsyncFunction(this.render))
-        throw new Error('Should implement modal HTML generation process (render method) in a subclass');
-      else if (!isFunction(this.init) && !isAsyncFunction(this.init))
-        throw new Error('Should implement initial processing (init method) in subclasses');
-    } catch (error: any) {
-      alert(error.message);
-      throw error;
-    }
+    if (!isFn(this.render) && !isAsyncFn(this.render))
+      throw new Error('Should implement modal HTML generation process (render method) in a subclass');
+    else if (!isFn(this.init) && !isAsyncFn(this.init))
+      throw new Error('Should implement initial processing (init method) in subclasses');
   }
 
   /**
    * Implement the initial processing required when the modal is opened in a subclass.
-   * Within this process, the modal's jQuery object (this.element) and instance (this.instance) are accessible.
+   * Within this process, the modal's element (this.element) and instance (this.instance) are accessible.
    * This is called after the render method is called when showing a modal in a superclass.
    * @abstract
    * @param {...any} params The parameters received by the method that opens the modal (show method) are taken over as is.
@@ -113,7 +107,7 @@ export default abstract class {
    * This is called first when showing a modal in the superclass.
    * @abstract
    * @param {...any} params The parameters received by the method that opens the modal (show method) are taken over as is.
-   * @return {Promise<string>|string} 
+   * @return {Promise<string>|string}
    */
   protected abstract render(...params: any[]): Promise<string>|string;
 
@@ -122,21 +116,17 @@ export default abstract class {
    * @param {...any} params The parameters received by the method that opens the modal (show method) are taken over as is.
    */
    async #init(...params: any[]) {
-    // Call the modal HTML generation method of the subclass.
     let modalHtml: string;
-    if (isAsyncFunction(this.render)) {
-      // console.log('Calls the render() method of a subclass in await');
+    if (isAsyncFn(this.render))
       modalHtml = await this.render.apply(this, params);
-    } else {
-      // console.log('Calls the render() method of the subclass');
+    else
       modalHtml = this.render.apply(this, params) as string;
-    }
 
-    // Append the modal element to the document.
-    this.#element = $<HTMLDivElement>(modalHtml).appendTo('body');
-    // console.log('Set modal HTML element to this.#element');
+    const template = document.createElement('template');
+    template.innerHTML = modalHtml.trim();
+    this.#element = template.content.firstElementChild as HTMLDivElement;
+    document.body.appendChild(this.#element);
 
-    // Create a modal instance.
     this.#instance = new bootstrap.Modal(this.#element, {
       backdrop: this.backdrop,
       keyboard: this.keyboard,
@@ -150,55 +140,30 @@ export default abstract class {
    * @return {Promise<any>} Returns a response when the modal is closed.
    */
   public async show(...params: any[]): Promise<any> {
-    // Adds a modal element to the document and creates a modal instance.
     await this.#init.apply(this, params);
 
-    // Call initial processing.
-    if (isAsyncFunction(this.init)) {
-      // console.log('Call the init() method of the subclass in await');
+    if (isAsyncFn(this.init))
       await this.init.apply(this, params);
-    } else {
-      // console.log('Calls the init() method of a subclass');
+    else
       this.init.apply(this, params);
-    }
 
-    // Set modal events.
-    this.#element!
-      .on('show.bs.modal', () => {
-        // Called just before the modal opens.
-        // Update show/hide status.
-        this.#isShowing = true;
-      })
-      .on('shown.bs.modal', () => {
-        // Called after opening a modal.
-        // Call the afterShown method implemented in the subclass.
-        this.afterShown();
-      })
-      .on('hide.bs.modal', () => {
-        // Called before the modal closes.
-        // Update show/hide status.
-        this.#isShowing = false;
-      })
-      .on('hidden.bs.modal', () => {
-        // Called after the modal is closed.
+    this.#element!.addEventListener('show.bs.modal', () => {
+      this.#isShowing = true;
+    });
+    this.#element!.addEventListener('shown.bs.modal', () => {
+      this.afterShown();
+    });
+    this.#element!.addEventListener('hide.bs.modal', () => {
+      this.#isShowing = false;
+    });
+    this.#element!.addEventListener('hidden.bs.modal', () => {
+      this.#resolve!(this.#response);
+      this.dispose();
+      this.afterHidden();
+    });
 
-        // Open a modal and return a response to the waiting process.
-        this.#resolve!(this.#response);
-
-        // Destroy modal instances and elements.
-        this.dispose();
-
-        // Call the afterHidden method implemented in the subclass.
-        this.afterHidden();
-      });
-
-    // Initializes a value that responds to a process that has opened a modal and is waiting.
     this.#response = false;
-
-    // Open the modal.
     this.#instance!.show();
-
-    // Returns a promise instance to the process that opened the modal and waits until the modal is closed.
     return new Promise(resolve => this.#resolve = resolve);
   }
 
@@ -207,11 +172,8 @@ export default abstract class {
    * @param {any} response? Response value to the process that opened the modal.
    */
   public hide(response?: any): void {
-    // Save response value.
     if (response !== undefined)
       this.#response = response;
-
-    // If a modal instance has been created, call the modal closing process.
     if (this.#instance)
       this.#instance.hide();
   }
@@ -259,7 +221,10 @@ export default abstract class {
   protected showLoading(message: string): void {
     if (!this.#element)
       return;
-    const blockUI = new window.KTBlockUI(this.#element.find('.modal-content').get(0), {
+    const modalContent = this.#element.querySelector('.modal-content');
+    if (!modalContent)
+      return;
+    const blockUI = new window.KTBlockUI(modalContent, {
       message: hbs.compile(
         `<div class="blockui-message fw-bolder">
           <span class="spinner-border text-primary me-3"></span>
@@ -286,11 +251,8 @@ export default abstract class {
    * If additional processing is required, it can be overridden, but <code>super.dispose()</code> must be performed within the overridden method.
    */
   protected dispose(): void {
-    // Discard modal instances, if any.
     if (this.#instance)
       this.#instance.dispose();
-
-    // Delete the modal element from the document.
     if (this.#element)
       this.#element.remove();
   }

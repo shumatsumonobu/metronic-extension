@@ -1,6 +1,6 @@
-import version from '~/version';
 import * as components from '~/components';
+import * as initializers from '~/initializers';
 import * as utils from '~/utils';
 import * as validators from '~/validators';
 import './index.css';
-export { version, components, utils, validators, };
+export { components, initializers, utils, validators, };

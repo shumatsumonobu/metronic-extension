@@ -1,9 +1,8 @@
-/// <reference types="datatables.net" />
-import DatatableOptions from '~/interfaces/DatatableOptions';
+import DataTableOptions from '~/interfaces/DataTableOptions';
 /**
  * DataTable component based on <a href="https://datatables.net/" target="_blank">datatables.net</a> with advanced instructions.
  */
-export default class Datatable {
+export default class DataTable {
     #private;
     /**
      * DataTables.Api instance. This is read-only.
@@ -11,11 +10,11 @@ export default class Datatable {
      */
     get api(): DataTables.Api;
     /**
-     * Create a new instance of the Datatable class.
-     * @param {string|HTMLTableElement|JQuery} element HTMLTableElement selector, element, or JQuery object.
-     * @param {DatatableOptions} options An object with the following custom options inherited from <a href="https://datatables.net/reference/option/" target="_blank">DataTables.Settings</a>.
+     * Create a new instance of the DataTable class.
+     * @param {string|HTMLTableElement} element HTMLTableElement selector or element.
+     * @param {DataTableOptions} options An object with the following custom options inherited from <a href="https://datatables.net/reference/option/" target="_blank">DataTables.Settings</a>.
      */
-    constructor(element: string | HTMLTableElement | JQuery, options: DatatableOptions);
+    constructor(element: string | HTMLTableElement, options: DataTableOptions);
     /**
      * Reload the table data from the Ajax data source.
      * @param {boolean} resetPaging Reset (default action or true) or hold the current paging position (false).
@@ -60,7 +59,7 @@ export default class Datatable {
      *
      * // Initialize the component and set up event listeners.
      * let targetIndex = 0;
-     * const myTable = new components.Datatable(document.getElementById('myTable'), {
+     * const myTable = new components.DataTable(document.getElementById('myTable'), {
      *   columnDefs: [
      *     {targets: targetIndex++, name: 'name'},
      *     {targets: targetIndex++, name: 'position'},
@@ -77,21 +76,19 @@ export default class Datatable {
     filter(columnSelector: any, input: string, regex?: boolean): void;
     /**
      * Returns a table wrapper element.
-     * @param {boolean} asHtmlElement If true, get it as an HTMLElement, if false, get it as a jQuery object. Default is false.
-     * @return {JQuery|HTMLElement} Table wrapper element.
+     * @return {HTMLElement} Table wrapper element.
      */
-    getContainer(asHtmlElement?: boolean): JQuery | HTMLElement;
+    getContainer(): HTMLElement;
     /**
      * Returns a table filter container element.
-     * @param {boolean} asHtmlElement If true, get it as an HTMLElement, if false, get it as a jQuery object. Default is false.
-     * @return {JQuery|HTMLElement|null} Filter container element.
+     * @return {HTMLElement|null} Filter container element.
      */
-    getFilterContainer(asHtmlElement?: boolean): JQuery | HTMLElement | null;
+    getFilterContainer(): HTMLElement | null;
     /**
      * Create a row.
      * @param {any} data Data to use for the new row. This may be an array, object, Javascript object instance or a tr element. If a data structure is used (i.e. array or object) it must be in the same format as the other data in the table (i.e. if your table uses objects, pass in an object with the same properties here!).
      * @param {boolean} paging The type of drawing after the row is added. If true, paging is reset to the first page; if false Paging is not reset and the current page is displayed. Default is true.
-     * @return {Datatable}
+     * @return {DataTable}
      * @example
      * HTML:
      * ```html
@@ -121,7 +118,7 @@ export default class Datatable {
      *
      * // Initialize the component and set up event listeners.
      * let targetIndex = 0;
-     * const myTable = new components.Datatable(document.getElementById('myTable'), {
+     * const myTable = new components.DataTable(document.getElementById('myTable'), {
      *   columnDefs: [
      *     {targets: targetIndex++, data: 'name'},
      *     {targets: targetIndex++, data: 'position'},
@@ -137,11 +134,11 @@ export default class Datatable {
      * myTable.createRow(row);
      * ```
      */
-    createRow(data: any, paging?: boolean): Datatable;
+    createRow(data: any, paging?: boolean): DataTable;
     /**
      * Delete row.
      * @param {any} rowSelector Row selector. See <a href="https://datatables.net/reference/type/row-selector" target="_blank">here</a> for more information.
-     * @return {Datatable}
+     * @return {DataTable}
      * @example
      * HTML:
      * ```html
@@ -174,7 +171,7 @@ export default class Datatable {
      *
      * // Initialize the component and set up event listeners.
      * let targetIndex = 0;
-     * const myTable = new components.Datatable(document.getElementById('myTable'), {
+     * const myTable = new components.DataTable(document.getElementById('myTable'), {
      *   columnDefs: [
      *     {targets: targetIndex++, data: 'name'},
      *     {targets: targetIndex++, data: 'position'},
@@ -186,22 +183,21 @@ export default class Datatable {
      * myTable.deleteRow(1);
      *
      * // Specify a row element to delete.
-     * $('#myTable tbody').on('click', '[data-on-delete]', event => {
-     *   // Get selection row.
-     *   const row = event.currentTarget.closest('tr');
-     *
-     *   // Delete row.
+     * document.querySelector('#myTable tbody').addEventListener('click', event => {
+     *   const button = event.target.closest('[data-on-delete]');
+     *   if (!button) return;
+     *   const row = button.closest('tr');
      *   myTable.deleteRow(row);
      * });
      * ```
      */
-    deleteRow(rowSelector: any): Datatable;
+    deleteRow(rowSelector: any): DataTable;
     /**
      * Update row.
      * @param {any} rowSelector Row selector. See <a href="https://datatables.net/reference/type/row-selector" target="_blank">here</a> for more information.
      * @param {any[]|object} data Data source object for the data source of the row. This will be an array if you use DOM sourced data, otherwise it will be the array / object / instance that is used to populate the table with data.
      * @param {boolean} redraw Reloads the table data after updating a row if true, otherwise does not. Default is true.
-     * @return {Datatable}
+     * @return {DataTable}
      * @example
      * HTML:
      * ```html
@@ -234,7 +230,7 @@ export default class Datatable {
      *
      * // Initialize the component and set up event listeners.
      * let targetIndex = 0;
-     * const myTable = new components.Datatable(document.getElementById('myTable'), {
+     * const myTable = new components.DataTable(document.getElementById('myTable'), {
      *   columnDefs: [
      *     {targets: targetIndex++, data: 'name'},
      *     {targets: targetIndex++, data: 'position'},
@@ -242,22 +238,17 @@ export default class Datatable {
      *   ],
      * });
      *
-     * $('#myTable tbody').on('click', '[data-on-update]', event => {
-     *   // Display name input dialog.
-     * 	const name = window.prompt('Please enter a new name.');
-     *   if (!name)
-     *     // Cancel input or do nothing if input is empty.
-     *     return;
-     *
-     *   // Get selection row.
-     *   const row = event.currentTarget.closest('tr');
-     *
-     *   // Update the name column of row.
+     * document.querySelector('#myTable tbody').addEventListener('click', event => {
+     *   const button = event.target.closest('[data-on-update]');
+     *   if (!button) return;
+     *   const name = window.prompt('Please enter a new name.');
+     *   if (!name) return;
+     *   const row = button.closest('tr');
      *   myTable.updateRow(row, {name}, false);
      * });
      * ```
      */
-    updateRow(rowSelector: any, data: any[] | object, redraw?: boolean): Datatable;
+    updateRow(rowSelector: any, data: any[] | object, redraw?: boolean): DataTable;
     /**
      * Gets the data for a single row or all rows in the DataTable.
      * You can access the column data in a row using the name specified in the `data` property during column definition.
@@ -292,7 +283,7 @@ export default class Datatable {
      *
      * // Initialize the component and set up event listeners.
      * let targetIndex = 0;
-     * const myTable = new components.Datatable(document.getElementById('myTable'), {
+     * const myTable = new components.DataTable(document.getElementById('myTable'), {
      *   columnDefs: [
      *     {targets: targetIndex++, data: 'name'},
      *     {targets: targetIndex++, data: 'position'},
@@ -343,9 +334,9 @@ export default class Datatable {
     column(columnSelector: any, modifier?: DataTables.ObjectSelectorModifier): DataTables.ColumnMethods;
     /**
      * Clear the table of all data.
-     * @return {Datatable}
+     * @return {DataTable}
      */
-    clear(): Datatable;
+    clear(): DataTable;
     /**
      * Hook function called when an error occurs in an Ajax request to retrieve table data that can be implemented in a subclass.
      * This method receives an HTTP status code and an XMLHttpRequest object.

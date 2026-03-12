@@ -1,0 +1,8 @@
+[
+  {"name": "Direct", "data": 4200, "color": "#009EF7"},
+  {"name": "Organic Search", "data": 3800, "color": "#50CD89"},
+  {"name": "Referral", "data": 2100, "color": "#FFC700"},
+  {"name": "Social Media", "data": 1500, "color": "#F1416C"},
+  {"name": "Email", "data": 900, "color": "#7239EA"},
+  {"name": "Paid Ads", "data": 600, "color": "#181C32"}
+]

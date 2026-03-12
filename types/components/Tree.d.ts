@@ -7,10 +7,10 @@ export default class Tree {
     #private;
     /**
      * Create a new instance of the Tree class.
-     * @param {string|HTMLDivElement|JQuery} element HTMLDivElement selector, element, or JQuery object.
+     * @param {string|HTMLDivElement} element HTMLDivElement selector or element.
      * @param {TreeOptions} options Tree options.
      */
-    constructor(element: string | HTMLDivElement | JQuery, options: TreeOptions);
+    constructor(element: string | HTMLDivElement, options: TreeOptions);
     /**
      * Refresh the tree.
      * @param {boolean} skipLoading An option to skip showing the loading indicator. Default is false.

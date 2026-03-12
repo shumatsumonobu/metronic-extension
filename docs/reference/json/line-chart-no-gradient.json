@@ -1,0 +1,9 @@
+[
+  {"category": "Mon", "name": "Page Views", "data": 1200, "color": "#F1416C"},
+  {"category": "Tue", "name": "Page Views", "data": 1800, "color": "#F1416C"},
+  {"category": "Wed", "name": "Page Views", "data": 2200, "color": "#F1416C"},
+  {"category": "Thu", "name": "Page Views", "data": 1600, "color": "#F1416C"},
+  {"category": "Fri", "name": "Page Views", "data": 2800, "color": "#F1416C"},
+  {"category": "Sat", "name": "Page Views", "data": 3400, "color": "#F1416C"},
+  {"category": "Sun", "name": "Page Views", "data": 2600, "color": "#F1416C"}
+]

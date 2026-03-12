@@ -238,7 +238,7 @@ export default interface TreeOptions {
     /**
      * Folder node rename menu. Default is "Rename folder".
      */
-    renameFolderManu?: string;
+    renameFolderMenu?: string;
 
     /**
      * Default new folder node name. Default is "New Folder".
@@ -283,7 +283,7 @@ export default interface TreeOptions {
     /**
      * File node rename menu. Default is "Rename file".
      */
-    renameFileManu?: string;
+    renameFileMenu?: string;
 
     /**
      * Default new file node name. Default is "New File".
@@ -300,11 +300,4 @@ export default interface TreeOptions {
      */
     unknownErrorMessage?: string;
   };
-
-  // /**
-  //  * If true, children of the folder will be cached and not retrieved from the server.
-  //  * If you want the folder to always be fetched from the server when opened, set to false.
-  //  * Default is true.
-  //  */
-  // cacheLoadedChildren: true;
 }

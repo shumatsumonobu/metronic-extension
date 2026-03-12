@@ -17,22 +17,17 @@ import validator from 'validator';
  * ```
  */
 export default (value: string, accept?: string): boolean => {
-  // Check if the string is in Data URI format.
   const valid = validator.isDataURI(value);
-
-  // If the validation fails or the accept option is empty, the result is returned immediately.
   if (!valid || !accept)
     return valid;
 
-  // Detect MIME type from data URI.
   const matches = value.trim().match(/^data:([a-z]+\/[a-z0-9\-\+\._]+)(?:;..*)?,(..*)/i);
   if (!matches)
-    // If the MIME type cannot be extracted.
     return false;
   const mimeType = matches[1];
   const baseMimeType = mimeType.replace(/\/.*$/, '');
 
-  // Compare the MIME type of the Data URI with the allowed MIME types.
+  // Check MIME type against the accept list.
   for (let validType of accept.split(',')) {
     validType = validType.trim();
     if (/\/\*$/.test(validType)) {

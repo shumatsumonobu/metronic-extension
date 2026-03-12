@@ -1,0 +1,7 @@
+[
+  {"name": "Chrome", "data": 58, "color": "#009EF7"},
+  {"name": "Safari", "data": 22, "color": "#50CD89"},
+  {"name": "Firefox", "data": 12, "color": "#FFC700"},
+  {"name": "Edge", "data": 5, "color": "#F1416C"},
+  {"name": "Other", "data": 3, "color": "#7239EA"}
+]

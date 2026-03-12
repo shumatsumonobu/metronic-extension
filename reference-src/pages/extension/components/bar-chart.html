@@ -1,0 +1,432 @@
+{{> head title="BarChart - metronic-extension" }}
+{{> body-open }}
+{{> sidebar }}
+{{> header-top }}
+<ul class="breadcrumb breadcrumb-separatorless fw-semibold fs-6 my-1">
+												<li class="breadcrumb-item text-gray-600">
+													<a href="index.html" class="text-gray-600 text-hover-primary">Home</a>
+												</li>
+												<li class="breadcrumb-item">
+													<span class="bullet w-5px h-2px"></span>
+												</li>
+												<li class="breadcrumb-item text-gray-600">Components</li>
+												<li class="breadcrumb-item">
+													<span class="bullet w-5px h-2px"></span>
+												</li>
+												<li class="breadcrumb-item text-gray-900">BarChart</li>
+											</ul>
+{{> header-bottom }}
+					<div class="docs-content d-flex flex-column flex-column-fluid" id="kt_docs_content">
+						<div class="container d-flex flex-column flex-lg-row" id="kt_docs_content_container">
+							<div class="card card-docs flex-row-fluid mb-2" id="kt_docs_content_card">
+								<div class="card-body fs-6 pt-15 pb-5 px-10 pt-lg-15 pb-lg-5 px-lg-15 text-gray-700">
+									<div class="pb-10">
+										<h1 class="anchor fw-bold mb-5" id="overview" data-kt-scroll-offset="50">
+										<a href="#overview"></a>Overview</h1>
+										<div class="py-5">
+											<code>BarChart</code> renders a bar (or column) chart using <a href="https://apexcharts.com/" target="_blank">ApexCharts</a>.
+											Data is loaded via AJAX and the chart supports horizontal mode, axis formatting, data labels, and tooltips.
+										</div>
+									</div>
+									<div class="py-10">
+										<h1 class="anchor fw-bold mb-5" id="import" data-kt-scroll-offset="50">
+										<a href="#import"></a>Import</h1>
+										<div class="py-5">
+											<div class="highlight">
+												<button class="highlight-copy btn" data-bs-toggle="tooltip" title="Copy code">copy</button>
+												<div class="highlight-code">
+													<pre class="language-javascript">
+<code class="language-javascript">import {components} from 'metronic-extension';
+const {BarChart} = components;</code>
+</pre>
+												</div>
+											</div>
+										</div>
+									</div>
+									<div class="py-10">
+										<h1 class="anchor fw-bold mb-5" id="constructor" data-kt-scroll-offset="50">
+										<a href="#constructor"></a>Constructor</h1>
+										<div class="py-5">
+											<div class="highlight">
+												<button class="highlight-copy btn" data-bs-toggle="tooltip" title="Copy code">copy</button>
+												<div class="highlight-code">
+													<pre class="language-javascript">
+<code class="language-javascript">new BarChart(element, options)</code>
+</pre>
+												</div>
+											</div>
+										</div>
+										<div class="table-responsive">
+											<table class="table table-row-bordered">
+												<thead>
+													<tr class="fw-bold fs-6 text-gray-800">
+														<th>Parameter</th>
+														<th>Type</th>
+														<th>Description</th>
+													</tr>
+												</thead>
+												<tbody>
+													<tr>
+														<td><code>element</code></td>
+														<td><code>string | HTMLElement</code></td>
+														<td>CSS selector string or HTMLElement for the chart container.</td>
+													</tr>
+													<tr>
+														<td><code>options</code></td>
+														<td><code>BarChartOptions</code></td>
+														<td>Chart configuration options (see below).</td>
+													</tr>
+												</tbody>
+											</table>
+										</div>
+									</div>
+									<div class="py-10">
+										<h1 class="anchor fw-bold mb-5" id="options" data-kt-scroll-offset="50">
+										<a href="#options"></a>BarChartOptions</h1>
+										<div class="table-responsive">
+											<table class="table table-row-bordered">
+												<thead>
+													<tr class="fw-bold fs-6 text-gray-800">
+														<th>Property</th>
+														<th>Type</th>
+														<th>Default</th>
+														<th>Description</th>
+													</tr>
+												</thead>
+												<tbody>
+													<tr>
+														<td><code>horizontal</code></td>
+														<td><code>boolean</code></td>
+														<td><code>false</code></td>
+														<td>If true, renders a horizontal bar chart instead of vertical columns.</td>
+													</tr>
+													<tr>
+														<td><code>ajax.method</code></td>
+														<td><code>'GET' | 'POST' | 'PUT'</code></td>
+														<td><code>'GET'</code></td>
+														<td>HTTP method for the data request.</td>
+													</tr>
+													<tr>
+														<td><code>ajax.url</code></td>
+														<td><code>string</code></td>
+														<td>-</td>
+														<td>URL to fetch chart data. <strong>Required.</strong></td>
+													</tr>
+													<tr>
+														<td><code>ajax.data</code></td>
+														<td><code>(data: object) =&gt; object</code></td>
+														<td>-</td>
+														<td>Callback to modify request data before sending.</td>
+													</tr>
+													<tr>
+														<td><code>ajax.dataSrc</code></td>
+														<td><code>(data) =&gt; BarChartResponse[]</code></td>
+														<td>-</td>
+														<td>Callback to transform the response data.</td>
+													</tr>
+													<tr>
+														<td><code>xAxisFormatter</code></td>
+														<td><code>(value) =&gt; string</code></td>
+														<td>-</td>
+														<td>Formats X-axis label display values.</td>
+													</tr>
+													<tr>
+														<td><code>yAxisFormatter</code></td>
+														<td><code>(value) =&gt; string</code></td>
+														<td>-</td>
+														<td>Formats Y-axis label display values.</td>
+													</tr>
+													<tr>
+														<td><code>dataLabelFormatter</code></td>
+														<td><code>(value) =&gt; string | number</code></td>
+														<td>-</td>
+														<td>Formats the value displayed on each bar.</td>
+													</tr>
+													<tr>
+														<td><code>tooltipDataFormatter</code></td>
+														<td><code>(value) =&gt; string</code></td>
+														<td>-</td>
+														<td>Formats the tooltip data value.</td>
+													</tr>
+												</tbody>
+											</table>
+										</div>
+									</div>
+									<div class="py-10">
+										<h1 class="anchor fw-bold mb-5" id="methods" data-kt-scroll-offset="50">
+										<a href="#methods"></a>Methods</h1>
+										<div class="table-responsive">
+											<table class="table table-row-bordered">
+												<thead>
+													<tr class="fw-bold fs-6 text-gray-800">
+														<th>Method</th>
+														<th>Return</th>
+														<th>Description</th>
+													</tr>
+												</thead>
+												<tbody>
+													<tr>
+														<td><code>reload()</code></td>
+														<td><code>Promise&lt;void&gt;</code></td>
+														<td>Reloads chart data from the server and redraws the chart.</td>
+													</tr>
+												</tbody>
+											</table>
+										</div>
+									</div>
+									<div class="py-10">
+										<h1 class="anchor fw-bold mb-5" id="data-format" data-kt-scroll-offset="50">
+										<a href="#data-format"></a>Data Format</h1>
+										<div class="py-5">The server should return an array of <code>BarChartResponse</code> objects:</div>
+										<div class="py-5">
+											<div class="highlight">
+												<button class="highlight-copy btn" data-bs-toggle="tooltip" title="Copy code">copy</button>
+												<div class="highlight-code">
+													<pre class="language-javascript">
+<code class="language-javascript">// BarChartResponse
+{
+  category: string;  // Category label (X-axis)
+  name: string;      // Series name (legend)
+  data: number;      // Value
+  color?: string;    // Optional bar color (hex)
+}</code>
+</pre>
+												</div>
+											</div>
+										</div>
+									</div>
+									<div class="py-10">
+										<h1 class="anchor fw-bold mb-5" id="basic-example" data-kt-scroll-offset="50">
+										<a href="#basic-example"></a>Basic Example</h1>
+										<div class="py-5">A vertical bar chart with multiple series, formatted axis labels, and a reload button.</div>
+										<div class="py-5">
+											<div class="rounded border p-10">
+												<div id="barChartBasicDemo" style="min-height: 350px;"></div>
+												<div class="text-center mt-5">
+													<button id="barChartBasicReload" type="button" class="btn btn-sm btn-primary">Reload</button>
+												</div>
+											</div>
+										</div>
+										<div class="py-5">
+											<div class="highlight">
+												<button class="highlight-copy btn" data-bs-toggle="tooltip" title="Copy code">copy</button>
+												<ul class="nav nav-pills" role="tablist">
+													<li class="nav-item"><a class="nav-link active" data-bs-toggle="tab" href="#basic-html-tab" role="tab">HTML</a></li>
+													<li class="nav-item"><a class="nav-link" data-bs-toggle="tab" href="#basic-js-tab" role="tab">JAVASCRIPT</a></li>
+													<li class="nav-item"><a class="nav-link" data-bs-toggle="tab" href="#basic-json-tab" role="tab">JSON</a></li>
+												</ul>
+												<div class="tab-content">
+													<div class="tab-pane fade show active" id="basic-html-tab" role="tabpanel">
+														<div class="highlight-code">
+															<pre class="language-html">
+<code class="language-html">&lt;div id=&quot;chart&quot; style=&quot;min-height: 350px;&quot;&gt;&lt;/div&gt;
+&lt;button id=&quot;reloadBtn&quot; type=&quot;button&quot; class=&quot;btn btn-sm btn-primary&quot;&gt;Reload&lt;/button&gt;</code>
+</pre>
+														</div>
+													</div>
+													<div class="tab-pane fade" id="basic-js-tab" role="tabpanel">
+														<div class="highlight-code">
+															<pre class="language-javascript">
+<code class="language-javascript">import {components} from 'metronic-extension';
+const {BarChart} = components;
+
+const chart = new BarChart('#chart', {
+  ajax: {
+    url: '/api/sales/monthly',
+  },
+  yAxisFormatter: value =&gt; Number(value).toLocaleString(),
+  dataLabelFormatter: value =&gt; Number(value).toLocaleString(),
+});
+
+document.querySelector('#reloadBtn').addEventListener('click', async () =&gt; {
+  await chart.reload();
+});</code>
+</pre>
+														</div>
+													</div>
+													<div class="tab-pane fade" id="basic-json-tab" role="tabpanel">
+														<div class="highlight-code">
+															<pre class="language-json">
+<code class="language-json">// Sample JSON — /api/sales/monthly
+[
+  {"category": "Jan", "name": "Sales", "data": 4200, "color": "#009EF7"},
+  {"category": "Jan", "name": "Revenue", "data": 3800, "color": "#50CD89"},
+  {"category": "Feb", "name": "Sales", "data": 5100, "color": "#009EF7"},
+  {"category": "Feb", "name": "Revenue", "data": 4200, "color": "#50CD89"},
+  ...
+]</code>
+</pre>
+														</div>
+													</div>
+												</div>
+											</div>
+										</div>
+									</div>
+									<div class="py-10">
+										<h1 class="anchor fw-bold mb-5" id="horizontal-example" data-kt-scroll-offset="50">
+										<a href="#horizontal-example"></a>Horizontal Example</h1>
+										<div class="py-5">Set <code>horizontal: true</code> to render bars horizontally. The chart height is automatically calculated based on the number of data items.</div>
+										<div class="py-5">
+											<div class="rounded border p-10">
+												<div id="barChartHorizontalDemo"></div>
+											</div>
+										</div>
+										<div class="py-5">
+											<div class="highlight">
+												<button class="highlight-copy btn" data-bs-toggle="tooltip" title="Copy code">copy</button>
+												<ul class="nav nav-pills" role="tablist">
+													<li class="nav-item"><a class="nav-link active" data-bs-toggle="tab" href="#horizontal-html-tab" role="tab">HTML</a></li>
+													<li class="nav-item"><a class="nav-link" data-bs-toggle="tab" href="#horizontal-js-tab" role="tab">JAVASCRIPT</a></li>
+													<li class="nav-item"><a class="nav-link" data-bs-toggle="tab" href="#horizontal-json-tab" role="tab">JSON</a></li>
+												</ul>
+												<div class="tab-content">
+													<div class="tab-pane fade show active" id="horizontal-html-tab" role="tabpanel">
+														<div class="highlight-code">
+															<pre class="language-html">
+<code class="language-html">&lt;div id=&quot;chart&quot;&gt;&lt;/div&gt;</code>
+</pre>
+														</div>
+													</div>
+													<div class="tab-pane fade" id="horizontal-js-tab" role="tabpanel">
+														<div class="highlight-code">
+															<pre class="language-javascript">
+<code class="language-javascript">import {components} from 'metronic-extension';
+const {BarChart} = components;
+
+new BarChart('#chart', {
+  horizontal: true,
+  ajax: {
+    url: '/api/visits/by-device',
+  },
+  xAxisFormatter: value =&gt; Number(value).toLocaleString(),
+  dataLabelFormatter: value =&gt; Number(value).toLocaleString(),
+});</code>
+</pre>
+														</div>
+													</div>
+													<div class="tab-pane fade" id="horizontal-json-tab" role="tabpanel">
+														<div class="highlight-code">
+															<pre class="language-json">
+<code class="language-json">// Sample JSON — /api/visits/by-device
+[
+  {"category": "Desktop", "name": "Visits", "data": 12500, "color": "#009EF7"},
+  {"category": "Mobile", "name": "Visits", "data": 9800, "color": "#009EF7"},
+  {"category": "Tablet", "name": "Visits", "data": 4200, "color": "#009EF7"},
+  {"category": "Smart TV", "name": "Visits", "data": 1500, "color": "#009EF7"}
+]</code>
+</pre>
+														</div>
+													</div>
+												</div>
+											</div>
+										</div>
+									</div>
+								</div>
+								<div class="d-flex justify-content-between gap-3 pt-0 pb-10 px-10 px-lg-15">
+									<a href="extension/components/api-client.html" class="btn btn-light-primary d-flex align-items-center justify-content-start w-50 py-4">
+										<i class="ki-duotone ki-arrow-left fs-2x"><span class="path1"></span><span class="path2"></span></i>
+										<span class="text-start ms-3">
+											<span class="fw-semibold d-block fs-7">Previous</span>
+											<span class="fw-bold fs-3">APIClient</span>
+										</span>
+									</a>
+									<a href="extension/components/block-ui.html" class="btn btn-light-primary d-flex align-items-center justify-content-end w-50 py-4">
+										<span class="text-end me-3">
+											<span class="fw-semibold d-block fs-7">Next</span>
+											<span class="fw-bold fs-3">BlockUI</span>
+										</span>
+										<i class="ki-duotone ki-arrow-right fs-2x"><span class="path1"></span><span class="path2"></span></i>
+									</a>
+								</div>
+							</div>
+							<!--end::Card-->
+							<div class="ms-7 flex-row-auto w-lg-250px">
+								<div class="card card-flush d-none d-lg-flex" data-kt-sticky="true" data-kt-sticky-name="sidebar-navs" data-kt-sticky-offset="{default: false, lg: 250}" data-kt-sticky-width="250px" data-kt-sticky-animation="false" data-kt-sticky-left="auto" data-kt-sticky-top="25px" data-kt-sticky-zindex="5">
+									<div class="card-body px-0 px-6 py-6">
+										<ul id="kt_sidebar_nav" class="nav nav-flush menu menu-column menu-title-gray-700 menu-bullet-gray-300 menu-state-primary fw-semibold fs-6 mb-8">
+											<li class="menu-item py-2 px-3">
+												<a href="#overview" data-kt-scroll-toggle="true" class="menu-link p-0 nav-link">
+													<span class="menu-bullet"><span class="bullet bullet-dot"></span></span>
+													<span class="menu-title">Overview</span>
+												</a>
+											</li>
+											<li class="menu-item py-2 px-3">
+												<a href="#import" data-kt-scroll-toggle="true" class="menu-link p-0 nav-link">
+													<span class="menu-bullet"><span class="bullet bullet-dot"></span></span>
+													<span class="menu-title">Import</span>
+												</a>
+											</li>
+											<li class="menu-item py-2 px-3">
+												<a href="#constructor" data-kt-scroll-toggle="true" class="menu-link p-0 nav-link">
+													<span class="menu-bullet"><span class="bullet bullet-dot"></span></span>
+													<span class="menu-title">Constructor</span>
+												</a>
+											</li>
+											<li class="menu-item py-2 px-3">
+												<a href="#options" data-kt-scroll-toggle="true" class="menu-link p-0 nav-link">
+													<span class="menu-bullet"><span class="bullet bullet-dot"></span></span>
+													<span class="menu-title">Options</span>
+												</a>
+											</li>
+											<li class="menu-item py-2 px-3">
+												<a href="#methods" data-kt-scroll-toggle="true" class="menu-link p-0 nav-link">
+													<span class="menu-bullet"><span class="bullet bullet-dot"></span></span>
+													<span class="menu-title">Methods</span>
+												</a>
+											</li>
+											<li class="menu-item py-2 px-3">
+												<a href="#data-format" data-kt-scroll-toggle="true" class="menu-link p-0 nav-link">
+													<span class="menu-bullet"><span class="bullet bullet-dot"></span></span>
+													<span class="menu-title">Data Format</span>
+												</a>
+											</li>
+											<li class="menu-item py-2 px-3">
+												<a href="#basic-example" data-kt-scroll-toggle="true" class="menu-link p-0 nav-link">
+													<span class="menu-bullet"><span class="bullet bullet-dot"></span></span>
+													<span class="menu-title">Basic Example</span>
+												</a>
+											</li>
+											<li class="menu-item py-2 px-3">
+												<a href="#horizontal-example" data-kt-scroll-toggle="true" class="menu-link p-0 nav-link">
+													<span class="menu-bullet"><span class="bullet bullet-dot"></span></span>
+													<span class="menu-title">Horizontal Example</span>
+												</a>
+											</li>
+										</ul>
+									</div>
+								</div>
+							</div>
+						</div>
+						<!--end::Container-->
+					</div>
+					<!--end::Content-->
+{{> scripts }}
+		<script>
+		(function() {
+			var BarChart = metronicExtension.components.BarChart;
+
+			// Basic Example
+			var basicChart = new BarChart('#barChartBasicDemo', {
+				ajax: {
+					url: 'json/bar-chart.json',
+				},
+				yAxisFormatter: function(value) { return Number(value).toLocaleString(); },
+				dataLabelFormatter: function(value) { return Number(value).toLocaleString(); },
+			});
+			document.querySelector('#barChartBasicReload').addEventListener('click', function() {
+				basicChart.reload();
+			});
+
+			// Horizontal Example
+			new BarChart('#barChartHorizontalDemo', {
+				horizontal: true,
+				ajax: {
+					url: 'json/bar-chart-horizontal.json',
+				},
+				xAxisFormatter: function(value) { return Number(value).toLocaleString(); },
+				dataLabelFormatter: function(value) { return Number(value).toLocaleString(); },
+			});
+		})();
+		</script>
+	</body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "name": "metronic-extension-docs",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "vite": "~6.3.7",
+    "vite-plugin-handlebars": "^2.0.0"
+  }
+}

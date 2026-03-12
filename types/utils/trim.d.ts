@@ -1,9 +1,9 @@
 /**
- * Trim blanks before and after.
- * @param {string|null|undefined} str String to be trimmed.
- * @param {boolean} toLower? If true, the trimmed string is converted to lowercase and returned. Default is false.
- * @return {string|null|undefined} Trimmed string.
- * @throws {TypeError} Value is not a string.
+ * Trim whitespace (including full-width spaces) from both ends of a string.
+ * @param {string|null|undefined} str String to trim.
+ * @param {boolean} toLower If true, the trimmed string is converted to lowercase. Default is false.
+ * @return {string|null|undefined} Trimmed string, or null/undefined if input is null/undefined.
+ * @throws {TypeError} If the value is not a string, null, or undefined.
  * @example
  * ```js
  * import {utils} from 'metronic-extension';

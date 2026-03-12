@@ -1,4 +1,3 @@
-/// <reference types="dropzone" />
 import DropzoneOptions from '~/interfaces/DropzoneOptions';
 /**
  * Drag-and-drop file upload component with image preview.
@@ -29,7 +28,7 @@ export default class DropzoneComponent {
     #private;
     /**
      * Create a new instance of the DropzoneComponent class.
-     * @param {string|HTMLElement|JQuery} element HTMLElement selector, element, or JQuery object.
+     * @param {string|HTMLElement} element CSS selector string or HTMLElement.
      * @param {HTMLInputElement} options.hiddenInputContent? hidden element to store the uploaded content. For media data such as images and PDFs, DataURL is set; for text data such as CSV, text data is set.
      * @param {string} options.acceptedFiles? A comma-separated list of MIME types or file extensions (e.g., "image/*,application/pdf,.psd") for files that are allowed to be uploaded. Default is none (undefined).
      * @param {number} options.maxFilesize? The maximum filesize (in bytes) that is allowed to be uploaded. Default is none (undefined).
@@ -39,7 +38,7 @@ export default class DropzoneComponent {
      *                                          Default is "File is too big ({{filesize}}MiB). Max filesize: {{maxFilesize}}MiB.".
      *                                          "{{filesize}}" is set to the selected file size, and "{{maxFilesize}}" is set to the file size that can be uploaded.
      */
-    constructor(element: string | HTMLElement | JQuery, options: DropzoneOptions);
+    constructor(element: string | HTMLElement, options: DropzoneOptions);
     /**
      * Sets the callback function to be called when a file is added. The callback function takes a file object.
      * @param {(file: Dropzone.DropzoneFile) => void} handler Callback function.

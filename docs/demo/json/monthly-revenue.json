@@ -1,0 +1,8 @@
+[
+  {"name": "Revenue", "category": "Jan", "data": 12500, "color": "#009EF7"},
+  {"name": "Revenue", "category": "Feb", "data": 18200, "color": "#009EF7"},
+  {"name": "Revenue", "category": "Mar", "data": 15800, "color": "#009EF7"},
+  {"name": "Revenue", "category": "Apr", "data": 22400, "color": "#009EF7"},
+  {"name": "Revenue", "category": "May", "data": 19600, "color": "#009EF7"},
+  {"name": "Revenue", "category": "Jun", "data": 28000, "color": "#009EF7"}
+]

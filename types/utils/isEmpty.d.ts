@@ -15,7 +15,6 @@
  * utils.isEmpty({});// -> true
  * utils.isEmpty(new Set());// -> true
  * utils.isEmpty(new Map());// -> true
- * utils.isEmpty(new Map());// -> true
  * utils.isEmpty(new File([''], 'foo.txt'));// -> true
  *
  * utils.isEmpty('string');// -> false

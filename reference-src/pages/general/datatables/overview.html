@@ -1,0 +1,109 @@
+{{> head title="DataTables & Bootstrap Integration by KeenThemes" }}
+{{> body-open }}
+{{> sidebar }}
+{{> header-top }}
+<ul class="breadcrumb breadcrumb-separatorless fw-semibold fs-6 my-1">
+												<!--begin::Item-->
+												<li class="breadcrumb-item text-gray-600">
+													<a href="index.html" class="text-gray-600 text-hover-primary">Home</a>
+												</li>
+												<!--end::Item-->
+												<!--begin::Item-->
+												<li class="breadcrumb-item">
+													<span class="bullet w-5px h-2px"></span>
+												</li>
+												<!--end::Item-->
+												<!--begin::Item-->
+												<li class="breadcrumb-item text-gray-600">DataTables</li>
+												<!--end::Item-->
+												<!--begin::Item-->
+												<li class="breadcrumb-item">
+													<span class="bullet w-5px h-2px"></span>
+												</li>
+												<!--end::Item-->
+												<!--begin::Item-->
+												<li class="breadcrumb-item text-gray-900">Overview</li>
+												<!--end::Item-->
+											</ul>
+											<!--end::Breadcrumb-->
+{{> header-bottom }}
+					<!--begin::Content-->
+					<div class="docs-content d-flex flex-column flex-column-fluid" id="kt_docs_content">
+						<!--begin::Container-->
+						<div class="container d-flex flex-column flex-lg-row" id="kt_docs_content_container">
+							<!--begin::Card-->
+							<div class="card card-docs flex-row-fluid mb-2" id="kt_docs_content_card">
+								<!--begin::Card Body-->
+								<div class="card-body fs-6 py-15 px-10 py-lg-15 px-lg-15 text-gray-700">
+									<!--begin::Section-->
+									<div class="pb-10">
+										<!--begin::Heading-->
+										<h1 class="anchor fw-bold mb-5" id="overview">
+										<a href="#overview"></a>Overview</h1>
+										<!--end::Heading-->
+										<!--begin::Block-->
+										<div class="py-5">Add advanced interaction controls to your HTML tables the free & easy way. For more info see 
+										<a href="https://datatables.net/" class="fw-bold me-1">the official site</a>and 
+										<a class="fw-bold" href="https://github.com/DataTables/DataTables">the Github repository</a>.</div>
+										<!--end::Block-->
+									</div>
+									<!--end::Section-->
+									<!--begin::Section-->
+									<div class="py-10">
+										<!--begin::Heading-->
+										<h1 class="anchor fw-bold mb-5" id="usage">
+										<a href="#usage"></a>Usage</h1>
+										<!--end::Heading-->
+										<!--begin::Block-->
+										<div class="py-5">DataTables's CSS and Javascript files are bundled in a custom files and included on demand as shown below:</div>
+										<!--end::Block-->
+										<!--begin::Code-->
+										<div class="py-5">
+											<!--begin::Highlight-->
+											<div class="highlight">
+												<button class="highlight-copy btn" data-bs-toggle="tooltip" title="Copy code">copy</button>
+												<div class="highlight-code">
+													<pre class="language-html">
+<code class="language-html">&lt;link href=&quot;assets/plugins/custom/datatables/datatables.bundle.css&quot; rel=&quot;stylesheet&quot; type=&quot;text/css&quot;/&gt;
+&lt;script src=&quot;assets/plugins/custom/datatables/datatables.bundle.js&quot;&gt;&lt;/script&gt;</code>
+</pre>
+												</div>
+											</div>
+											<!--end::Highlight-->
+										</div>
+										<!--end::Code-->
+									</div>
+									<!--end::Section-->
+									<!--begin::Section-->
+									<div class="pt-10">
+										<!--begin::Heading-->
+										<h1 class="anchor fw-bold mb-5" id="initialization">
+										<a href="#initialization"></a>Initialization</h1>
+										<!--end::Heading-->
+										<!--begin::Block-->
+										<div class="pt-5">
+											<ul class="py-0">
+												<li class="py-2">DataTables's CSS is highly customized in 
+												<code>sass/vendors/plugins/_datatables.scss</code>SCSS file in order to use it as a native component within the design system. The SCSS code is compiled into 
+												<code>assets/plugins/global/plugins.bundle.css</code>and globally included in all pages.</li>
+												<li class="py-2">DataTable's global settings are configured in 
+												<code>src/js/vendors/plugins/datatables.init.js</code>and this initialization code is bundled within 
+												<code>assets/plugins/custom/datatables/datatables.bundle.js</code>.</li>
+											</ul>
+										</div>
+										<!--end::Block-->
+									</div>
+									<!--end::Section-->
+								</div>
+								<!--end::Card Body-->
+							</div>
+							<!--end::Card-->
+						</div>
+						<!--end::Container-->
+					</div>
+					<!--end::Content-->
+{{> scripts }}
+		<!--end::Javascript-->
+	</body>
+	<!--end::Body-->
+</html>

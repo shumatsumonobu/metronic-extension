@@ -1,0 +1,372 @@
+{{> head title="Dropzone - metronic-extension" }}
+{{> body-open }}
+{{> sidebar }}
+{{> header-top }}
+<ul class="breadcrumb breadcrumb-separatorless fw-semibold fs-6 my-1">
+												<li class="breadcrumb-item text-gray-600">
+													<a href="index.html" class="text-gray-600 text-hover-primary">Home</a>
+												</li>
+												<li class="breadcrumb-item">
+													<span class="bullet w-5px h-2px"></span>
+												</li>
+												<li class="breadcrumb-item text-gray-600">Components</li>
+												<li class="breadcrumb-item">
+													<span class="bullet w-5px h-2px"></span>
+												</li>
+												<li class="breadcrumb-item text-gray-900">Dropzone</li>
+											</ul>
+{{> header-bottom }}
+					<div class="docs-content d-flex flex-column flex-column-fluid" id="kt_docs_content">
+						<div class="container d-flex flex-column flex-lg-row" id="kt_docs_content_container">
+							<div class="card card-docs flex-row-fluid mb-2" id="kt_docs_content_card">
+								<div class="card-body fs-6 pt-15 pb-5 px-10 pt-lg-15 pb-lg-5 px-lg-15 text-gray-700">
+									<div class="pb-10">
+										<h1 class="anchor fw-bold mb-5" id="overview" data-kt-scroll-offset="50">
+										<a href="#overview"></a>Overview</h1>
+										<div class="py-5">
+											<code>Dropzone</code> is a wrapper around <a href="https://www.dropzone.dev/" target="_blank">Dropzone.js</a> that provides a drag-and-drop file upload area
+											with Metronic styling. Uploaded file content is stored as a Data URL (for media) or text (for CSV, etc.) in a hidden input element.
+										</div>
+									</div>
+									<div class="py-10">
+										<h1 class="anchor fw-bold mb-5" id="import" data-kt-scroll-offset="50">
+										<a href="#import"></a>Import</h1>
+										<div class="py-5">
+											<div class="highlight">
+												<button class="highlight-copy btn" data-bs-toggle="tooltip" title="Copy code">copy</button>
+												<div class="highlight-code">
+													<pre class="language-javascript">
+<code class="language-javascript">import {components} from 'metronic-extension';
+const {Dropzone} = components;</code>
+</pre>
+												</div>
+											</div>
+										</div>
+									</div>
+									<div class="py-10">
+										<h1 class="anchor fw-bold mb-5" id="constructor" data-kt-scroll-offset="50">
+										<a href="#constructor"></a>Constructor</h1>
+										<div class="py-5">
+											<div class="highlight">
+												<button class="highlight-copy btn" data-bs-toggle="tooltip" title="Copy code">copy</button>
+												<div class="highlight-code">
+													<pre class="language-javascript">
+<code class="language-javascript">new Dropzone(element, options)</code>
+</pre>
+												</div>
+											</div>
+										</div>
+										<div class="table-responsive">
+											<table class="table table-row-bordered">
+												<thead>
+													<tr class="fw-bold fs-6 text-gray-800">
+														<th>Parameter</th>
+														<th>Type</th>
+														<th>Description</th>
+													</tr>
+												</thead>
+												<tbody>
+													<tr>
+														<td><code>element</code></td>
+														<td><code>string | HTMLElement</code></td>
+														<td>CSS selector string or HTMLElement.</td>
+													</tr>
+													<tr>
+														<td><code>options</code></td>
+														<td><code>DropzoneOptions</code></td>
+														<td>Configuration options for the dropzone.</td>
+													</tr>
+												</tbody>
+											</table>
+										</div>
+									</div>
+									<div class="py-10">
+										<h1 class="anchor fw-bold mb-5" id="options" data-kt-scroll-offset="50">
+										<a href="#options"></a>DropzoneOptions</h1>
+										<div class="table-responsive">
+											<table class="table table-row-bordered">
+												<thead>
+													<tr class="fw-bold fs-6 text-gray-800">
+														<th>Property</th>
+														<th>Type</th>
+														<th>Default</th>
+														<th>Description</th>
+													</tr>
+												</thead>
+												<tbody>
+													<tr>
+														<td><code>hiddenInputContent</code></td>
+														<td><code>HTMLInputElement</code></td>
+														<td>-</td>
+														<td>Hidden input to store uploaded content (Data URL or text).</td>
+													</tr>
+													<tr>
+														<td><code>acceptedFiles</code></td>
+														<td><code>string</code></td>
+														<td>-</td>
+														<td>Comma-separated MIME types or extensions. e.g. <code>"image/*,application/pdf,.psd"</code></td>
+													</tr>
+													<tr>
+														<td><code>maxFilesize</code></td>
+														<td><code>number</code></td>
+														<td>-</td>
+														<td>Maximum file size in bytes.</td>
+													</tr>
+													<tr>
+														<td><code>dictDefaultMessage</code></td>
+														<td><code>string</code></td>
+														<td><code>"Drop files here to upload"</code></td>
+														<td>Drop zone title text.</td>
+													</tr>
+													<tr>
+														<td><code>dictDescriptionMessage</code></td>
+														<td><code>string</code></td>
+														<td>-</td>
+														<td>Drop zone description text.</td>
+													</tr>
+													<tr>
+														<td><code>dictFileTooBig</code></td>
+														<td><code>string</code></td>
+														<td>-</td>
+														<td>Error message when file exceeds max size.</td>
+													</tr>
+												</tbody>
+											</table>
+										</div>
+									</div>
+									<div class="py-10">
+										<h1 class="anchor fw-bold mb-5" id="methods" data-kt-scroll-offset="50">
+										<a href="#methods"></a>Methods</h1>
+										<div class="table-responsive">
+											<table class="table table-row-bordered">
+												<thead>
+													<tr class="fw-bold fs-6 text-gray-800">
+														<th>Method</th>
+														<th>Return</th>
+														<th>Description</th>
+													</tr>
+												</thead>
+												<tbody>
+													<tr>
+														<td><code>onAddFile(handler)</code></td>
+														<td><code>Dropzone</code></td>
+														<td>Callback when a file is added. Receives the <code>DropzoneFile</code> object.</td>
+													</tr>
+													<tr>
+														<td><code>onCancelFile(handler)</code></td>
+														<td><code>Dropzone</code></td>
+														<td>Callback when file upload is cancelled.</td>
+													</tr>
+												</tbody>
+											</table>
+										</div>
+									</div>
+									<div class="py-10">
+										<h1 class="anchor fw-bold mb-5" id="basic-example" data-kt-scroll-offset="50">
+										<a href="#basic-example"></a>Basic Example</h1>
+										<div class="py-5">A simple drag-and-drop file upload area. Drop or click to select a file.</div>
+										<div class="py-5">
+											<div class="rounded border p-10">
+												<div id="dropzoneBasicDemo"></div>
+												<input id="dropzoneBasicContent" type="hidden">
+												<div id="dropzoneBasicLog" class="mt-5 text-gray-600 fs-7"></div>
+											</div>
+										</div>
+										<div class="py-5">
+											<div class="highlight">
+												<button class="highlight-copy btn" data-bs-toggle="tooltip" title="Copy code">copy</button>
+												<ul class="nav nav-pills" role="tablist">
+													<li class="nav-item"><a class="nav-link active" data-bs-toggle="tab" href="#basic-html-tab" role="tab">HTML</a></li>
+													<li class="nav-item"><a class="nav-link" data-bs-toggle="tab" href="#basic-js-tab" role="tab">JAVASCRIPT</a></li>
+												</ul>
+												<div class="tab-content">
+													<div class="tab-pane fade show active" id="basic-html-tab" role="tabpanel">
+														<div class="highlight-code">
+															<pre class="language-html">
+<code class="language-html">&lt;div id=&quot;myDropzone&quot;&gt;&lt;/div&gt;
+&lt;input id=&quot;fileContent&quot; type=&quot;hidden&quot;&gt;</code>
+</pre>
+														</div>
+													</div>
+													<div class="tab-pane fade" id="basic-js-tab" role="tabpanel">
+														<div class="highlight-code">
+															<pre class="language-javascript">
+<code class="language-javascript">import {components} from 'metronic-extension';
+const {Dropzone} = components;
+
+const dropzone = new Dropzone('#myDropzone', {
+  hiddenInputContent: document.getElementById('fileContent'),
+});
+
+dropzone.onAddFile(file =&gt; {
+  console.log('File added:', file.name);
+});
+
+dropzone.onCancelFile(() =&gt; {
+  console.log('File removed');
+});</code>
+</pre>
+														</div>
+													</div>
+												</div>
+											</div>
+										</div>
+									</div>
+									<div class="py-10">
+										<h1 class="anchor fw-bold mb-5" id="image-example" data-kt-scroll-offset="50">
+										<a href="#image-example"></a>Image Upload Example</h1>
+										<div class="py-5">Accept only image files with a 5 MB size limit. Shows the Data URL length when a file is selected.</div>
+										<div class="py-5">
+											<div class="rounded border p-10">
+												<div id="dropzoneImageDemo"></div>
+												<input id="dropzoneImageContent" type="hidden">
+												<div id="dropzoneImageLog" class="mt-5 text-gray-600 fs-7"></div>
+											</div>
+										</div>
+										<div class="py-5">
+											<div class="highlight">
+												<button class="highlight-copy btn" data-bs-toggle="tooltip" title="Copy code">copy</button>
+												<ul class="nav nav-pills" role="tablist">
+													<li class="nav-item"><a class="nav-link active" data-bs-toggle="tab" href="#image-html-tab" role="tab">HTML</a></li>
+													<li class="nav-item"><a class="nav-link" data-bs-toggle="tab" href="#image-js-tab" role="tab">JAVASCRIPT</a></li>
+												</ul>
+												<div class="tab-content">
+													<div class="tab-pane fade show active" id="image-html-tab" role="tabpanel">
+														<div class="highlight-code">
+															<pre class="language-html">
+<code class="language-html">&lt;div id=&quot;myDropzone&quot;&gt;&lt;/div&gt;
+&lt;input id=&quot;fileContent&quot; type=&quot;hidden&quot;&gt;</code>
+</pre>
+														</div>
+													</div>
+													<div class="tab-pane fade" id="image-js-tab" role="tabpanel">
+														<div class="highlight-code">
+															<pre class="language-javascript">
+<code class="language-javascript">import {components} from 'metronic-extension';
+const {Dropzone} = components;
+
+const dropzone = new Dropzone('#myDropzone', {
+  hiddenInputContent: document.getElementById('fileContent'),
+  acceptedFiles: 'image/*',
+  maxFilesize: 5 * 1024 * 1024, // 5MB
+  dictDefaultMessage: 'Drop your image here',
+  dictDescriptionMessage: 'Only image files up to 5 MB',
+});
+
+dropzone.onAddFile(file =&gt; {
+  console.log('Image added:', file.name, file.size, 'bytes');
+});</code>
+</pre>
+														</div>
+													</div>
+												</div>
+											</div>
+										</div>
+									</div>
+								</div>
+								<div class="d-flex justify-content-between gap-3 pt-0 pb-10 px-10 px-lg-15">
+									<a href="extension/components/dialog.html" class="btn btn-light-primary d-flex align-items-center justify-content-start w-50 py-4">
+										<i class="ki-duotone ki-arrow-left fs-2x"><span class="path1"></span><span class="path2"></span></i>
+										<span class="text-start ms-3">
+											<span class="fw-semibold d-block fs-7">Previous</span>
+											<span class="fw-bold fs-3">Dialog</span>
+										</span>
+									</a>
+									<a href="extension/components/image-input.html" class="btn btn-light-primary d-flex align-items-center justify-content-end w-50 py-4">
+										<span class="text-end me-3">
+											<span class="fw-semibold d-block fs-7">Next</span>
+											<span class="fw-bold fs-3">ImageInput</span>
+										</span>
+										<i class="ki-duotone ki-arrow-right fs-2x"><span class="path1"></span><span class="path2"></span></i>
+									</a>
+								</div>
+							</div>
+							<div class="ms-7 flex-row-auto w-lg-250px">
+								<div class="card card-flush d-none d-lg-flex" data-kt-sticky="true" data-kt-sticky-name="sidebar-navs" data-kt-sticky-offset="{default: false, lg: 250}" data-kt-sticky-width="250px" data-kt-sticky-animation="false" data-kt-sticky-left="auto" data-kt-sticky-top="25px" data-kt-sticky-zindex="5">
+									<div class="card-body px-0 px-6 py-6">
+										<ul id="kt_sidebar_nav" class="nav nav-flush menu menu-column menu-title-gray-700 menu-bullet-gray-300 menu-state-primary fw-semibold fs-6 mb-8">
+											<li class="menu-item py-2 px-3">
+												<a href="#overview" data-kt-scroll-toggle="true" class="menu-link p-0 nav-link">
+													<span class="menu-bullet"><span class="bullet bullet-dot"></span></span>
+													<span class="menu-title">Overview</span>
+												</a>
+											</li>
+											<li class="menu-item py-2 px-3">
+												<a href="#import" data-kt-scroll-toggle="true" class="menu-link p-0 nav-link">
+													<span class="menu-bullet"><span class="bullet bullet-dot"></span></span>
+													<span class="menu-title">Import</span>
+												</a>
+											</li>
+											<li class="menu-item py-2 px-3">
+												<a href="#constructor" data-kt-scroll-toggle="true" class="menu-link p-0 nav-link">
+													<span class="menu-bullet"><span class="bullet bullet-dot"></span></span>
+													<span class="menu-title">Constructor</span>
+												</a>
+											</li>
+											<li class="menu-item py-2 px-3">
+												<a href="#options" data-kt-scroll-toggle="true" class="menu-link p-0 nav-link">
+													<span class="menu-bullet"><span class="bullet bullet-dot"></span></span>
+													<span class="menu-title">Options</span>
+												</a>
+											</li>
+											<li class="menu-item py-2 px-3">
+												<a href="#methods" data-kt-scroll-toggle="true" class="menu-link p-0 nav-link">
+													<span class="menu-bullet"><span class="bullet bullet-dot"></span></span>
+													<span class="menu-title">Methods</span>
+												</a>
+											</li>
+											<li class="menu-item py-2 px-3">
+												<a href="#basic-example" data-kt-scroll-toggle="true" class="menu-link p-0 nav-link">
+													<span class="menu-bullet"><span class="bullet bullet-dot"></span></span>
+													<span class="menu-title">Basic Example</span>
+												</a>
+											</li>
+											<li class="menu-item py-2 px-3">
+												<a href="#image-example" data-kt-scroll-toggle="true" class="menu-link p-0 nav-link">
+													<span class="menu-bullet"><span class="bullet bullet-dot"></span></span>
+													<span class="menu-title">Image Upload Example</span>
+												</a>
+											</li>
+										</ul>
+									</div>
+								</div>
+							</div>
+						</div>
+						<!--end::Container-->
+					</div>
+					<!--end::Content-->
+{{> scripts }}
+		<script>
+		(function() {
+			var Dropzone = metronicExtension.components.Dropzone;
+
+			// Basic Example
+			var basicDropzone = new Dropzone('#dropzoneBasicDemo', {
+				hiddenInputContent: document.getElementById('dropzoneBasicContent'),
+			});
+			basicDropzone.onAddFile(function(file) {
+				document.getElementById('dropzoneBasicLog').textContent = 'File added: ' + file.name + ' (' + file.size + ' bytes)';
+			});
+			basicDropzone.onCancelFile(function() {
+				document.getElementById('dropzoneBasicLog').textContent = 'File removed';
+			});
+
+			// Image Upload Example
+			var imageDropzone = new Dropzone('#dropzoneImageDemo', {
+				hiddenInputContent: document.getElementById('dropzoneImageContent'),
+				acceptedFiles: 'image/*',
+				maxFilesize: 5 * 1024 * 1024,
+				dictDefaultMessage: 'Drop your image here',
+				dictDescriptionMessage: 'Only image files up to 5 MB',
+			});
+			imageDropzone.onAddFile(function(file) {
+				var content = document.getElementById('dropzoneImageContent').value;
+				document.getElementById('dropzoneImageLog').textContent = 'Image added: ' + file.name + ' (' + file.size + ' bytes) — Data URL length: ' + content.length;
+			});
+			imageDropzone.onCancelFile(function() {
+				document.getElementById('dropzoneImageLog').textContent = 'Image removed';
+			});
+		})();
+		</script>
+	</body>
+</html>

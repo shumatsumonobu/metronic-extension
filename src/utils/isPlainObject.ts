@@ -1,9 +1,9 @@
-import getType from '~/utils/getType';
+import typeOf from '~/utils/typeOf';
 
 /**
  * Check if it is a plain object created by "{}" or "new Object()".
  * @param {any} payload The value to test.
- * @return {boolean} True for function, false otherwise.
+ * @return {boolean} True for plain object, false otherwise.
  * @example
  * ```js
  * import {utils} from 'metronic-extension';
@@ -32,7 +32,7 @@ import getType from '~/utils/getType';
  */
 export default (payload: any): boolean => {
   // If it is not an object to begin with, return false.
-  if (getType(payload) !== 'Object')
+  if (typeOf(payload) !== 'Object')
     return false;
 
   // Checks if it is a plain object created by "{}" or "new Object()" and returns the result.

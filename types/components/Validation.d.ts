@@ -67,13 +67,13 @@ export default class Validation {
     fv: FormValidation.core.Core;
     /**
      * Create a new instance of the Validation class.
-     * @param {string|HTMLFormElement|JQuery} form HTMLFormElement selector, element, or JQuery object.
+     * @param {string|HTMLFormElement} form CSS selector string or HTMLFormElement.
      * @param {FormValidation.core.FieldsOptions} fields Validate Options.
      * @param {boolean} enableSubmitTrigger If true, validation is performed when the submit button is pressed. Default is true.
      * @param {boolean} enableSequence If true, if the validation fails, the remaining validators will not be run. Default is true.
      * @param {boolean} shouldFocus If true, focus on the first element of the form. Default is true.
      */
-    constructor(form: string | HTMLFormElement | JQuery, fields: FormValidation.core.FieldsOptions, enableSubmitTrigger?: boolean, enableSequence?: boolean, shouldFocus?: boolean);
+    constructor(form: string | HTMLFormElement, fields: FormValidation.core.FieldsOptions, enableSubmitTrigger?: boolean, enableSequence?: boolean, shouldFocus?: boolean);
     /**
      * Validate all fields. If it is valid, it returns true, if invalid, it returns false.
      * @return {Promise<boolean>} true if the validation passes, false if it fails.
@@ -108,7 +108,6 @@ export default class Validation {
      * @param {(name: string) => void} handler Callback function.
      * @return {Validation}
      * @example
-     * ```js
      * ```js
      * validation.onFieldValid(name => {});
      * ```

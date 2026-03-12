@@ -1,0 +1,40 @@
+					<!--begin::Footer-->
+					<!--end::Footer-->
+				</div>
+				<!--end::Wrapper-->
+			</div>
+			<!--end::Page-->
+		</div>
+		<!--end::Main-->
+		<!--begin::Javascript-->
+		<script>var hostUrl = "assets/";</script>
+		<!--begin::Global Javascript Bundle(mandatory for all pages)-->
+		<script src="assets/plugins/global/plugins.bundle.js"></script>
+		<script src="assets/js/scripts.bundle.js"></script>
+		<script src="assets/js/custom/documentation/documentation.js"></script>
+		<script src="assets/js/custom/documentation/search.js"></script>
+		<!--end::Global Javascript Bundle-->
+		<!--begin::Vendor Javascript(used for all pages)-->
+		<script src="assets/plugins/custom/prismjs/prismjs.bundle.js"></script>
+		<!--end::Vendor Javascript-->
+		<!--begin::metronic-extension-->
+		<script src="assets/js/metronic-extension.bundle.js"></script>
+		<!--end::metronic-extension-->
+		<!--begin::Sidebar activation-->
+		<script>
+		(function() {
+			var currentPage = location.pathname;
+			document.querySelectorAll('#kt_docs_aside .menu-link').forEach(function(link) {
+				var href = link.getAttribute('href');
+				if (href && currentPage.endsWith(href)) {
+					link.classList.add('active');
+					var parent = link.closest('.menu-accordion');
+					while (parent) {
+						parent.classList.add('show', 'here');
+						parent = parent.parentElement ? parent.parentElement.closest('.menu-accordion') : null;
+					}
+				}
+			});
+		})();
+		</script>
+		<!--end::Sidebar activation-->

@@ -1,0 +1,14 @@
+[
+  {"name": "John Doe", "email": "john.doe@example.com", "role": "Administrator", "lastLogin": "2024-06-15 09:30", "status": "Active", "avatar": "assets/media/avatars/300-1.jpg"},
+  {"name": "Jane Smith", "email": "jane.smith@example.com", "role": "Editor", "lastLogin": "2024-06-14 14:20", "status": "Active", "avatar": "assets/media/avatars/300-2.jpg"},
+  {"name": "Mike Johnson", "email": "mike.johnson@example.com", "role": "Viewer", "lastLogin": "2024-06-10 11:45", "status": "Active", "avatar": "assets/media/avatars/300-3.jpg"},
+  {"name": "Sarah Williams", "email": "sarah.williams@example.com", "role": "Editor", "lastLogin": "2024-06-13 16:00", "status": "Active", "avatar": "assets/media/avatars/300-1.jpg"},
+  {"name": "Tom Brown", "email": "tom.brown@example.com", "role": "Viewer", "lastLogin": "2024-05-28 08:15", "status": "Inactive", "avatar": "assets/media/avatars/300-2.jpg"},
+  {"name": "Emily Davis", "email": "emily.davis@example.com", "role": "Administrator", "lastLogin": "2024-06-15 10:00", "status": "Active", "avatar": "assets/media/avatars/300-3.jpg"},
+  {"name": "David Wilson", "email": "david.wilson@example.com", "role": "Viewer", "lastLogin": "2024-06-01 13:30", "status": "Active", "avatar": "assets/media/avatars/300-1.jpg"},
+  {"name": "Lisa Anderson", "email": "lisa.anderson@example.com", "role": "Editor", "lastLogin": "2024-06-12 09:00", "status": "Active", "avatar": "assets/media/avatars/300-2.jpg"},
+  {"name": "Robert Taylor", "email": "robert.taylor@example.com", "role": "Viewer", "lastLogin": "2024-04-20 15:45", "status": "Inactive", "avatar": "assets/media/avatars/300-3.jpg"},
+  {"name": "Amanda Martinez", "email": "amanda.martinez@example.com", "role": "Editor", "lastLogin": "2024-06-14 11:20", "status": "Active", "avatar": "assets/media/avatars/300-1.jpg"},
+  {"name": "Chris Thomas", "email": "chris.thomas@example.com", "role": "Viewer", "lastLogin": "2024-06-08 14:10", "status": "Active", "avatar": "assets/media/avatars/300-2.jpg"},
+  {"name": "Jennifer Garcia", "email": "jennifer.garcia@example.com", "role": "Administrator", "lastLogin": "2024-06-15 08:45", "status": "Active", "avatar": "assets/media/avatars/300-3.jpg"}
+]

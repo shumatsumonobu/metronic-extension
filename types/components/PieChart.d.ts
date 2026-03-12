@@ -2,7 +2,7 @@ import PieChartOptions from '~/interfaces/PieChartOptions';
 /**
  * Pie chart based on <a href="https://apexcharts.com/" target="_blank">ApexCharts</a>.
  */
-export default class {
+export default class PieChart {
     #private;
     /**
      * Read-only ApexCharts instance.
@@ -11,10 +11,10 @@ export default class {
     get instance(): ApexCharts | undefined;
     /**
      * Create a new instance of the PieChart class.
-     * @param {string|HTMLElement|JQuery} element HTMLElement selector, element, or JQuery object.
+     * @param {string|HTMLElement} element CSS selector string or HTMLElement.
      * @param {PieChartOptions} options Chart options.
      */
-    constructor(element: string | HTMLElement | JQuery, options: PieChartOptions);
+    constructor(element: string | HTMLElement, options: PieChartOptions);
     /**
      * Redraw the chart.
      */

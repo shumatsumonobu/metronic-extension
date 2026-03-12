@@ -1,4 +1,4 @@
-import getType from '~/utils/getType';
+import typeOf from '~/utils/typeOf';
 import trim from '~/utils/trim';
 
 /**
@@ -8,7 +8,7 @@ import trim from '~/utils/trim';
  * @example
  * ```js
  * import {utils} from 'metronic-extension';
- * 
+ *
  * utils.isEmpty('');// -> true
  * utils.isEmpty(' ');// -> true
  * utils.isEmpty(null);// -> true
@@ -18,9 +18,8 @@ import trim from '~/utils/trim';
  * utils.isEmpty({});// -> true
  * utils.isEmpty(new Set());// -> true
  * utils.isEmpty(new Map());// -> true
- * utils.isEmpty(new Map());// -> true
  * utils.isEmpty(new File([''], 'foo.txt'));// -> true
- * 
+ *
  * utils.isEmpty('string');// -> false
  * utils.isEmpty(['a', 'b']);// -> false
  * utils.isEmpty({a: 'b'});// -> false
@@ -36,24 +35,17 @@ import trim from '~/utils/trim';
  */
 export default (payload: any): boolean => {
   if (payload == null || Number.isNaN(payload))
-    // True for null, undefined, and NaN.
     return true;
-
-  // The emptiness determination method changes for each type.
-  switch(getType(payload)) {
+  switch(typeOf(payload)) {
   case 'Array':
-    // For arrays, true if length is 0, false if length is greater than or equal to 1.
     return payload.length === 0;
   case 'Object':
-    // For objects, true if the number of properties is 0, false if 1 or more.
     return Object.keys(payload).length === 0;
   case 'File':
   case 'Map':
   case 'Set':
-    // For File, Map, and Set, true if size is 0, false if size is greater than 1.
-    return payload.size === 0
-  default: 
-    // If other than the above, returns true if the string length is 0, or false if the string length is greater than or equal to 1.
+    return payload.size === 0;
+  default:
     return trim(payload.toString()) === '';
   }
 }

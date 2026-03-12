@@ -3,7 +3,7 @@
  */
 export default interface IsIPOptions {
   /**
-   * 4 or 6. The default is undefind (allows both versions 4 and 6).
+   * 4 or 6. The default is undefined (allows both versions 4 and 6).
    */
   ipVersion?: '4'|'6'|4|6;
 

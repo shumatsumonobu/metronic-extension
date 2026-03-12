@@ -1,0 +1,162 @@
+{{> head title="Google reCAPTCHA & Bootstrap Integration by KeenThemes" }}
+{{> body-open }}
+{{> sidebar }}
+{{> header-top }}
+<ul class="breadcrumb breadcrumb-separatorless fw-semibold fs-6 my-1">
+												<!--begin::Item-->
+												<li class="breadcrumb-item text-gray-600">
+													<a href="index.html" class="text-gray-600 text-hover-primary">Home</a>
+												</li>
+												<!--end::Item-->
+												<!--begin::Item-->
+												<li class="breadcrumb-item">
+													<span class="bullet w-5px h-2px"></span>
+												</li>
+												<!--end::Item-->
+												<!--begin::Item-->
+												<li class="breadcrumb-item text-gray-900">reCAPTCHA</li>
+												<!--end::Item-->
+											</ul>
+											<!--end::Breadcrumb-->
+{{> header-bottom }}
+					<!--begin::Content-->
+					<div class="docs-content d-flex flex-column flex-column-fluid" id="kt_docs_content">
+						<!--begin::Container-->
+						<div class="container d-flex flex-column flex-lg-row" id="kt_docs_content_container">
+							<!--begin::Card-->
+							<div class="card card-docs flex-row-fluid mb-2" id="kt_docs_content_card">
+								<!--begin::Card Body-->
+								<div class="card-body fs-6 py-15 px-10 py-lg-15 px-lg-15 text-gray-700">
+									<!--begin::Section-->
+									<div class="pb-10">
+										<!--begin::Heading-->
+										<h1 class="anchor fw-bold mb-5" id="overview">
+										<a href="#overview"></a>Overview</h1>
+										<!--end::Heading-->
+										<!--begin::Block-->
+										<div class="py-5">
+										<strong>Google reCAPTCHA v3</strong>&nbsp; is a free service that protects your site from spam and abuse. It uses advanced risk analysis techniques to tell humans and bots apart. For more info please check the 
+										<a href="https://developers.google.com/recaptcha/docs/v3" target="_blank" class="fw-semibold">plugin's documentation</a>.</div>
+										<!--end::Block-->
+									</div>
+									<!--end::Section-->
+									<!--begin::Section-->
+									<div class="py-10">
+										<!--begin::Heading-->
+										<h1 class="anchor fw-bold mb-5" id="usage">
+										<a href="#usage"></a>Usage</h1>
+										<!--end::Heading-->
+										<!--begin::Block-->
+										<div class="py-5">
+										<b>Google reCAPTCHA v3</b>&nbsp; requires to include below Google Recaptcha API Javascript file on your page:</div>
+										<!--end::Block-->
+										<!--begin::Code-->
+										<div class="py-5">
+											<!--begin::Highlight-->
+											<div class="highlight">
+												<button class="highlight-copy btn" data-bs-toggle="tooltip" title="Copy code">copy</button>
+												<div class="highlight-code">
+													<pre class="language-html">
+<code class="language-html">&lt;script src=&quot;https://www.google.com/recaptcha/api.js&quot;&gt;&lt;/script&gt;</code>
+</pre>
+												</div>
+											</div>
+											<!--end::Highlight-->
+										</div>
+										<!--end::Code-->
+									</div>
+									<!--end::Section-->
+									<!--begin::Section-->
+									<div class="pt-10">
+										<!--begin::Heading-->
+										<h1 class="anchor fw-bold mb-5" id="example">
+										<a href="#example"></a>Basic Example</h1>
+										<!--end::Heading-->
+										<!--begin::Block-->
+										<div class="py-5">Below example shows how to include 
+										<b>Google reCAPTCHA v3</b>&nbsp; and perform a basic validation.</div>
+										<!--end::Block-->
+										<!--begin::Block-->
+										<div class="py-5">
+											<div class="rounded border p-10">
+												<!--begin::Form-->
+												<form class="form" action="#" method="post">
+													<!--begin::Input group-->
+													<div class="form-group row mb-10">
+														<label class="col-form-label ol-lg-3 col-sm-12">Google reCaptcha</label>
+														<div class="col-lg-4 col-md-9 col-sm-12">
+															<div class="g-recaptcha" data-sitekey="6Lf92jMUAAAAANk8wz68r73rA2uPGr4_e0gn96BL"></div>
+															<div class="form-text text-muted">To learn more about Google reCaptcha please visit 
+															<a class="link" href="http://www.google.com/recaptcha" target="_blank">http://www.google.com/recaptcha</a></div>
+														</div>
+													</div>
+													<!--end::Input group-->
+													<!--begin::Submit-->
+													<button type="submit" class="btn btn-primary" id="kt_form_submit_button">Submit</button>
+													<!--end::Submit-->
+													<script src="https://www.google.com/recaptcha/api.js"></script>
+												</form>
+												<!--end::Form-->
+											</div>
+										</div>
+										<!--end::Block-->
+										<!--begin::Code-->
+										<div class="py-5">
+											<!--begin::Highlight-->
+											<div class="highlight">
+												<button class="highlight-copy btn" data-bs-toggle="tooltip" title="Copy code">copy</button>
+												<ul class="nav nav-pills" role="tablist">
+													<li class="nav-item">
+														<a class="nav-link active" data-bs-toggle="tab" href="#kt_highlight_674e7b8ca86cc" role="tab">JAVASCRIPT</a>
+													</li>
+													<li class="nav-item">
+														<a class="nav-link" data-bs-toggle="tab" href="#kt_highlight_674e7b8ca86cf" role="tab">HTML</a>
+													</li>
+												</ul>
+												<div class="tab-content">
+													<div class="tab-pane fade show active" id="kt_highlight_674e7b8ca86cc" role="tabpanel">
+														<div class="highlight-code">
+															<pre class="language-javascript">
+<code class="language-javascript">grecaptcha.ready(function () {
+    if (grecaptcha.getResponse() === &quot;&quot;) {
+        alert(&quot;Please validate the Google reCaptcha.&quot;);
+    } else {
+        alert(&quot;Successful validation! Now you can submit this form to your server side processing.&quot;);
+    }
+});</code>
+</pre>
+														</div>
+													</div>
+													<div class="tab-pane fade" id="kt_highlight_674e7b8ca86cf" role="tabpanel">
+														<div class="highlight-code">
+															<pre class="language-html">
+<code class="language-html">&lt;form action=&quot;?&quot; method=&quot;POST&quot;&gt;
+  &lt;div class=&quot;g-recaptcha&quot; data-sitekey=&quot;your_site_key&quot;&gt;&lt;/div&gt;
+  &lt;br/&gt;
+  &lt;input type=&quot;submit&quot; value=&quot;Submit&quot;&gt;
+  &lt;script src=&quot;https://www.google.com/recaptcha/api.js&quot;&gt;&lt;/script&gt;
+&lt;/form&gt;</code>
+</pre>
+														</div>
+													</div>
+												</div>
+											</div>
+											<!--end::Highlight-->
+										</div>
+										<!--end::Code-->
+									</div>
+									<!--end::Section-->
+								</div>
+								<!--end::Card Body-->
+							</div>
+							<!--end::Card-->
+						</div>
+						<!--end::Container-->
+					</div>
+					<!--end::Content-->
+{{> scripts }}
+		<script src="assets/js/custom/documentation/forms/recaptcha.js"></script>
+		<!--end::Javascript-->
+	</body>
+	<!--end::Body-->
+</html>

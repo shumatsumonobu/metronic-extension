@@ -17,7 +17,7 @@
  * components.Toast.warning('This is a toast message');
  * ```
  */
-export default class {
+export default class Toast {
     #private;
     /**
      * Show success toast message.

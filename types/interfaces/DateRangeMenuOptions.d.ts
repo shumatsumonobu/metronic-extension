@@ -1,7 +1,7 @@
 /**
  * Date Range menu option.
  */
-export default interface DatePickerOptions {
+export default interface DateRangeMenuOptions {
     /**
      * Language Code (ja, en, etc.). Default is none (undefined).
      */

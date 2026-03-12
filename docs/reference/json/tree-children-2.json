@@ -1,0 +1,5 @@
+[
+  {"id": "1", "text": "index.ts", "type": "file"},
+  {"id": "2", "text": "utils.ts", "type": "file"},
+  {"id": "3", "text": "app.ts", "type": "file"}
+]

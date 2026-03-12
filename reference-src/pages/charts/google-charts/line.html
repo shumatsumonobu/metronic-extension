@@ -1,0 +1,162 @@
+{{> head title="Google Line Charts Examples by KeenThemes" }}
+{{> body-open }}
+{{> sidebar }}
+{{> header-top }}
+<ul class="breadcrumb breadcrumb-separatorless fw-semibold fs-6 my-1">
+												<!--begin::Item-->
+												<li class="breadcrumb-item text-gray-600">
+													<a href="index.html" class="text-gray-600 text-hover-primary">Home</a>
+												</li>
+												<!--end::Item-->
+												<!--begin::Item-->
+												<li class="breadcrumb-item">
+													<span class="bullet w-5px h-2px"></span>
+												</li>
+												<!--end::Item-->
+												<!--begin::Item-->
+												<li class="breadcrumb-item text-gray-600">Google Charts</li>
+												<!--end::Item-->
+												<!--begin::Item-->
+												<li class="breadcrumb-item">
+													<span class="bullet w-5px h-2px"></span>
+												</li>
+												<!--end::Item-->
+												<!--begin::Item-->
+												<li class="breadcrumb-item text-gray-900">Line Chart</li>
+												<!--end::Item-->
+											</ul>
+											<!--end::Breadcrumb-->
+{{> header-bottom }}
+					<!--begin::Content-->
+					<div class="docs-content d-flex flex-column flex-column-fluid" id="kt_docs_content">
+						<!--begin::Container-->
+						<div class="container d-flex flex-column flex-lg-row" id="kt_docs_content_container">
+							<!--begin::Card-->
+							<div class="card card-docs flex-row-fluid mb-2" id="kt_docs_content_card">
+								<!--begin::Card Body-->
+								<div class="card-body fs-6 py-15 px-10 py-lg-15 px-lg-15 text-gray-700">
+									<!--begin::Notice-->
+									<div class="d-flex align-items-center rounded py-5 px-4 bg-light-info">
+										<!--begin::Icon-->
+										<div class="d-flex h-80px w-80px flex-shrink-0 flex-center position-relative ms-3 me-6">
+											<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="text-primary h-80px w-80px position-absolute opacity-5">
+												<path fill="currentColor" d="M10.2,21.23,4.91,18.17a3.58,3.58,0,0,1-1.8-3.11V8.94a3.58,3.58,0,0,1,1.8-3.11L10.2,2.77a3.62,3.62,0,0,1,3.6,0l5.29,3.06a3.58,3.58,0,0,1,1.8,3.11v6.12a3.58,3.58,0,0,1-1.8,3.11L13.8,21.23A3.62,3.62,0,0,1,10.2,21.23Z" />
+											</svg>
+											<i class="ki-duotone ki-design-frame fs-3x text-info position-absolute">
+												<span class="path1"></span>
+												<span class="path2"></span>
+											</i>
+										</div>
+										<!--end::Icon-->
+										<!--begin::Description-->
+										<div class="text-gray-700 fw-bold fs-6 lh-lg">Google chart tools are powerful, simple to use, and free. For more info see 
+										<a href="https://developers.google.com/chart/interactive/docs" class="fw-bold me-1">the official site</a>.</div>
+										<!--end::Description-->
+									</div>
+									<!--end::Notice-->
+									<!--begin::Section-->
+									<div class="pt-10">
+										<!--begin::Heading-->
+										<h1 class="anchor fw-bold mb-5" data-kt-scroll-offset="85" id="column">
+										<a href="#column" data-kt-scroll-toggle=""></a>Line Chart Example</h1>
+										<!--end::Heading-->
+										<!--begin::Block-->
+										<div class="py-5">
+											<div class="mb-3">Here's an example of a Line Chart. For more info, please visit the 
+											<a href="https://developers.google.com/chart/interactive/docs" target="_blank">official website</a>.</div>
+										</div>
+										<!--end::Block-->
+										<!--begin::Block-->
+										<div class="py-5">
+											<div id="kt_docs_google_chart_line" class="h-500px"></div>
+										</div>
+										<!--end::Block-->
+										<!--begin::Code-->
+										<div class="pt-5">
+											<!--begin::Highlight-->
+											<div class="highlight">
+												<button class="highlight-copy btn" data-bs-toggle="tooltip" title="Copy code">copy</button>
+												<ul class="nav nav-pills" role="tablist">
+													<li class="nav-item">
+														<a class="nav-link active" data-bs-toggle="tab" href="#kt_highlight_674e7bb30fc00" role="tab">JAVASCRIPT</a>
+													</li>
+													<li class="nav-item">
+														<a class="nav-link" data-bs-toggle="tab" href="#kt_highlight_674e7bb30fc03" role="tab">HTML</a>
+													</li>
+												</ul>
+												<div class="tab-content">
+													<div class="tab-pane fade show active" id="kt_highlight_674e7bb30fc00" role="tabpanel">
+														<div class="highlight-code">
+															<pre class="language-javascript" style="height:400px">
+<code class="language-javascript">// GOOGLE CHARTS INIT
+google.load(&#039;visualization&#039;, &#039;1&#039;, {
+    packages: [&#039;corechart&#039;, &#039;bar&#039;, &#039;line&#039;]
+});
+
+google.setOnLoadCallback(function () {
+    // LINE CHART
+    var data = new google.visualization.DataTable();
+    data.addColumn(&#039;number&#039;, &#039;Day&#039;);
+    data.addColumn(&#039;number&#039;, &#039;Guardians of the Galaxy&#039;);
+    data.addColumn(&#039;number&#039;, &#039;The Avengers&#039;);
+    data.addColumn(&#039;number&#039;, &#039;Transformers: Age of Extinction&#039;);
+
+    data.addRows([
+        [1, 37.8, 80.8, 41.8],
+        [2, 30.9, 69.5, 32.4],
+        [3, 25.4, 57, 25.7],
+        [4, 11.7, 18.8, 10.5],
+        [5, 11.9, 17.6, 10.4],
+        [6, 8.8, 13.6, 7.7],
+        [7, 7.6, 12.3, 9.6],
+        [8, 12.3, 29.2, 10.6],
+        [9, 16.9, 42.9, 14.8],
+        [10, 12.8, 30.9, 11.6],
+        [11, 5.3, 7.9, 4.7],
+        [12, 6.6, 8.4, 5.2],
+        [13, 4.8, 6.3, 3.6],
+        [14, 4.2, 6.2, 3.4]
+    ]);
+
+    var options = {
+        chart: {
+            title: &#039;Box Office Earnings in First Two Weeks of Opening&#039;,
+            subtitle: &#039;in millions of dollars (USD)&#039;
+        },
+        colors: [&#039;#6e4ff5&#039;, &#039;#f6aa33&#039;, &#039;#fe3995&#039;]
+    };
+
+    var chart = new google.charts.Line(document.getElementById(&#039;kt_docs_google_chart_line&#039;));
+    chart.draw(data, options);
+});</code>
+</pre>
+														</div>
+													</div>
+													<div class="tab-pane fade" id="kt_highlight_674e7bb30fc03" role="tabpanel">
+														<div class="highlight-code">
+															<pre class="language-html" style="height:400px">
+<code class="language-html">&lt;div id=&quot;kt_docs_google_chart_column&quot;&gt;&lt;/div&gt;</code>
+</pre>
+														</div>
+													</div>
+												</div>
+											</div>
+											<!--end::Highlight-->
+										</div>
+										<!--end::Code-->
+									</div>
+									<!--end::Section-->
+								</div>
+								<!--end::Card Body-->
+							</div>
+							<!--end::Card-->
+						</div>
+						<!--end::Container-->
+					</div>
+					<!--end::Content-->
+{{> scripts }}
+		<script src="assets/js/custom/documentation/charts/google-charts/line.js"></script>
+		<!--end::Javascript-->
+	</body>
+	<!--end::Body-->
+</html>
