@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>UMD Script Test</title>
+</head>
+<body>
+  <h1>UMD Script Test</h1>
+  <p>Open the browser console to see results.</p>
+  <pre id="output"></pre>
+
+  <script src="./node_modules/metronic-extension/dist/build.js"></script>
+  <script>
+    var log = function(msg) {
+      console.log(msg);
+      document.getElementById('output').textContent += msg + '\n';
+    };
+
+    var me = window.metronic_extension || window.metronic || window.metronicExtension;
+    if (!me) {
+      // Check all global keys for the UMD export
+      var keys = Object.keys(window).filter(function(k) { return k.toLowerCase().includes('metronic'); });
+      log('Metronic global keys found: ' + keys.join(', '));
+      if (keys.length) me = window[keys[0]];
+    }
+
+    if (me) {
+      log('=== UMD Script Test ===');
+      log('global export: ' + Object.keys(me).join(', '));
+      if (me.components) log('components: ' + Object.keys(me.components).join(', '));
+      if (me.utils) log('utils: ' + Object.keys(me.utils).join(', '));
+      if (me.validators) log('validators: ' + Object.keys(me.validators).join(', '));
+      log('');
+      log('UMD import OK!');
+    } else {
+      log('ERROR: Could not find metronic-extension global export');
+    }
+  </script>
+</body>
+</html>

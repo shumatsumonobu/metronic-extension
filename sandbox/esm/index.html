@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>ESM Import Test</title>
+</head>
+<body>
+  <h1>ESM Import Test</h1>
+  <p>Open the browser console to see results.</p>
+  <pre id="output"></pre>
+
+  <script type="module">
+    import {components, utils, validators} from './node_modules/metronic-extension/dist/build.esm.js';
+
+    const log = (msg) => {
+      console.log(msg);
+      document.getElementById('output').textContent += msg + '\n';
+    };
+
+    log('=== ESM Import Test ===');
+    log('components: ' + Object.keys(components).join(', '));
+    log('utils: ' + Object.keys(utils).join(', '));
+    log('validators: ' + Object.keys(validators).join(', '));
+    log('');
+    log('ESM import OK!');
+  </script>
+</body>
+</html>

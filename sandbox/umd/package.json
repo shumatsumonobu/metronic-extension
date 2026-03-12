@@ -1,0 +1,7 @@
+{
+  "name": "sandbox-umd",
+  "private": true,
+  "dependencies": {
+    "metronic-extension": "file:../../"
+  }
+}

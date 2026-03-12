@@ -1,0 +1,8 @@
+{
+  "name": "sandbox-esm",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "metronic-extension": "file:../../"
+  }
+}

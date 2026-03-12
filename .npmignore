@@ -14,5 +14,8 @@ docs/
 # Tests
 __tests__/
 
+# Sandbox (local testing)
+sandbox/
+
 # Claude Code config
 .claude/
